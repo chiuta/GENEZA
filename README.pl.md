@@ -55,14 +55,14 @@ oraz Playwright dla Pythona z przeglądarką Chromium.
 ## Znane ograniczenia
 
 - Dźwięk i synteza mowy nie są objęte testami; zachowanie na prawdziwym telefonie również nie.
-- Interfejs aplikacji istnieje po rumuńsku i po angielsku. Ten plik README i strona prezentacyjna są w 27 językach;
-  tłumaczenia inne niż rumuńskie i angielskie powstały z pomocą SI i nie zostały sprawdzone przez rodzimych użytkowników języka.
+- Aplikacje, ten plik README, podręcznik użytkownika i strona prezentacyjna są w 27 językach; tłumaczenia inne niż rumuńskie i angielskie
+  powstały z pomocą SI i nie zostały sprawdzone przez rodzimych użytkowników języka. W aplikacjach komunikat bez tłumaczenia jest wyświetlany po angielsku.
 - Sonda w układzie słonecznym kieruje się prostymi regułami; nie jest szybowcem automatu.
 
 ## Licencja i pochodzenie
 
 Apache-2.0 — zob. [LICENSE](LICENSE) i [NOTICE](NOTICE). Zasady clean-room oraz wszystko, z czego korzystano, opisano w
 [CLEANROOM.md](CLEANROOM.md) (po rumuńsku). Pełna dokumentacja znajduje się w [rumuńskim README](README.md) oraz w
-[podręczniku użytkownika](docs/GUIDE.en.md).
+[podręczniku użytkownika](docs/GUIDE.pl.md).
 
 GENEZA jest częścią rodziny aplikacji na [chiuta.ro](https://chiuta.ro).

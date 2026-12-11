@@ -28,7 +28,7 @@ h1 span{color:var(--live)}
 </style>
 <header>
   <h1>JOCUL <span>VIEȚII</span></h1>
-  <button id="lang" style="background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:32px">English</button>
+  <select id="lang" aria-label="Limba" style="background:transparent;color:inherit;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px;font:inherit;max-width:11rem"></select>
   <div class="stats"><span>generația <b id="gen">0</b></span><span>celule vii <b id="pop">0</b></span><span>grilă <b id="dim">–</b></span></div>
 </header>
 
@@ -296,53 +296,7 @@ resize();place("gun");setRun(!matchMedia("(prefers-reduced-motion:reduce)").matc
 requestAnimationFrame(loop);
 </script>
 <script id="i18n">
-const I18N_EXACT=[["JOCUL", "GAME OF"], ["VIEȚII", "LIFE"], ["generația", "generation"], ["celule vii", "live cells"], ["grilă", "grid"], ["▶ Pornește", "▶ Play"], ["Pas", "Step"], ["Înapoi", "Back"], ["Aleatoriu", "Random"], ["Golește", "Clear"], ["Tipar", "Pattern"], ["— alege —", "— choose —"], ["Planor", "Glider"], ["Navă ușoară", "Lightweight spaceship"], ["Pulsar", "Pulsar"], ["R-pentomino", "R-pentomino"], ["Ghindă", "Acorn"], ["Tunul Gosper", "Gosper gun"], ["Viteză", "Speed"], ["12/s", "12/s"], ["Celulă", "Cell"], ["Regulă", "Rule"], ["Importă RLE", "Import RLE"], ["Exportă RLE", "Export RLE"], ["Copiază", "Copy"], ["Selecție: oprită", "Selection: off"], ["Șterge selecția", "Clear selection"], ["HashLife: generații", "HashLife: generations"], ["Salt pe plan nemărginit", "Jump on an unbounded plane"], ["Trage pe grilă ca să desenezi sau să ștergi celule. Marginile se leagă între ele (tor). Regula implicită B3/S23: o celulă moartă cu exact 3 vecini vii se naște; una vie cu 2 sau 3 vecini supraviețuiește; restul mor. Poți scrie orice altă regulă în notația B/S și poți importa sau exporta tipare în formatul RLE folosit de LifeWiki și Golly. Taste:", "Drag on the grid to draw or erase cells. The edges wrap around (a torus). Default rule B3/S23: a dead cell with exactly 3 live neighbours is born; a live one with 2 or 3 neighbours survives; the rest die. You can type any other rule in B/S notation and import or export patterns in the RLE format used by LifeWiki and Golly. Keys:"], ["Spațiu", "Space"], ["pornește/oprește,", "play/pause,"], ["N", "N"], ["un pas,", "one step,"], ["B", "B"], ["un pas înapoi,", "one step back,"], ["R", "R"], ["aleatoriu,", "random,"], ["C", "C"], ["golește.", "clear."], ["Regula în notația B/S", "The rule in B/S notation"], ["Tipar în format RLE", "Pattern in RLE format"], ["Lipește aici un tipar RLE (de exemplu din LifeWiki)", "Paste an RLE pattern here (for example from LifeWiki)"], ["Număr de generații pentru saltul HashLife", "Number of generations for the HashLife jump"], ["Grila Jocului Vieții", "The Game of Life grid"], ["❚❚ Oprește", "❚❚ Pause"], ["Selecție: pornită", "Selection: on"], ["Nu mai există pași anteriori păstrați (se țin ultimii 300).", "No earlier steps are kept (the last 300 are)."], ["Regulă nerecunoscută. Exemplu: B3/S23, B36/S23 (HighLife), B2/S (Semințe).", "Rule not recognised. Examples: B3/S23, B36/S23 (HighLife), B2/S (Seeds)."], ["Selecția a fost exportată în format RLE.", "The selection was exported as RLE."], ["Tipar exportat în format RLE.", "Pattern exported as RLE."], ["Nu există nicio selecție.", "There is no selection."], ["Celulele din selecție au fost șterse.", "The cells in the selection were cleared."], ["Text RLE nerecunoscut.", "RLE text not recognised."], ["Copiat.", "Copied."], ["Copierea a fost refuzată; selectează textul manual.", "Copying was refused; select the text by hand."], ["Selectează textul manual.", "Select the text by hand."], ["Scrie un număr de generații mai mare ca zero.", "Enter a number of generations greater than zero."], ["Regulile care nasc celule din nimic (B0) nu pot fi calculate pe un plan nemărginit.", "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane."], ["Grila este goală.", "The grid is empty."]];
-const I18N_RULES=[["^Selecție de (\\d+)×(\\d+) celule\\. .*$", "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner."], ["^Regula activă: (.+)$", "Active rule: $1"], ["^Tiparul are (\\d+)×(\\d+) celule și nu încape în grila de (\\d+)×(\\d+)\\. .*$", "The pattern is $1×$2 cells and does not fit the $3×$4 grid. Make the cells smaller and try again."], ["^Importat: (\\d+) celule, (\\d+)×(\\d+)\\.(.*)$", "Imported: $1 cells, $2×$3.$4"], ["^Sub regula (\\S+) tiparul crește fără limită pe un plan nemărginit; HashLife s-a oprit singur după (\\d+) ms, iar grila a rămas neschimbată\\.$", "Under rule $1 the pattern grows without bound on an unbounded plane; HashLife stopped itself after $2 ms and the grid was left unchanged."], ["^După ([\\d.]+) de generații pe un plan nemărginit: ([\\d.]+) celule vii \\(HashLife, (\\d+) ms\\)\\. Tiparul s-a stins\\.$", "After $1 generations on an unbounded plane: $2 live cells (HashLife, $3 ms). The pattern died out."], ["^După ([\\d.]+) de generații pe un plan nemărginit: ([\\d.]+) celule vii \\(HashLife, (\\d+) ms\\)\\. Sunt prea multe celule ca să fie aduse în pagină\\.$", "After $1 generations on an unbounded plane: $2 live cells (HashLife, $3 ms). There are too many cells to bring back into the page."], ["^După ([\\d.]+) de generații pe un plan nemărginit: ([\\d.]+) celule vii \\(HashLife, (\\d+) ms\\)\\. Rezultatul se întinde pe ([\\d.]+)×([\\d.]+) celule și nu încape în grila de (\\d+)×(\\d+); grila a rămas neschimbată\\.$", "After $1 generations on an unbounded plane: $2 live cells (HashLife, $3 ms). The result spans $4×$5 cells and does not fit the $6×$7 grid; the grid was left unchanged."], ["^După ([\\d.]+) de generații pe un plan nemărginit: ([\\d.]+) celule vii \\(HashLife, (\\d+) ms\\)\\. Rezultatul a fost adus în grilă, centrat\\.$", "After $1 generations on an unbounded plane: $2 live cells (HashLife, $3 ms). The result was brought into the grid, centred."], ["^Nucleul WebAssembly nu a putut porni aici \\((.*)\\)\\.$", "The WebAssembly core could not start here ($1)."]];
-const I18N_SMALL={};
-"use strict";
-/* ---------- Limbi: româna este sursa; engleza se aplică peste pagină ---------- */
-const I18N={lang:"ro",exact:new Map(I18N_EXACT),rules:I18N_RULES.map(r=>[new RegExp(r[0]),r[1]]),small:I18N_SMALL,cache:new Map()};
-function tr(s){
-  if(I18N.lang==="ro"||typeof s!=="string"||!s)return s;
-  const hit=I18N.cache.get(s);if(hit!==undefined)return hit;
-  const lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0],core=s.trim();let out=I18N.exact.get(core);
-  if(out===undefined&&core.indexOf(" · ")>0&&!/^Entropi/.test(core))out=core.split(" · ").map(tr).join(" · ");
-  if(out===undefined)for(const r of I18N.rules){const m=r[0].exec(core);if(!m)continue;
-    out=r[1].replace(/\$([TS]?)(\d+)/g,(_,k,i)=>k==="T"?tr(m[+i]):k==="S"?(I18N.small[m[+i]]||m[+i]):m[+i]);break;}
-  if(out===undefined)out=core;
-  out=lead+out+tail;if(I18N.cache.size>3000)I18N.cache.clear();I18N.cache.set(s,out);return out;
-}
-(function(){
-  const ft=CanvasRenderingContext2D.prototype.fillText;
-  CanvasRenderingContext2D.prototype.fillText=function(t,x,y,m){return m===undefined?ft.call(this,tr(t),x,y):ft.call(this,tr(t),x,y,m);};
-  const ATTRS=["aria-label","placeholder"];
-  function node(n){
-    if(n.nodeType!==3)return;
-    if(n.__tr===n.nodeValue&&n.__ro!==undefined){if(I18N.lang==="ro"){n.__tr=n.__ro;n.nodeValue=n.__ro;}return;}
-    n.__ro=n.nodeValue;const t=tr(n.__ro);n.__tr=t;if(t!==n.nodeValue)n.nodeValue=t;
-  }
-  function walk(root){
-    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const all=[];while((n=w.nextNode()))if(n.parentNode&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))all.push(n);
-    all.forEach(node);
-    if(root.querySelectorAll)root.querySelectorAll("[aria-label],[placeholder]").forEach(e=>ATTRS.forEach(a=>{if(!e.hasAttribute(a))return;const k="__ro_"+a;if(e[k]===undefined)e[k]=e.getAttribute(a);e.setAttribute(a,I18N.lang==="ro"?e[k]:tr(e[k]));}));
-  }
-  function setLang(l){
-    I18N.lang=l;I18N.cache.clear();document.documentElement.lang=l;
-    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const all=[];while((n=w.nextNode()))all.push(n);
-    for(const x of all){if(x.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(x.parentNode.nodeName))continue;
-      if(x.__ro!==undefined&&x.__tr===x.nodeValue){const t=tr(x.__ro);x.__tr=t;x.nodeValue=t;}else node(x);}
-    walk(document.body);
-    const b=document.getElementById("lang");if(b)b.textContent=l==="ro"?"English":"Română";
-    try{localStorage.setItem("viata3d-limba",l);}catch(e){}
-  }
-  new MutationObserver(list=>{if(I18N.lang==="ro")return;
-    for(const m of list){if(m.type==="characterData")node(m.target);else m.addedNodes.forEach(a=>{if(a.nodeType===3)node(a);else if(a.nodeType===1)walk(a);});}
-  }).observe(document.body,{subtree:true,childList:true,characterData:true});
-  window.setLang=setLang;
-  const b=document.getElementById("lang");if(b)b.onclick=()=>setLang(I18N.lang==="ro"?"en":"ro");
-  let saved="ro";try{saved=localStorage.getItem("viata3d-limba")||"ro";}catch(e){}
-  if(saved==="en")setLang("en");
-})();
+@@I18N@@
 </script>
 </body>
 </html>

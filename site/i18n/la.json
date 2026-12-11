@@ -37,7 +37,7 @@
  "p3t": "Exemplar symbolicum, aperte dictum",
  "p3d": "Non est simulatio physica. Est automatum cellulare quod iis, quae de systematibus solaribus novimus, in universum simile est. Ubi simile sit et ubi non sit, infra scriptum est.",
  "studio_h": "Fenestrae verae, non simulacra",
- "studio_d": "Hae sunt imagines programmatum, ut re vera currunt, captae. Eorum facies adhuc Dacoromanice et Anglice tantum exstat.",
+ "studio_d": "Hae sunt imagines programmatum, ut re vera currunt, Dacoromanice aut Anglice captae. Programmata ipsa omnibus 27 linguis loquuntur.",
  "tab_system": "Systema",
  "tab_lab": "Laboratorium",
  "tab_classic": "Ludus classicus",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room et licentia",
  "cleanroom_d": "GENEZA ab initio scripta est, ex descriptionibus publicis algorithmorum et formarum. Nullum programma simile actum est, nullus codex alienus apertus; regulae in CLEANROOM.md sunt. Licentia: Apache-2.0.",
  "sec_langs": "27 linguae",
- "langs_d": "Haec pagina et README in 27 linguis exstant. Versiones, praeter Dacoromanicam et Anglicam, ope intellegentiae artificialis factae sunt neque ab iis, quibus hae linguae patriae sunt, recognitae; emendationes libenter accipiuntur. Programmata ipsa adhuc Dacoromanice et Anglice tantum exstant.",
+ "langs_d": "Haec pagina, README, enchiridion usoris et facies programmatum in 27 linguis exstant. Versiones, praeter Dacoromanicam et Anglicam, ope intellegentiae artificialis factae sunt neque ab iis, quibus hae linguae patriae sunt, recognitae; emendationes libenter accipiuntur.",
  "foot_family": "Pars familiae programmatum apud chiuta.ro.",
  "foot_version": "Versio 0.1.0 · Novissime renovata: die 11 Decembris 2026"
 }

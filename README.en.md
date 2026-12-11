@@ -55,8 +55,8 @@ and Playwright for Python with a Chromium.
 ## Known limits
 
 - The sound and speech synthesis are not covered by tests; neither is behaviour on a real phone.
-- The apps' interface exists in Romanian and English. This README and the presentation page are in 27 languages;
-  translations other than Romanian and English are AI-assisted and not reviewed by native speakers.
+- The apps, this README, the user guide and the presentation page are in 27 languages; translations other than Romanian and English
+  are AI-assisted and not reviewed by native speakers. In the apps, a message without a translation falls back to English.
 - The probe in the solar system follows simple rules; it is not a glider of the automaton.
 
 ## Licence and provenance

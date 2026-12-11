@@ -37,7 +37,7 @@
  "p3t": "Simboliko modelo, phendo putardes",
  "p3d": "Naj jekh simulacia fizikani. Si jekh automato celularo kaj mjal, baremes, kodolesa so žanas pala le sisteme solare. Kaj mjal thaj kaj či mjal, si ramome maj tele.",
  "studio_h": "Čače ferestre, na makete",
- "studio_d": "Si kapturi le aplikaciengi, sar phiren. Lengi interfaca si akana feri ande rumunikani thaj anglikani čhib.",
+ "studio_d": "Si kapturi le aplikaciengi, sar phiren, kerde ande rumunikani vaj anglikani čhib. Le aplikacii den duma sa le 27 čhiba.",
  "tab_system": "O sistemo",
  "tab_lab": "O laboratoro",
  "tab_classic": "Klasiko khelimos",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room thaj licenca",
  "cleanroom_d": "GENEZA si ramome katar zero, anda publiko deskripcii le algoritmenge thaj le formatonge. Či jekh aplikacia kaj mjal lasa či sas phiravdi thaj či jekh kodo avre manušengo či sas putardo; le reguli si ande CLEANROOM.md. Licenca: Apache-2.0.",
  "sec_langs": "27 čhiba",
- "langs_d": "Kadaja patrin thaj o README si ande 27 čhiba. Le amboldimata, avri katar e rumunikani thaj e anglikani, si kerde le IA-ke ažutimasa thaj naj dikhle katar manuša kaj den duma kodola čhiba katar o kher; le korekcii si mišto avile. Le aplikacii si akana feri ande rumunikani thaj anglikani čhib.",
+ "langs_d": "Kadaja patrin, o README, o gido le utilizatoresko thaj e interfaca le aplikaciengi si ande 27 čhiba. Le amboldimata, avri katar e rumunikani thaj e anglikani, si kerde le IA-ke ažutimasa thaj naj dikhle katar manuša kaj den duma kodola čhiba katar o kher; le korekcii si mišto avile.",
  "foot_family": "Si kotor anda e familia le aplikaciengi katar chiuta.ro.",
  "foot_version": "Versia 0.1.0 · Paluno nevjarimos: 11 decembro 2026"
 }

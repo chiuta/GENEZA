@@ -37,7 +37,7 @@
  "p3t": "Timsaliy model, açıq aytılğan",
  "p3d": "Bu fizikiy simulâtsiya degil. Bu — küneş sistemaları aqqında bilgenlerimizge umumen oşağan üceyre avtomatıdır. Qayda oşağanı ve qayda oşamağanı aşağıda yazılğan.",
  "studio_h": "Kerçek pencereler, maket degil",
- "studio_d": "Bular programmalarnıñ çalışqan vaqıtta alınğan ekran resimleridir. Olarnıñ interfeysi şimdilik rumın ve ingliz tillerinde bar.",
+ "studio_d": "Bular programmalarnıñ çalışqan vaqıtta alınğan ekran resimleridir; olar rumın ya da ingliz tilinde alınğan. Programmalarnıñ özü 27 tilniñ episinde laf ete.",
  "tab_system": "Sistema",
  "tab_lab": "Laboratoriya",
  "tab_classic": "Klassik oyun",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room ve litsenziya",
  "cleanroom_d": "GENEZA algoritmler ve formatlarnıñ açıq tasvirlerine esaslanıp sıfırdan yazılğan. İç bir oşağan programma çalıştırılmadı ve iç bir yabancı kod açılmadı; qaideler CLEANROOM.md faylındadır. Litsenziya: Apache-2.0.",
  "sec_langs": "27 til",
- "langs_d": "Bu saife ve README 27 tilde bar. Rumın ve ingliz tillerinden ğayrı tercimeler süniy zekâ yardımınen yapılğan ve ana tili olğan kişiler tarafından közden keçirilmegen; tüzetmeler memnüniyetnen qabul etilir. Programmalarnıñ özü şimdilik rumın ve ingliz tillerindedir.",
+ "langs_d": "Bu saife, README, qullanıcı qılavuzı ve programmalarnıñ interfeysi 27 tilde bar. Rumın ve ingliz tillerinden ğayrı tercimeler süniy zekâ yardımınen yapılğan ve ana tili olğan kişiler tarafından közden keçirilmegen; tüzetmeler memnüniyetnen qabul etilir.",
  "foot_family": "chiuta.ro-daki programmalar ailesiniñ bir qısmıdır.",
  "foot_version": "Versiya 0.1.0 · Soñki yañartuv: 2026 s. dekabr 11"
 }

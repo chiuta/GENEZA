@@ -37,7 +37,7 @@
  "p3t": "Symbolický model, povedané otvorene",
  "p3d": "Toto nie je fyzikálna simulácia. Je to celulárny automat, ktorý sa v hrubých rysoch podobá tomu, čo vieme o slnečných sústavách. Kde sa podobá a kde nie, je napísané nižšie.",
  "studio_h": "Skutočné okná, nie makety",
- "studio_d": "Sú to snímky aplikácií tak, ako bežia. Ich rozhranie je zatiaľ v rumunčine a angličtine.",
+ "studio_d": "Sú to snímky aplikácií tak, ako bežia, zhotovené v rumunčine alebo v angličtine. Samotné aplikácie hovoria všetkými 27 jazykmi.",
  "tab_system": "Sústava",
  "tab_lab": "Laboratórium",
  "tab_classic": "Klasická hra",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room a licencia",
  "cleanroom_d": "GENEZA je napísaná od nuly, z verejných opisov algoritmov a formátov. Žiadna podobná aplikácia nebola spustená a žiadny cudzí kód nebol otvorený; pravidlá sú v súbore CLEANROOM.md. Licencia: Apache-2.0.",
  "sec_langs": "27 jazykov",
- "langs_d": "Táto stránka a README existujú v 27 jazykoch. Preklady okrem rumunčiny a angličtiny vznikli s pomocou umelej inteligencie a neprešli kontrolou rodených hovoriacich; opravy sú vítané. Samotné aplikácie sú zatiaľ v rumunčine a angličtine.",
+ "langs_d": "Táto stránka, README, používateľská príručka a rozhranie aplikácií existujú v 27 jazykoch. Preklady okrem rumunčiny a angličtiny vznikli s pomocou umelej inteligencie a neprešli kontrolou rodených hovoriacich; opravy sú vítané.",
  "foot_family": "Súčasť rodiny aplikácií na chiuta.ro.",
  "foot_version": "Verzia 0.1.0 · Posledná aktualizácia: 11. decembra 2026"
 }

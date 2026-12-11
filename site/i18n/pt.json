@@ -37,7 +37,7 @@
  "p3t": "Um modelo simbólico, dito abertamente",
  "p3d": "Não é uma simulação física. É um autómato celular que se parece, em traços largos, com o que sabemos sobre os sistemas solares. Onde se parece e onde não, está escrito mais abaixo.",
  "studio_h": "Janelas reais, não maquetes",
- "studio_d": "São capturas das aplicações tal como funcionam. A sua interface existe, por agora, em romeno e em inglês.",
+ "studio_d": "São capturas das aplicações tal como funcionam, feitas em romeno ou em inglês. As próprias aplicações falam as 27 línguas.",
  "tab_system": "O sistema",
  "tab_lab": "O laboratório",
  "tab_classic": "Jogo clássico",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room e licença",
  "cleanroom_d": "GENEZA foi escrita de raiz, a partir de descrições públicas de algoritmos e formatos. Nenhuma aplicação semelhante foi executada e nenhum código de terceiros foi aberto; as regras estão em CLEANROOM.md. Licença: Apache-2.0.",
  "sec_langs": "27 línguas",
- "langs_d": "Esta página e o README existem em 27 línguas. As traduções, com exceção do romeno e do inglês, são assistidas por IA e não foram revistas por falantes nativos; as correções são bem-vindas. As próprias aplicações estão, por agora, em romeno e em inglês.",
+ "langs_d": "Esta página, o README, o guia do utilizador e a interface das aplicações existem em 27 línguas. As traduções, com exceção do romeno e do inglês, são assistidas por IA e não foram revistas por falantes nativos; as correções são bem-vindas.",
  "foot_family": "Faz parte da família de aplicações de chiuta.ro.",
  "foot_version": "Versão 0.1.0 · Última atualização: 11 de dezembro de 2026"
 }

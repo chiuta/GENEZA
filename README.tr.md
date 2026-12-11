@@ -55,14 +55,14 @@ ile bir Chromium'la birlikte Python için Playwright gerekir.
 ## Bilinen sınırlar
 
 - Ses ve konuşma sentezi testlerin kapsamında değildir; gerçek bir telefondaki davranış da öyle.
-- Uygulamaların arayüzü Rumence ve İngilizce olarak mevcut. Bu README ve tanıtım sayfası 27 dildedir;
-  Rumence ve İngilizce dışındaki çeviriler yapay zekâ desteklidir ve ana dili konuşurları tarafından gözden geçirilmemiştir.
+- Uygulamalar, bu README, kullanım kılavuzu ve tanıtım sayfası 27 dildedir; Rumence ve İngilizce dışındaki çeviriler
+  yapay zekâ desteklidir ve ana dili konuşurları tarafından gözden geçirilmemiştir. Uygulamalarda çevirisi olmayan bir ileti İngilizce gösterilir.
 - Güneş sistemindeki sonda basit kurallara uyar; otomatın bir planörü değildir.
 
 ## Lisans ve köken
 
 Apache-2.0 — bkz. [LICENSE](LICENSE) ve [NOTICE](NOTICE). Clean-room kuralları ve başvurulan her şey
 [CLEANROOM.md](CLEANROOM.md) dosyasındadır (Rumence). Belgelerin tamamı [Rumence README](README.md) ile
-[kullanım kılavuzunda](docs/GUIDE.en.md) bulunur.
+[kullanım kılavuzunda](docs/GUIDE.tr.md) bulunur.
 
 GENEZA, [chiuta.ro](https://chiuta.ro) adresindeki uygulama ailesinin bir parçasıdır.

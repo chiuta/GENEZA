@@ -55,14 +55,14 @@ et Playwright pro Python cum Chromium.
 ## Fines noti
 
 - Sonus et synthesis vocis probationibus non comprehenduntur; neque quomodo res in vero telephono se habeat.
-- Facies programmatum Dacoromanice et Anglice exstat. Hoc README et pagina praesentationis in 27 linguis sunt;
-  versiones, praeter Dacoromanicam et Anglicam, ope intellegentiae artificialis factae sunt neque ab iis, quibus hae linguae patriae sunt, recognitae.
+- Programmata, hoc README, enchiridion usoris et pagina praesentationis in 27 linguis sunt; versiones, praeter Dacoromanicam et Anglicam,
+  ope intellegentiae artificialis factae sunt neque ab iis, quibus hae linguae patriae sunt, recognitae. In programmatibus, nuntius versione carens Anglice ostenditur.
 - Sonda in systemate solari regulas simplices sequitur; figura labens automati non est.
 
 ## Licentia et origo
 
 Apache-2.0 — vide [LICENSE](LICENSE) et [NOTICE](NOTICE). Regulae clean-room et omnia quae consulta sunt in
 [CLEANROOM.md](CLEANROOM.md) (Dacoromanice) inveniuntur. Documenta plena sunt in [README Dacoromanico](README.md) et in
-[enchiridio usoris](docs/GUIDE.en.md).
+[enchiridio usoris](docs/GUIDE.la.md).
 
 GENEZA pars est familiae programmatum apud [chiuta.ro](https://chiuta.ro).

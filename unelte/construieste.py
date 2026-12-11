@@ -35,7 +35,7 @@ date = (f'const NUCLEU_WASM="{wasm}";\n'
 # ---- pagina 3D ----
 p = "pagini/3d/"
 cap, sim, ui, lab, start = (citeste(p + n) for n in ("head.html", "sim.js", "ui.js", "lab.js", "start.js"))
-i18n = citeste(p + "i18n_data.js") + citeste(p + "i18n_lab.js") + citeste(p + "i18n.js")
+i18n = citeste(p + "i18n_data.js") + citeste(p + "i18n_lab.js") + 'const I18N_KIND="3d";\n' + citeste("pagini/comun/i18n.js")
 pagina = (cap + '\n<script id="sim">\n' + sim + "</script>\n<script>\n" + date + ui + lab + start
           + "</script>\n<script>\n" + i18n + "</script>\n</body>\n</html>\n")
 os.makedirs("dist", exist_ok=True)
@@ -47,7 +47,22 @@ if folosite - existente:
     sys.exit(f"elemente folosite în script, dar absente din pagină: {sorted(folosite - existente)}")
 
 # ---- pagina clasică ----
-clasic = citeste("pagini/clasic/index.html").replace("@@NUCLEU_WASM@@", wasm)
+clasic = (citeste("pagini/clasic/index.html").replace("@@NUCLEU_WASM@@", wasm)
+          .replace("@@I18N@@", citeste("pagini/clasic/i18n_data.js") + 'const I18N_KIND="clasic";\n' + citeste("pagini/comun/i18n.js")))
 with open("dist/jocul-vietii.html", "w", encoding="utf-8") as f:
     f.write(clasic)
+# ---- pachetele de limbă: i18n/<cod>.json → dist/lang/3d-<cod>.js și dist/lang/clasic-<cod>.js ----
+import glob, shutil
+shutil.rmtree("dist/lang", ignore_errors=True)
+os.makedirs("dist/lang")
+pachete = sorted(glob.glob("i18n/*.json"))
+for cale in pachete:
+    cod = os.path.basename(cale)[:-5]
+    if cod.startswith("app."):
+        continue
+    pachet = json.load(open(cale, encoding="utf-8"))
+    for fel in ("3d", "clasic"):
+        with open(f"dist/lang/{fel}-{cod}.js", "w", encoding="utf-8") as f:
+            f.write(f'I18N_PACK("{cod}","{fel}",' + json.dumps(pachet[fel], ensure_ascii=False, separators=(",", ":")) + ");\n")
+print(f"dist/lang: {len(os.listdir('dist/lang')) // 2} limbi în afară de română și engleză")
 print(f"dist/viata3d.html {len(pagina.encode()) // 1024} KB · dist/jocul-vietii.html {len(clasic.encode()) // 1024} KB · nucleu {os.path.getsize(WASM) // 1024} KB")

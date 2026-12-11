@@ -37,7 +37,7 @@
  "p3t": "Simboličan model, otvoreno rečeno",
  "p3d": "Ovo nije fizikalna simulacija. To je stanični automat koji u grubim crtama nalikuje onome što znamo o sunčevim sustavima. Gdje nalikuje, a gdje ne, piše niže.",
  "studio_h": "Stvarni prozori, ne makete",
- "studio_d": "Ovo su snimke zaslona aplikacija onakvih kakve rade. Njihovo sučelje zasad postoji na rumunjskom i engleskom.",
+ "studio_d": "Ovo su snimke zaslona aplikacija onakvih kakve rade, snimljene na rumunjskom ili engleskom. Same aplikacije govore svih 27 jezika.",
  "tab_system": "Sustav",
  "tab_lab": "Laboratorij",
  "tab_classic": "Klasična igra",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room i licencija",
  "cleanroom_d": "GENEZA je napisana od nule, prema javnim opisima algoritama i formata. Nijedna slična aplikacija nije pokrenuta i nijedan tuđi kod nije otvoren; pravila su u datoteci CLEANROOM.md. Licencija: Apache-2.0.",
  "sec_langs": "27 jezika",
- "langs_d": "Ova stranica i README postoje na 27 jezika. Prijevodi, osim rumunjskog i engleskog, nastali su uz pomoć umjetne inteligencije i nisu ih pregledali izvorni govornici; ispravci su dobrodošli. Same aplikacije zasad su na rumunjskom i engleskom.",
+ "langs_d": "Ova stranica, README, korisnički vodič i sučelje aplikacija postoje na 27 jezika. Prijevodi, osim rumunjskog i engleskog, nastali su uz pomoć umjetne inteligencije i nisu ih pregledali izvorni govornici; ispravci su dobrodošli.",
  "foot_family": "Dio obitelji aplikacija na chiuta.ro.",
  "foot_version": "Verzija 0.1.0 · Zadnje ažuriranje: 11. prosinca 2026."
 }

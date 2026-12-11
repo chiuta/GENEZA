@@ -55,14 +55,14 @@ Kell hozzá Rust a `wasm32-unknown-unknown` céllal, Python 3, a tesztekhez pedi
 ## Ismert korlátok
 
 - A hangot és a beszédszintézist nem fedik le tesztek; a valódi telefonon való működést sem.
-- Az alkalmazások felülete románul és angolul érhető el. Ez a README és a bemutatóoldal 27 nyelven olvasható;
-  a román és az angol kivételével a fordítások MI segítségével készültek, és anyanyelvi beszélők nem nézték át őket.
+- Az alkalmazások, ez a README, a felhasználói útmutató és a bemutatóoldal 27 nyelven érhető el; a román és az angol kivételével a fordítások
+  MI segítségével készültek, és anyanyelvi beszélők nem nézték át őket. Az alkalmazásokban a lefordítatlan üzenetek angolul jelennek meg.
 - A naprendszerbeli szonda egyszerű szabályokat követ; nem az automata siklója.
 
 ## Licenc és eredet
 
 Apache-2.0 — lásd: [LICENSE](LICENSE) és [NOTICE](NOTICE). A clean-room szabályok és minden, amit felhasználtunk forrásként, a
 [CLEANROOM.md](CLEANROOM.md) fájlban található (román nyelven). A teljes dokumentáció a [román README-ben](README.md) és a
-[felhasználói útmutatóban](docs/GUIDE.en.md) olvasható.
+[felhasználói útmutatóban](docs/GUIDE.hu.md) olvasható.
 
 A GENEZA a [chiuta.ro](https://chiuta.ro) alkalmazáscsaládjának része.

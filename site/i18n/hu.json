@@ -37,7 +37,7 @@
  "p3t": "Jelképes modell, nyíltan kimondva",
  "p3d": "Ez nem fizikai szimuláció. Sejtautomata, amely nagy vonalakban hasonlít arra, amit a naprendszerekről tudunk. Hogy miben hasonlít és miben nem, az lentebb olvasható.",
  "studio_h": "Valódi ablakok, nem makettek",
- "studio_d": "Ezek a futó alkalmazásokról készült képernyőképek. A felületük egyelőre románul és angolul érhető el.",
+ "studio_d": "Ezek a futó alkalmazásokról készült képernyőképek, román vagy angol nyelven. Maguk az alkalmazások mind a 27 nyelven beszélnek.",
  "tab_system": "A rendszer",
  "tab_lab": "A laboratórium",
  "tab_classic": "Klasszikus játék",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room és licenc",
  "cleanroom_d": "A GENEZA a nulláról íródott, algoritmusok és formátumok nyilvános leírásai alapján. Egyetlen hasonló alkalmazást sem futtattunk, és idegen kódot sem nyitottunk meg; a szabályok a CLEANROOM.md fájlban vannak. Licenc: Apache-2.0.",
  "sec_langs": "27 nyelv",
- "langs_d": "Ez az oldal és a README 27 nyelven érhető el. A román és az angol kivételével a fordítások MI segítségével készültek, és anyanyelvi beszélők nem nézték át őket; a javításokat szívesen fogadjuk. Maguk az alkalmazások egyelőre románul és angolul érhetők el.",
+ "langs_d": "Ez az oldal, a README, a felhasználói útmutató és az alkalmazások felülete 27 nyelven érhető el. A román és az angol kivételével a fordítások MI segítségével készültek, és anyanyelvi beszélők nem nézték át őket; a javításokat szívesen fogadjuk.",
  "foot_family": "A chiuta.ro alkalmazáscsaládjának része.",
  "foot_version": "Verzió: 0.1.0 · Utolsó frissítés: 2026. december 11."
 }

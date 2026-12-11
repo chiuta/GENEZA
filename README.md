@@ -71,7 +71,8 @@ viata --hashlife 1000000 --rle tipar.rle      # Jocul Vieții în terminal
 | `date` | rezultatele uneltelor, încorporate în pagină (`make date` le recalculează) |
 | `teste` | paginile în browser și egalitatea JavaScript = Rust |
 | `site` | pagina de prezentare, în 27 de limbi (`python3 site/build.py`) |
-| `docs` | [ghidul de utilizare](docs/GHID.md) și notele de traducere |
+| `i18n` | pachetele de limbă ale aplicațiilor (25 de limbi; româna și engleza stau în paginile-sursă) |
+| `docs` | [ghidul de utilizare](docs/GHID.md), în 27 de limbi, și notele de traducere |
 
 ## Ce am aflat pe drum
 
@@ -84,9 +85,9 @@ viata --hashlife 1000000 --rle tipar.rle      # Jocul Vieții în terminal
 ## Limite cunoscute
 
 - Sunetul și sinteza vocală nu sunt acoperite de teste; nici comportarea pe un telefon real.
-- Interfața aplicațiilor există în română și engleză. Pagina de prezentare și README-ul sunt în 27 de limbi;
-  traducerile, în afară de română și engleză, sunt asistate de IA și nerevizuite (vezi [docs/TRADUCERI.md](docs/TRADUCERI.md)).
-- Traducerea interfeței se face prin potrivire de text: un mesaj nou rămâne în română până primește o intrare.
+- Aplicațiile, README-ul, ghidul de utilizare și pagina de prezentare sunt în 27 de limbi; traducerile, în afară de română și
+  engleză, sunt asistate de IA și nerevizuite (vezi [docs/TRADUCERI.md](docs/TRADUCERI.md)). În aplicații, un mesaj fără traducere
+  apare în engleză, iar pachetele de limbă stau în `lang/`, lângă pagină.
 - Sonda din sistemul solar urmează reguli simple, nu este un planor al automatului.
 
 ## Licență și proveniență

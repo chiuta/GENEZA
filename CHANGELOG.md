@@ -15,6 +15,7 @@ Prima versiune publică.
 - **Un singur nucleu Rust** pentru praf și planete, în pagină prin WebAssembly; cale JavaScript de rezervă, verificată
   la fiecare rulare că dă același univers.
 - **Unelte**: `recensamant`, `planor3d` (cu `--atlas`), `ciocniri`, `viata`.
-- Interfață în română și engleză; pagină de prezentare și README în 27 de limbi.
+- Interfață, ghid de utilizare, README și pagină de prezentare în 27 de limbi (25 dintre ele asistate de IA, nerevizuite).
+- Lista de planete și panourile legate de ea explică de ce sunt goale înainte de aprinderea Soarelui.
 
 Limite cunoscute: sunetul, vocea și telefoanele reale nu au fost verificate.

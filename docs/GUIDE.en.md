@@ -1,6 +1,6 @@
 # GENEZA — user guide
 
-[Română](GHID.md)
+[Română](GHID.md) · English
 
 Version: 0.1.0 · Last updated: 11 December 2026
 

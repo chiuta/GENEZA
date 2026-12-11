@@ -4,7 +4,28 @@ Toate traducerile, în afară de română și engleză, sunt asistate de IA și 
 
 Cel mai puțin sigure, după spusele traducătorilor: rmy, crh, rue; apoi yi, la, eo.
 
-Interfața aplicațiilor există doar în română și engleză; numele „Viața 3D / Life 3D” a fost tradus în unele limbi și lăsat în engleză în altele.
+## Interfața aplicațiilor
+
+Din 11 decembrie 2026 și interfața celor două aplicații este în 27 de limbi. Româna este sursa, engleza este încorporată în
+pagină, iar celelalte 25 sunt pachete (`i18n/<cod>.json` → `lang/3d-<cod>.js` și `lang/clasic-<cod>.js`) încărcate la cerere.
+Un text care lipsește dintr-un pachet apare în engleză. `python3 unelte/verifica_traduceri.py` verifică doar forma
+(chei, marcaje `$1`/`$T2`, spații), nu calitatea.
+
+Ce au semnalat traducătorii, în toate limbile:
+
+- **Acordul cu numerele.** Ca să evite cazurile și pluralul, multe șabloane au forma „etichetă: număr”; se citesc sec, iar unele
+  sunt greșite pentru 1 sau pentru 2–4 (limbile slave).
+- **Acordul cuvintelor înlocuite.** Numele de planete și adjectivele de zonă intră în propoziții fără flexiune.
+- **Termeni ghiciți**, fără echivalent consacrat: „ridicare stelară”, „carotă”, „căsuțe” (demonul lui Maxwell), „naturi moarte”,
+  „pliază curba”, stadiul „Spațiu”.
+- **Ghilimelele** sunt “ ” peste tot, nu cele native.
+- Încrederea declarată: scăzută pentru rmy, crh și rue; medie-scăzută pentru mk, sq, yi (termeni tehnici) și la; medie sau bună
+  pentru celelalte. Niciuna nu a fost revizuită de un vorbitor nativ.
+
+Ghidul de utilizare (`docs/GUIDE.<cod>.md`) este tradus în aceleași limbi; în idiș, săgețile dintre epoci sunt întoarse pentru
+scrierea de la dreapta la stânga.
+
+## Pagina de prezentare și README
 
 ## fr
 

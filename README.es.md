@@ -55,14 +55,14 @@ y Playwright para Python con un Chromium.
 ## Límites conocidos
 
 - El sonido y la síntesis de voz no están cubiertos por las pruebas; tampoco el comportamiento en un teléfono real.
-- La interfaz de las aplicaciones existe en rumano e inglés. Este README y la página de presentación están en 27 idiomas;
-  las traducciones distintas del rumano y el inglés están asistidas por IA y no han sido revisadas por hablantes nativos.
+- Las aplicaciones, este README, la guía de usuario y la página de presentación están en 27 idiomas; las traducciones distintas del rumano y el inglés
+  están asistidas por IA y no han sido revisadas por hablantes nativos. En las aplicaciones, un mensaje sin traducción se muestra en inglés.
 - La sonda del sistema solar sigue reglas sencillas; no es un planeador del autómata.
 
 ## Licencia y procedencia
 
 Apache-2.0 — véanse [LICENSE](LICENSE) y [NOTICE](NOTICE). Las reglas clean-room y todo lo que se consultó están en
 [CLEANROOM.md](CLEANROOM.md) (en rumano). La documentación completa está en el [README en rumano](README.md) y en la
-[guía de usuario](docs/GUIDE.en.md).
+[guía de usuario](docs/GUIDE.es.md).
 
 GENEZA forma parte de la familia de aplicaciones de [chiuta.ro](https://chiuta.ro).

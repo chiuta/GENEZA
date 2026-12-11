@@ -55,14 +55,14 @@ dhe Playwright për Python me një Chromium.
 ## Kufizime të njohura
 
 - Tingulli dhe sinteza e të folurit nuk mbulohen nga testet; as sjellja në një telefon të vërtetë.
-- Ndërfaqja e aplikacioneve ekziston në rumanisht dhe anglisht. Kjo README dhe faqja e prezantimit janë në 27 gjuhë;
-  përkthimet, përveç rumanishtes dhe anglishtes, janë bërë me ndihmën e IA-së dhe nuk janë rishikuar nga folës amtarë.
+- Aplikacionet, kjo README, udhëzuesi i përdoruesit dhe faqja e prezantimit janë në 27 gjuhë; përkthimet, përveç rumanishtes dhe anglishtes,
+  janë bërë me ndihmën e IA-së dhe nuk janë rishikuar nga folës amtarë. Në aplikacione, një mesazh pa përkthim shfaqet në anglisht.
 - Sonda në sistemin diellor ndjek rregulla të thjeshta; ajo nuk është planer i automatit.
 
 ## Licenca dhe prejardhja
 
 Apache-2.0 — shih [LICENSE](LICENSE) dhe [NOTICE](NOTICE). Rregullat clean-room dhe gjithçka që u konsultua gjenden në
 [CLEANROOM.md](CLEANROOM.md) (në rumanisht). Dokumentacioni i plotë është te [README-ja rumanisht](README.md) dhe te
-[udhëzuesi i përdoruesit](docs/GUIDE.en.md).
+[udhëzuesi i përdoruesit](docs/GUIDE.sq.md).
 
 GENEZA është pjesë e familjes së aplikacioneve në [chiuta.ro](https://chiuta.ro).

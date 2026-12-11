@@ -37,7 +37,7 @@
  "p3t": "Model symboliczny, powiedziane otwarcie",
  "p3d": "To nie jest symulacja fizyczna. To automat komórkowy, który z grubsza przypomina to, co wiemy o układach planetarnych. Gdzie przypomina, a gdzie nie, napisano niżej.",
  "studio_h": "Prawdziwe okna, nie makiety",
- "studio_d": "To zrzuty ekranu aplikacji w trakcie działania. Ich interfejs istnieje na razie po rumuńsku i po angielsku.",
+ "studio_d": "To zrzuty ekranu aplikacji w trakcie działania, wykonane po rumuńsku albo po angielsku. Same aplikacje mówią we wszystkich 27 językach.",
  "tab_system": "Układ",
  "tab_lab": "Laboratorium",
  "tab_classic": "Klasyczna gra",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room i licencja",
  "cleanroom_d": "GENEZA została napisana od zera, na podstawie publicznych opisów algorytmów i formatów. Nie uruchomiono żadnej podobnej aplikacji i nie otwarto żadnego cudzego kodu; zasady są w pliku CLEANROOM.md. Licencja: Apache-2.0.",
  "sec_langs": "27 języków",
- "langs_d": "Ta strona i README istnieją w 27 językach. Tłumaczenia inne niż rumuńskie i angielskie powstały z pomocą SI i nie zostały sprawdzone przez rodzimych użytkowników języka; poprawki są mile widziane. Same aplikacje są na razie po rumuńsku i po angielsku.",
+ "langs_d": "Ta strona, README, podręcznik użytkownika i interfejs aplikacji istnieją w 27 językach. Tłumaczenia inne niż rumuńskie i angielskie powstały z pomocą SI i nie zostały sprawdzone przez rodzimych użytkowników języka; poprawki są mile widziane.",
  "foot_family": "Część rodziny aplikacji na chiuta.ro.",
  "foot_version": "Wersja 0.1.0 · Ostatnia aktualizacja: 11 grudnia 2026"
 }

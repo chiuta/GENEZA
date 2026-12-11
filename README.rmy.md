@@ -55,14 +55,14 @@ thaj Playwright anda Python jekhe Chromiumosa.
 ## Žangle limite
 
 - O suneto thaj e sinteza le glasoski naj učharde testonca; či sar phirel pe jekh čačo telefono.
-- E interfaca le aplikaciengi si ande rumunikani thaj anglikani čhib. Kadava README thaj e patrin la prezentaciaki si ande 27 čhiba;
-  le amboldimata, avri katar e rumunikani thaj e anglikani, si kerde le IA-ke ažutimasa thaj naj dikhle katar manuša kaj den duma kodola čhiba katar o kher.
+- Le aplikacii, kadava README, o gido le utilizatoresko thaj e patrin la prezentaciaki si ande 27 čhiba; le amboldimata, avri katar e rumunikani thaj e anglikani,
+  si kerde le IA-ke ažutimasa thaj naj dikhle katar manuša kaj den duma kodola čhiba katar o kher. Ande le aplikacii, jekh mesažo bi amboldimasko sikadol ande anglikani čhib.
 - E sonda anda o sistemo solaro žal pala prosti reguli; naj jekh planoro le automatosko.
 
 ## Licenca thaj katar avel
 
 Apache-2.0 — dikh [LICENSE](LICENSE) thaj [NOTICE](NOTICE). Le reguli clean-room thaj sa so sas dikhlo si ande
 [CLEANROOM.md](CLEANROOM.md) (ande rumunikani čhib). E intrego dokumentacia si ando [README rumunikano](README.md) thaj ando
-[gido le utilizatoresko](docs/GUIDE.en.md).
+[gido le utilizatoresko](docs/GUIDE.rmy.md).
 
 GENEZA si kotor anda e familia le aplikaciengi katar [chiuta.ro](https://chiuta.ro).

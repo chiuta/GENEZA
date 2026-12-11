@@ -37,7 +37,7 @@
  "p3t": "Simbola modelo, malkaŝe dirite",
  "p3d": "Tio ne estas fizika simulado. Ĝi estas ĉela aŭtomato, kiu ĝenerale similas tion, kion ni scias pri sunsistemoj. Kie ĝi similas kaj kie ne, estas skribite ĉi-sube.",
  "studio_h": "Veraj fenestroj, ne maketoj",
- "studio_d": "Jen ekrankopioj de la aplikaĵoj tiel, kiel ili ruliĝas. Ilia interfaco ekzistas nuntempe en la rumana kaj la angla.",
+ "studio_d": "Jen ekrankopioj de la aplikaĵoj tiel, kiel ili ruliĝas, faritaj en la rumana aŭ en la angla. La aplikaĵoj mem parolas ĉiujn 27 lingvojn.",
  "tab_system": "La sistemo",
  "tab_lab": "La laboratorio",
  "tab_classic": "Klasika ludo",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room kaj permesilo",
  "cleanroom_d": "GENEZA estas verkita de nulo, laŭ publikaj priskriboj de algoritmoj kaj formatoj. Neniu simila aplikaĵo estis rulita kaj neniu fremda kodo estis malfermita; la reguloj estas en CLEANROOM.md. Permesilo: Apache-2.0.",
  "sec_langs": "27 lingvoj",
- "langs_d": "Ĉi tiu paĝo kaj la README ekzistas en 27 lingvoj. La tradukoj, krom la rumana kaj la angla, estas faritaj kun helpo de artefarita inteligento kaj ne reviziitaj de denaskaj parolantoj; korektoj estas bonvenaj. La aplikaĵoj mem estas nuntempe en la rumana kaj la angla.",
+ "langs_d": "Ĉi tiu paĝo, la README, la gvidilo por uzantoj kaj la interfaco de la aplikaĵoj ekzistas en 27 lingvoj. La tradukoj, krom la rumana kaj la angla, estas faritaj kun helpo de artefarita inteligento kaj ne reviziitaj de denaskaj parolantoj; korektoj estas bonvenaj.",
  "foot_family": "Parto de la familio de aplikaĵoj ĉe chiuta.ro.",
  "foot_version": "Versio 0.1.0 · Laste ĝisdatigita: la 11-an de decembro 2026"
 }

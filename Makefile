@@ -8,6 +8,7 @@
 
 all:
 	cargo build --release
+	node unelte/sursa_traduceri.js
 	python3 unelte/construieste.py
 
 site: all
@@ -15,6 +16,7 @@ site: all
 	python3 site/build.py --strict
 
 test: all
+	python3 unelte/verifica_traduceri.py
 	cargo test --release
 	node teste/egalitate.js
 	python3 teste/test_pagini.py dist/viata3d.html dist/jocul-vietii.html

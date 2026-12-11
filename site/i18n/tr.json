@@ -37,7 +37,7 @@
  "p3t": "Simgesel bir model, açıkça söylenmiş",
  "p3d": "Bu bir fizik simülasyonu değildir. Güneş sistemleri hakkında bildiklerimize kabaca benzeyen bir hücresel otomattır. Nerede benzediği, nerede benzemediği aşağıda yazıyor.",
  "studio_h": "Gerçek pencereler, maket değil",
- "studio_d": "Bunlar uygulamaların çalışırken alınmış ekran görüntüleridir. Arayüzleri şimdilik Rumence ve İngilizce olarak var.",
+ "studio_d": "Bunlar uygulamaların çalışırken alınmış ekran görüntüleridir; Rumence ya da İngilizce arayüzle çekildiler. Uygulamaların kendisi 27 dilin hepsini konuşur.",
  "tab_system": "Sistem",
  "tab_lab": "Laboratuvar",
  "tab_classic": "Klasik oyun",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room ve lisans",
  "cleanroom_d": "GENEZA, algoritmaların ve biçimlerin herkese açık tanımlarından yola çıkılarak sıfırdan yazıldı. Benzer hiçbir uygulama çalıştırılmadı, üçüncü taraflara ait hiçbir kod açılmadı; kurallar CLEANROOM.md dosyasındadır. Lisans: Apache-2.0.",
  "sec_langs": "27 dil",
- "langs_d": "Bu sayfa ve README 27 dilde mevcut. Rumence ve İngilizce dışındaki çeviriler yapay zekâ desteklidir ve ana dili konuşurları tarafından gözden geçirilmemiştir; düzeltmeler memnuniyetle karşılanır. Uygulamaların kendisi şimdilik Rumence ve İngilizcedir.",
+ "langs_d": "Bu sayfa, README, kullanım kılavuzu ve uygulamaların arayüzü 27 dilde mevcut. Rumence ve İngilizce dışındaki çeviriler yapay zekâ desteklidir ve ana dili konuşurları tarafından gözden geçirilmemiştir; düzeltmeler memnuniyetle karşılanır.",
  "foot_family": "chiuta.ro'daki uygulama ailesinin bir parçasıdır.",
  "foot_version": "Sürüm 0.1.0 · Son güncelleme: 11 Aralık 2026"
 }

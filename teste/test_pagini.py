@@ -117,6 +117,30 @@ async def laborator(ctx, cale):
     await pg.click("#narr"); verifica("povestitorul pornește sau spune că nu are voce", (await pg.inner_text("#narr")).startswith("Povestitor: "))
     verifica("laboratorul nu are erori JavaScript", not erori, erori[:3])
 
+LIMBI = "fr it es pt de hu uk rmy tr crh ru sr sk bg hr el yi cs pl hy rue sq mk eo la".split()
+
+async def limbi(ctx, cale, titlu_ro):
+    """Fiecare dintre cele 25 de pachete se încarcă, schimbă titlul și nu produce erori; idișul trece pe dreapta-stânga."""
+    pg = await ctx.new_page(); erori = []
+    pg.on("pageerror", lambda e: erori.append(str(e)))
+    await pg.goto("file://" + os.path.abspath(cale)); await pg.wait_for_timeout(300)
+    rele = []
+    for c in LIMBI:
+        await pg.select_option("#lang", c)
+        try:
+            await pg.wait_for_function(f"I18N.lang==='{c}'", timeout=5000)
+        except Exception:
+            rele.append(c + ": pachetul nu s-a încărcat"); continue
+        await pg.wait_for_timeout(120)
+        t = (await pg.inner_text("h1")).replace("\n", " ")
+        d = await pg.evaluate("document.documentElement.dir")
+        if t == titlu_ro or (c == "yi") != (d == "rtl") or await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth") > 2:
+            rele.append(f"{c}: titlu {t!r}, dir {d}")
+    await pg.select_option("#lang", "ro"); await pg.wait_for_timeout(150)
+    verifica(f"cele 25 de pachete de limbă se aplică ({os.path.basename(cale)})", not rele and not erori, (rele + erori)[:4])
+    verifica("întoarcerea la română reface textul sursă", (await pg.inner_text("h1")).replace("\n", " ") == titlu_ro, await pg.inner_text("h1"))
+    await pg.evaluate("localStorage.clear()"); await pg.close()
+
 async def pagina_clasica(ctx, cale):
     pg = await ctx.new_page(); erori = []
     pg.on("pageerror", lambda e: erori.append(str(e)))
@@ -143,6 +167,7 @@ async def main():
         ctx = await b.new_context(viewport={"width": 1200, "height": 900})
         print("Viața 3D"); await pagina_3d(ctx, sys.argv[1])
         print("Laborator"); await laborator(ctx, sys.argv[1])
+        print("Limbi"); await limbi(ctx, sys.argv[1], "VIAȚA 3D · SISTEMUL SOLAR"); await limbi(ctx, sys.argv[2], "JOCUL VIEȚII")
         print("Jocul Vieții clasic"); await pagina_clasica(ctx, sys.argv[2])
         tel = await b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
         pg = await tel.new_page(); await pg.goto("file://" + os.path.abspath(sys.argv[1])); await pg.wait_for_timeout(1500)

@@ -55,14 +55,14 @@ em de Chromium ile beraber Python içün Playwright kerek.
 ## Belli sıñırlar
 
 - Ses ve nutuq sintezi testlernen qaplanmağan; kerçek telefondaki davranış da.
-- Programmalarnıñ interfeysi rumın ve ingliz tillerinde bar. Bu README ve taqdim saifesi 27 tildedir;
-  rumın ve ingliz tillerinden ğayrı tercimeler süniy zekâ yardımınen yapılğan ve ana tili olğan kişiler tarafından közden keçirilmegen.
+- Programmalar, bu README, qullanıcı qılavuzı ve taqdim saifesi 27 tildedir; rumın ve ingliz tillerinden ğayrı tercimeler
+  süniy zekâ yardımınen yapılğan ve ana tili olğan kişiler tarafından közden keçirilmegen. Programmalarda tercimesi olmağan beyanat ingliz tilinde kösterile.
 - Küneş sistemasındaki zond sade qaidelerge köre areket ete; o avtomatnıñ planeri degil.
 
 ## Litsenziya ve menşe
 
 Apache-2.0 — baqıñız: [LICENSE](LICENSE) ve [NOTICE](NOTICE). Clean-room qaideleri ve qullanılğan er şey
 [CLEANROOM.md](CLEANROOM.md) faylındadır (rumın tilinde). Tam vesiqalar [rumın tilindeki README](README.md) ve
-[qullanıcı qılavuzında](docs/GUIDE.en.md) buluna.
+[qullanıcı qılavuzında](docs/GUIDE.crh.md) buluna.
 
 GENEZA [chiuta.ro](https://chiuta.ro) saytındaki programmalar ailesiniñ bir qısmıdır.

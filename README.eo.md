@@ -55,14 +55,14 @@ kaj Playwright por Python kun Chromium.
 ## Konataj limoj
 
 - La sono kaj la parolsintezo ne estas kovrataj de testoj; same ne la konduto sur reala telefono.
-- La interfaco de la aplikaĵoj ekzistas en la rumana kaj la angla. Ĉi tiu README kaj la prezentpaĝo estas en 27 lingvoj;
-  la tradukoj, krom la rumana kaj la angla, estas faritaj kun helpo de artefarita inteligento kaj ne reviziitaj de denaskaj parolantoj.
+- La aplikaĵoj, ĉi tiu README, la gvidilo por uzantoj kaj la prezentpaĝo estas en 27 lingvoj; la tradukoj, krom la rumana kaj la angla,
+  estas faritaj kun helpo de artefarita inteligento kaj ne reviziitaj de denaskaj parolantoj. En la aplikaĵoj, mesaĝo sen traduko aperas en la angla.
 - La sondilo en la sunsistemo sekvas simplajn regulojn; ĝi ne estas glisilo de la aŭtomato.
 
 ## Permesilo kaj deveno
 
 Apache-2.0 — vidu [LICENSE](LICENSE) kaj [NOTICE](NOTICE). La clean-room-reguloj kaj ĉio, kio estis konsultita, troviĝas en
 [CLEANROOM.md](CLEANROOM.md) (en la rumana). La plena dokumentaro estas en la [rumana README](README.md) kaj en la
-[gvidilo por uzantoj](docs/GUIDE.en.md).
+[gvidilo por uzantoj](docs/GUIDE.eo.md).
 
 GENEZA estas parto de la familio de aplikaĵoj ĉe [chiuta.ro](https://chiuta.ro).

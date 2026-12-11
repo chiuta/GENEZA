@@ -61,6 +61,10 @@ for nume in ("viata3d.html", "jocul-vietii.html"):
     if src.exists():
         (ROOT / "app").mkdir(exist_ok=True)
         shutil.copyfile(src, ROOT / "app" / nume)
+# pachetele de limbă ale aplicațiilor stau lângă ele
+if (ROOT.parent / "dist" / "lang").exists():
+    shutil.rmtree(ROOT / "app" / "lang", ignore_errors=True)
+    shutil.copytree(ROOT.parent / "dist" / "lang", ROOT / "app" / "lang")
 
 CSS = """
 :root{--night:#07182a;--plate:#0f2a43;--ink:#eaf3fb;--ink2:#a9c3da;--line:#24425f;--sun:#ffc933;--sun2:#ffd75c;
@@ -314,7 +318,7 @@ def page(code, fixed):
 <h1 class="title">GENE<span>ZA</span></h1>
 <p class="tag">{h(t['tagline'])}</p>
 <p class="sub">{h(t['hero_sub'])}</p>
-<div class="cta"><a class="btn btn-sun" href="{pre}app/viata3d.html">{h(t['cta_open'])}</a><a class="btn btn-line" href="{pre}app/jocul-vietii.html">{h(t['cta_classic'])}</a><a class="btn btn-line" href="{REPO}">{h(t['cta_source'])}</a></div>
+<div class="cta"><a class="btn btn-sun" href="{pre}app/viata3d.html?lang={code}">{h(t['cta_open'])}</a><a class="btn btn-line" href="{pre}app/jocul-vietii.html?lang={code}">{h(t['cta_classic'])}</a><a class="btn btn-line" href="{REPO}">{h(t['cta_source'])}</a></div>
 </div>
 <div class="plate">
 <canvas id="stage" class="stage" width="720" height="460" role="img" aria-label="{h(t['plate_h'])}"></canvas>

@@ -23,7 +23,7 @@ const canSpeak=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtter
 function say(t){
   if(!canSpeak)return;
   if(speechSynthesis.speaking){narrNext=t;return;}
-  const u=new SpeechSynthesisUtterance(tr(t));u.lang=langNow()==="en"?"en-GB":"ro-RO";u.rate=1.05;
+  const u=new SpeechSynthesisUtterance(tr(t));u.lang={ro:"ro-RO",en:"en-GB"}[langNow()]||langNow();u.rate=1.05;
   u.onend=()=>{if(narrNext&&narr){const n=narrNext;narrNext="";say(n);}};
   speechSynthesis.speak(u);
 }

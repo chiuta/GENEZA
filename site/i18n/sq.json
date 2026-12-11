@@ -37,7 +37,7 @@
  "p3t": "Model simbolik, i thënë hapur",
  "p3d": "Ky nuk është simulim fizik. Është një automat qelizor që u ngjan në vija të trasha atyre që dimë për sistemet diellore. Ku u ngjan dhe ku jo, shkruhet më poshtë.",
  "studio_h": "Dritare të vërteta, jo maketa",
- "studio_d": "Këto janë pamje të aplikacioneve ashtu siç punojnë. Ndërfaqja e tyre ekziston tani për tani në rumanisht dhe anglisht.",
+ "studio_d": "Këto janë pamje të aplikacioneve ashtu siç punojnë, të marra në rumanisht ose në anglisht. Vetë aplikacionet i flasin të 27 gjuhët.",
  "tab_system": "Sistemi",
  "tab_lab": "Laboratori",
  "tab_classic": "Loja klasike",
@@ -81,7 +81,7 @@
  "sec_cleanroom": "Clean-room dhe licenca",
  "cleanroom_d": "GENEZA është shkruar nga e para, nga përshkrime publike të algoritmeve dhe formateve. Nuk u ekzekutua asnjë aplikacion i ngjashëm dhe nuk u hap asnjë kod i palëve të treta; rregullat janë në CLEANROOM.md. Licenca: Apache-2.0.",
  "sec_langs": "27 gjuhë",
- "langs_d": "Kjo faqe dhe README-ja ekzistojnë në 27 gjuhë. Përkthimet, përveç rumanishtes dhe anglishtes, janë bërë me ndihmën e IA-së dhe nuk janë rishikuar nga folës amtarë; korrigjimet janë të mirëseardhura. Vetë aplikacionet janë tani për tani në rumanisht dhe anglisht.",
+ "langs_d": "Kjo faqe, README-ja, udhëzuesi i përdoruesit dhe ndërfaqja e aplikacioneve ekzistojnë në 27 gjuhë. Përkthimet, përveç rumanishtes dhe anglishtes, janë bërë me ndihmën e IA-së dhe nuk janë rishikuar nga folës amtarë; korrigjimet janë të mirëseardhura.",
  "foot_family": "Pjesë e familjes së aplikacioneve në chiuta.ro.",
  "foot_version": "Versioni 0.1.0 · Përditësimi i fundit: 11 dhjetor 2026"
 }
