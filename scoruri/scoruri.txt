@@ -1,0 +1,4 @@
+# Registrul scorurilor zilei. O linie nouă = un pull request.
+# Format: AAAA-LL-ZZ <TAB> cod|intervenții|generație <TAB> nume
+# Copiezi scorul cu butonul „Copiază scorul” din Laborator → Sămânța zilei.
+# Un flux Actions rejoacă fiecare linie; una neconfirmată oprește îmbinarea.

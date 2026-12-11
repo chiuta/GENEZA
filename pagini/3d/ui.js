@@ -465,7 +465,7 @@ $("gverify").onclick=()=>{
 RULES3D.forEach((r,i)=>{const o=document.createElement("option");o.value=i;o.textContent=r[0];$("rule3d").appendChild(o);});
 $("rule3d").onchange=e=>{act({t:"r",v:+e.target.value});};
 $("brush").onclick=()=>{brush=(brush+1)%3;$("brush").textContent="Pensulă: "+["oprită","adaugă praf","șterge praf"][brush];cv.style.cursor=brush?"crosshair":"";};
-[...$("pgrid").children].forEach((b,i)=>{b.setAttribute("aria-pressed",!!probeDesign[i]);
+[...$("pgrid").children].forEach((b,i)=>{b.setAttribute("aria-label","Celula sondei "+(Math.floor(i/3)+1)+","+(i%3+1));b.setAttribute("aria-pressed",!!probeDesign[i]);
   b.onclick=()=>{probeDesign[i]^=1;b.setAttribute("aria-pressed",!!probeDesign[i]);probeInfo();};});
 function probeInfo(){let m=0;for(const c of probeDesign)m+=c;m=Math.max(1,m);
   $("pinfo").textContent=m+" celule: viteză de plecare "+(.2-.012*m).toFixed(2)+" inele pe generație, rezistă până la "+(4+(m>>1))+" celule de praf în jur. O sondă ușoară e rapidă, dar fragilă; una grea trece prin centuri, dar încet. Planetele cu hidrogen sau heliu-3 dau un plus de viteză."}

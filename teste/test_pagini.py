@@ -57,6 +57,103 @@ async def pagina_3d(ctx, cale):
     verifica("sistemul găsit se deschide în scenă", await pg.evaluate("galaxy.some(s=>s[0]===seed&&s[1]===7)"), sd)
     verifica("pagina 3D nu are erori JavaScript", not erori, erori[:2])
 
+async def exporturi(ctx, cale):
+    """Cronica, fișierul MIDI al centurii și fișa de lucru: conținut verificat, nu doar că butoanele merg."""
+    pg = await ctx.new_page(); erori = []
+    pg.on("pageerror", lambda e: erori.append(str(e)))
+    await pg.goto("file://" + os.path.abspath(cale) + "#E-22"); await pg.wait_for_timeout(400)
+    await pg.click("#chips button:nth-child(4)")
+    await pg.wait_for_function("gen>=480", timeout=60000)
+    await pg.click("#chronmk")
+    t = await pg.input_value("#chrontext")
+    verifica("cronica are titlu cu codul și evenimente", t.startswith("# ") and "E-22" in t.split("\n")[0] and t.count("\n- ") >= 3, t[:120])
+    midi = await pg.evaluate("Array.from(beltMidi())")
+    nota = [midi[i+1] for i in range(len(midi)-2) if midi[i] == 0x90 or False]
+    verifica("MIDI: antet MThd, o pistă, se termină cu sfârșit de pistă", midi[:4] == [77,84,104,100] and midi[-3:] == [255,47,0], midi[:8])
+    # decodare independentă: note pornite = camerele ocupate din centură + isonul
+    i = 22; pornite = []; t0 = 0
+    def vlq(i):
+        v = 0
+        while True:
+            b = midi[i]; i += 1; v = (v << 7) | (b & 127)
+            if not b & 128: return v, i
+    while i < len(midi):
+        d, i = vlq(i); st = midi[i]
+        if st == 255: i += 3 + midi[i+2]; continue
+        if st == 0xC0: i += 2; continue
+        pornite.append((st, midi[i+1], midi[i+2])) if st == 0x90 else None; i += 3
+    asteptat = await pg.evaluate("(()=>{let n=1;for(let k=0;k<BK;k++)if(beltOcc(k)>=.05)n++;return n;})()")
+    verifica("MIDI: numărul de note = camere ocupate + isonul", len(pornite) == asteptat and asteptat > 5, (len(pornite), asteptat))
+    verifica("MIDI: isonul este la1 (nota 33)", any(n[1] == 33 for n in pornite))
+    h = await pg.evaluate("sheetHTML(22)")
+    cheie = await pg.evaluate("loadCore().then(f=>{const q=Array.from(unpack(f.ruleaza_samanta(22)));if(coreOn)bindCore();return q;})")
+    verifica("fișa de lucru poartă răspunsurile nucleului", f"<b>{cheie[0]}</b>" in h and f"<b>{cheie[1]}</b>" in h and "page-break" in h, cheie)
+    # tastatura: editorul și harta galaxiei
+    await pg.evaluate("sel=0;$('psel').value=0"); await pg.focus("#editor")
+    n0 = await pg.evaluate("actions.length"); c0 = await pg.evaluate("bodies[0].board[0]")
+    await pg.keyboard.press("Space"); n1 = await pg.evaluate("actions.length")
+    verifica("editorul: Space comută celula de sub cursor", n1 == n0 + 1 and await pg.evaluate("bodies[0].board[0]") != c0, (n0, n1))
+    await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("ArrowDown")
+    verifica("editorul: săgețile mută cursorul", await pg.evaluate("[kx,ky_]") == [1, 1])
+    await pg.focus("#gal"); await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("ArrowRight")
+    sd = await pg.evaluate("galHits[galFocus][2]"); await pg.keyboard.press("Enter")
+    verifica("harta galaxiei: săgeți + Enter deschid sistemul ales", await pg.evaluate("seed") == sd and await pg.evaluate("scene") == "E", sd)
+    verifica("anunțul pentru cititoare de ecran se actualizează", "Sămânța" in await pg.inner_text("#kbinfo"))
+    verifica("exporturile nu produc erori JavaScript", not erori, erori[:2])
+    await pg.close()
+
+ACCES_JS = r"""
+() => {
+ const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+ const rgba=s=>{const m=s.match(/[\d.]+/g).map(Number);return m.length<4?[...m,1]:m};
+ const bgOf=el=>{let e=el;let acc=[0,0,0];const layers=[];while(e){const c=rgba(getComputedStyle(e).backgroundColor);if(c[3]>0)layers.push(c);if(c[3]>=1)break;e=e.parentElement}
+   let base=[255,255,255];for(let i=layers.length-1;i>=0;i--){const l=layers[i];base=base.map((b,k)=>b*(1-l[3])+l[k]*l[3])}return base};
+ const bad=[];
+ for(const el of document.querySelectorAll("body *")){
+  if(!el.childNodes.length)continue;
+  const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  if(!own)continue;const cs=getComputedStyle(el);if(cs.visibility==="hidden"||cs.display==="none")continue;
+  const r=el.getBoundingClientRect();if(r.width<2||r.height<2)continue;
+  const fg=rgba(cs.color),bg=bgOf(el);const a=fg[3];const f=fg.slice(0,3).map((v,k)=>v*a+bg[k]*(1-a));
+  const L1=lum(f),L2=lum(bg);const cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+  const big=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.66&&+cs.fontWeight>=700);
+  if(cr<(big?3:4.5))bad.push([el.tagName+"#"+el.id+"."+el.className,el.textContent.trim().slice(0,30),cr.toFixed(2)]);
+ }
+ const noname=[...document.querySelectorAll("button,input,select,textarea,canvas[tabindex],a")].filter(e=>!(e.getAttribute("aria-label")||e.labels&&e.labels.length||e.textContent.trim()||e.title)).map(e=>e.outerHTML.slice(0,90));
+ const canv=[...document.querySelectorAll("canvas")].filter(c=>c.onclick||c.id).map(c=>c.id+":"+(c.tabIndex>=0?"tab":"-"));
+ return {bad:bad.slice(0,25),nbad:bad.length,noname,canv};
+}
+"""
+
+async def acces(browser, cale):
+    """Contrast (WCAG AA, 4,5:1 pentru text, 3:1 pentru text mare) și nume accesibile, în tema deschisă și în cea închisă."""
+    for tema in ("light", "dark"):
+        pg = await browser.new_page(viewport={"width": 1200, "height": 900}, color_scheme=tema)
+        await pg.goto("file://" + os.path.abspath(cale) + "#E-22"); await pg.wait_for_timeout(800)
+        r = await pg.evaluate(ACCES_JS)
+        verifica(f"contrast AA, tema {tema} ({os.path.basename(cale)})", r["nbad"] == 0, r["bad"][:3])
+        verifica(f"butoane și câmpuri cu nume accesibil, tema {tema}", not r["noname"], r["noname"][:2])
+        await pg.close()
+
+async def offline(browser, cale):
+    """Pagina deschisă o dată din HTTP rămâne deschisibilă cu rețeaua oprită, inclusiv un pachet de limbă văzut."""
+    import http.server, threading, functools
+    d = os.path.dirname(os.path.abspath(cale))
+    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=d)
+    h.log_message = lambda *a, **k: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    ctx = await browser.new_context(); pg = await ctx.new_page(); erori = []
+    pg.on("pageerror", lambda e: erori.append(str(e)))
+    u = f"http://127.0.0.1:{srv.server_port}/{os.path.basename(cale)}"
+    await pg.goto(u + "?lang=de"); await pg.wait_for_timeout(1500)
+    await pg.evaluate("navigator.serviceWorker.ready.then(()=>1)"); await pg.wait_for_timeout(500)
+    titlu = await pg.title()
+    await ctx.set_offline(True); await pg.reload(); await pg.wait_for_timeout(1500)
+    verifica("offline: pagina se redeschide fără rețea", await pg.evaluate("typeof restart")=="function" and "VIA" in (await pg.title()).upper(), await pg.title())
+    verifica("offline: pachetul de limbă văzut rămâne aplicat", await pg.title() == titlu and "DAS SONNENSYSTEM" in await pg.inner_text("body"), await pg.title())
+    verifica("offline: fără erori JavaScript", not erori, erori[:2])
+    await ctx.close(); srv.shutdown()
+
 async def laborator(ctx, cale):
     pg = await ctx.new_page(); erori = []
     pg.on("pageerror", lambda e: erori.append(str(e)))
@@ -175,6 +272,9 @@ async def main():
         ctx = await b.new_context(viewport={"width": 1200, "height": 900})
         print("Viața 3D"); await pagina_3d(ctx, sys.argv[1])
         print("Laborator"); await laborator(ctx, sys.argv[1])
+        print("Exporturi"); await exporturi(ctx, sys.argv[1])
+        print("Offline"); await offline(b, sys.argv[1])
+        print("Acces"); await acces(b, sys.argv[1]); await acces(b, sys.argv[2])
         print("Limbi"); await limbi(ctx, sys.argv[1], "VIAȚA 3D · SISTEMUL SOLAR"); await limbi(ctx, sys.argv[2], "JOCUL VIEȚII")
         print("Jocul Vieții clasic"); await pagina_clasica(ctx, sys.argv[2])
         tel = await b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)

@@ -9,3 +9,4 @@ $("coreinfo").textContent=CORE?"Automatul de praf rulează în nucleul Rust (Web
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)setRun(false);
   requestAnimationFrame(loop);
 })();
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js");}catch(e){}

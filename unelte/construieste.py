@@ -34,14 +34,14 @@ date = (f'const NUCLEU_WASM="{wasm}";\n'
 
 # ---- pagina 3D ----
 p = "pagini/3d/"
-cap, sim, ui, lab, start = (citeste(p + n) for n in ("head.html", "sim.js", "ui.js", "lab.js", "start.js"))
+cap, sim, ui, lab, lab2, start = (citeste(p + n) for n in ("head.html", "sim.js", "ui.js", "lab.js", "lab2.js", "start.js"))
 i18n = citeste(p + "i18n_data.js") + citeste(p + "i18n_lab.js") + 'const I18N_KIND="3d";\n' + citeste("pagini/comun/i18n.js")
-pagina = (cap + '\n<script id="sim">\n' + sim + "</script>\n<script>\n" + date + ui + lab + start
+pagina = (cap + '\n<script id="sim">\n' + sim + "</script>\n<script>\n" + date + ui + lab + lab2 + start
           + "</script>\n<script>\n" + i18n + "</script>\n</body>\n</html>\n")
 os.makedirs("dist", exist_ok=True)
 with open("dist/viata3d.html", "w", encoding="utf-8") as f:
     f.write(pagina)
-folosite = set(re.findall(r'\$\("([a-z0-9]+)"\)', ui + lab + start))
+folosite = set(re.findall(r'\$\("([a-z0-9]+)"\)', ui + lab + lab2 + start))
 existente = set(re.findall(r'id="([a-z0-9]+)"', cap))
 if folosite - existente:
     sys.exit(f"elemente folosite în script, dar absente din pagină: {sorted(folosite - existente)}")
@@ -66,3 +66,9 @@ for cale in pachete:
             f.write(f'I18N_PACK("{cod}","{fel}",' + json.dumps(pachet[fel], ensure_ascii=False, separators=(",", ":")) + ");\n")
 print(f"dist/lang: {len(os.listdir('dist/lang')) // 2} limbi în afară de română și engleză")
 print(f"dist/viata3d.html {len(pagina.encode()) // 1024} KB · dist/jocul-vietii.html {len(clasic.encode()) // 1024} KB · nucleu {os.path.getsize(WASM) // 1024} KB")
+
+# ---- service worker: pagina și pachetele de limbă deschise rămân disponibile fără rețea ----
+import hashlib
+v = hashlib.sha256((pagina + clasic).encode()).hexdigest()[:12]
+with open("dist/sw.js", "w", encoding="utf-8") as f:
+    f.write(citeste("pagini/comun/sw.js").replace("@@V@@", v))

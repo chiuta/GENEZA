@@ -56,7 +56,7 @@ for c, d in data.items():
         sys.exit(f"{c}: texte goale: {gol}")
 
 # aplicațiile, copiate din dist/ când există
-for nume in ("viata3d.html", "jocul-vietii.html"):
+for nume in ("viata3d.html", "jocul-vietii.html", "sw.js"):
     src = ROOT.parent / "dist" / nume
     if src.exists():
         (ROOT / "app").mkdir(exist_ok=True)

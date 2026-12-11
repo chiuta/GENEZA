@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Dacă folosești GENEZA sau atlasurile ei de date, citează-le astfel."
+title: "GENEZA: Jocul Vieții clasic și Viața 3D (Sistemul Solar)"
+version: 0.1.0
+date-released: "2026-12-11"
+license: Apache-2.0
+repository-code: "https://github.com/chiuta/GENEZA"
+url: "https://geneza.chiuta.ro"
+authors:
+  - family-names: Chiuță
+    given-names: Alexandru-Ionuț
+    alias: Alexio
+keywords:
+  - cellular automata
+  - Game of Life
+  - 3D Life
+  - WebAssembly
+  - Rust
+abstract: "Automat celular 3D care simbolizează evoluția Sistemului Solar, cu nucleu Rust comun paginii și liniei de comandă, atlasuri de ciocniri de planoare și de reguli 3D (date/atlas.csv, date/ciocniri.json, date/calibrare.txt)."

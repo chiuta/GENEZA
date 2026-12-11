@@ -1,0 +1,25 @@
+name: scoruri
+on:
+  pull_request:
+    paths: ["scoruri/scoruri.txt", "pagini/**", "crates/**"]
+  push:
+    branches: [main]
+    paths: ["scoruri/scoruri.txt"]
+jobs:
+  rejoaca:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: rustup update stable && rustup target add wasm32-unknown-unknown
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "CHROME=$(python -c 'from playwright.sync_api import sync_playwright as p; b=p().start(); print(b.chromium.executable_path)')" >> "$GITHUB_ENV"
+      - run: make all
+      - run: python3 unelte/verifica_scor.py scoruri/scoruri.txt dist/viata3d.html --scrie

@@ -7,9 +7,10 @@
 <meta name="claude:search" content="Jocul Vieții al lui Conway (Game of Life), automat celular B3/S23 pe o grilă toroidală. Desenezi celule cu mouse-ul sau degetul, pornești, oprești, avansezi pas cu pas, schimbi viteza, alegi orice regulă în notația B/S, imporți și exporți tipare RLE și plasezi tipare clasice precum planorul, pulsarul sau tunul Gosper. Pagină unică, offline, cu temă deschisă și întunecată.">
 <!-- SPDX-License-Identifier: Apache-2.0 — implementare clean-room, scrisă doar din regulile publice B3/S23 -->
 <style>
-:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1d2420;--mute:#6b736d;--line:#d9d4c7;--live:#1f7a4d;--grid:#e6e1d4;--acc:#c2571a}
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1d2420;--mute:#5c645e;--line:#d9d4c7;--live:#1f7a4d;--grid:#e6e1d4;--acc:#a94a12}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1311;--panel:#161d1a;--ink:#e6ece7;--mute:#8d988f;--line:#2a3430;--live:#5fe39a;--grid:#1b2420;--acc:#ffa45c}}
 *{box-sizing:border-box}
+a{color:var(--acc)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
 button,select,input{font:inherit;color:inherit}
@@ -294,6 +295,9 @@ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
 
 resize();place("gun");setRun(!matchMedia("(prefers-reduced-motion:reduce)").matches);
 requestAnimationFrame(loop);
+</script>
+<script>
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js");}catch(e){}
 </script>
 <script id="i18n">
 @@I18N@@

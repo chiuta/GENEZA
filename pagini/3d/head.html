@@ -7,9 +7,10 @@
 <meta name="claude:search" content="Jocul Vieții în 3D ca simbol al Sistemului Solar: automat celular pe grilă polară cu rotație kepleriană, gravitație locală, zonă locuibilă și planete care apar singure. Cinci scene: sistemul nostru, sistem emergent, timp reversibil, spațiu în expansiune și un planor 3D autentic în regula Life 5766. Include centura de asteroizi la scară reală, cu lacunele Kirkwood apărute din rezonanțe. Rotești scena, sari între epoci, privești și editezi suprafața fiecărei planete ca Joc al Vieții, urmărești evoluția vieții în stadii până la civilizație spațială, zbori spre o planetă, ții un jurnal de descoperiri cu nume procedurale, lansezi o sondă, asculți muzica sferelor, vezi stereoscopic și împarți universul printr-un cod QR. Pagină unică, offline, fără biblioteci.">
 <!-- SPDX-License-Identifier: Apache-2.0 — implementare clean-room, fără biblioteci externe -->
 <style>
-:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1d2420;--mute:#6b736d;--line:#d9d4c7;--acc:#c2571a;--sun:#b8860b}
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1d2420;--mute:#5c645e;--line:#d9d4c7;--acc:#a94a12;--sun:#7d5c06}
 @media (prefers-color-scheme:dark){:root{--bg:#0a0d12;--panel:#12171f;--ink:#e6ebf2;--mute:#8a94a3;--line:#252d3a;--acc:#ffa45c;--sun:#ffd166}}
 *{box-sizing:border-box}
+a{color:var(--acc)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
 button,input,select{font:inherit;color:inherit}
@@ -258,11 +259,18 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
     <p id="atlasinfo"></p>
   </section>
   <section class="card wide">
+    <h2>Exporturi: cronică, centura ca MIDI, fișă de lucru</h2>
+    <div class="row"><button id="chronmk">Scrie cronica universului</button><button id="chronsave">Salvează cronica (.md)</button><button id="midisave">Salvează centura (.mid)</button><button id="sheetsave">Salvează fișa de lucru (.html)</button></div>
+    <textarea id="chrontext" spellcheck="false" aria-label="Cronica universului, în Markdown" readonly></textarea>
+    <p id="chroninfo"></p><p id="exportinfo"></p>
+  </section>
+  <section class="card wide">
     <h2>Jurnal de descoperiri</h2>
     <table><thead><tr><th>Lume</th><th>Tip</th><th>Zonă</th><th>Stadiul vieții</th><th>Resurse</th></tr></thead><tbody id="jbody"></tbody></table>
     <p id="jinfo"></p>
   </section>
 </div>
+<p class="note" id="kbinfo" aria-live="polite"></p>
 <p class="note" id="coreinfo"></p>
 <p class="note">GENEZA 0.1.0 · <a href="https://geneza.chiuta.ro" rel="noopener">geneza.chiuta.ro</a> · <a href="https://github.com/chiuta/GENEZA" rel="noopener">github.com/chiuta/GENEZA</a> · Apache-2.0</p>
 <p class="note">Model simbolic, nu simulare fizică. Praful este un automat de tip „Viață” cu 26 de vecini pe o grilă polară în care inelele interioare se rotesc mai repede. Pragurile regulii depind de zona termică, un potențial local ține loc de gravitație, iar inelele comensurabile cu planeta cea mai mare se golesc. Sonda din sistemul solar urmează reguli locale simple; un planor autentic al unui automat 3D se vede în scena „Planor 3D”. Epocile nu vin la generații fixe: Soarele se aprinde când a adunat destulă masă, sistemul devine stabil când vântul solar a curățat discul, iar durata vieții Soarelui depinde de masa lui. Pe planetele temperate viața urcă în stadii, de la celulă la civilizație spațială, cu atât mai repede cu cât suprafața are tipare care persistă și se mișcă (nici încremenită, nici haotică); civilizația spațială își lansează singură sonda și migrează când lumea ei moare. Numele și resursele lumilor din scena emergentă sunt generate din sămânță. Trage pe scenă ca să o rotești; atinge o planetă ca să îi vezi suprafața și desenează pe harta ei ca să îi schimbi viața.</p>

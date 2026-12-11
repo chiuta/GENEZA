@@ -20,6 +20,8 @@ test: all
 	cargo test --release
 	node teste/egalitate.js
 	python3 teste/test_pagini.py dist/viata3d.html dist/jocul-vietii.html
+	python3 teste/test_scoruri.py dist/viata3d.html
+	python3 unelte/verifica_scor.py scoruri/scoruri.txt dist/viata3d.html
 
 date:
 	cargo build --release
