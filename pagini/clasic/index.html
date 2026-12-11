@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jocul Vieții — clean-room</title>
+<title>GENEZA — Jocul Vieții</title>
 <meta name="claude:search" content="Jocul Vieții al lui Conway (Game of Life), automat celular B3/S23 pe o grilă toroidală. Desenezi celule cu mouse-ul sau degetul, pornești, oprești, avansezi pas cu pas, schimbi viteza, alegi orice regulă în notația B/S, imporți și exporți tipare RLE și plasezi tipare clasice precum planorul, pulsarul sau tunul Gosper. Pagină unică, offline, cu temă deschisă și întunecată.">
 <!-- SPDX-License-Identifier: Apache-2.0 — implementare clean-room, scrisă doar din regulile publice B3/S23 -->
 <style>
@@ -93,6 +93,7 @@ canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius
 <div id="wrap"><canvas id="cv" aria-label="Grila Jocului Vieții"></canvas></div>
 <p class="note">Trage pe grilă ca să desenezi sau să ștergi celule. Marginile se leagă între ele (tor). Regula implicită B3/S23: o celulă moartă cu exact 3 vecini vii se naște; una vie cu 2 sau 3 vecini supraviețuiește; restul mor. Poți scrie orice altă regulă în notația B/S și poți importa sau exporta tipare în formatul RLE folosit de LifeWiki și Golly. Taste: <kbd>Spațiu</kbd> pornește/oprește, <kbd>N</kbd> un pas, <kbd>B</kbd> un pas înapoi, <kbd>R</kbd> aleatoriu, <kbd>C</kbd> golește.</p>
 
+<p class="note">GENEZA 0.1.0 · <a href="https://geneza.chiuta.ro" rel="noopener">geneza.chiuta.ro</a> · <a href="https://github.com/chiuta/GENEZA" rel="noopener">github.com/chiuta/GENEZA</a> · Apache-2.0</p>
 </main>
 <script>const NUCLEU_WASM="@@NUCLEU_WASM@@";</script>
 <script>

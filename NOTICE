@@ -1,0 +1,11 @@
+GENEZA
+Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) și contribuitorii GENEZA
+
+Acest produs este distribuit sub licența Apache, versiunea 2.0 (vezi LICENSE).
+
+GENEZA nu are dependențe Rust externe și nu încarcă nimic din rețea.
+
+Generatorul de numere pseudoaleatoare „mulberry32” (pagini/3d/sim.js și crates/recensamant/src/main.rs) a fost pus
+de autorul lui, Tommy Ettinger, în domeniul public.
+
+Proveniența ideilor și regulile clean-room sunt în CLEANROOM.md.

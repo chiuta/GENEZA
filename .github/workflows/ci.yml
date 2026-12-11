@@ -19,6 +19,8 @@ jobs:
           python -m playwright install --with-deps chromium
           echo "CHROME=$(python -c 'from playwright.sync_api import sync_playwright as p; b=p().start(); print(b.chromium.executable_path)')" >> "$GITHUB_ENV"
       - run: make test
+      - name: Pagina de prezentare, toate limbile
+        run: python3 site/build.py --strict
       - uses: actions/upload-artifact@v4
         with:
           name: pagini
