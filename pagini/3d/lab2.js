@@ -69,3 +69,55 @@ ga.addEventListener("keydown",e=>{
     galFocus=o[(p+(e.key==="ArrowRight"?1:o.length-1))%o.length];drawGalaxy();
     const s=galaxy.find(x=>x[0]===galHits[galFocus][2]);$("kbinfo").textContent=tr("Sămânța")+" "+s[0]+": "+s[1]+" "+tr("planete")+", "+s[2]+" "+tr("giganți");}
   else if(e.key==="Enter"&&galFocus>=0){e.preventDefault();restart("E",galHits[galFocus][2]);setRun(true);drawGalaxy();}});
+
+/* ---------- Reflectoare și deplasatoare: din atlasul ciocnirilor, ciocnirile care lasă exact un planor ---------- */
+(function(){
+  const R=CIOCNIRI.reflectoare;if(!R)return;
+  const s=$("reflsel");R.fel.forEach((f,i)=>{const o=document.createElement("option");o.value=i;o.textContent=f.n+" — "+f.c;s.appendChild(o);});
+  const tot=R.fel.reduce((a,f)=>a+f.c,0),refl=R.fel.filter(f=>/întoarce|altă direcție/.test(f.n)).reduce((a,f)=>a+f.c,0),
+        dep=R.fel.filter(f=>/deplasat|altă fază/.test(f.n)).reduce((a,f)=>a+f.c,0);
+  $("reflinfo").textContent=tot+" "+"ciocniri lasă exact un planor și nimic altceva."+" "+refl+" "+"dintre ele schimbă direcția (reflectoare);"+" "+dep+" "+"lasă planorul deplasat sau cu altă fază (deplasatoare)."+(refl?"":" "+"Niciun reflector în fereastra căutată.");
+  let ix=0;
+  $("reflgo").onclick=()=>{if(job)return;const f=R.fel[+s.value],e=f.ex[ix++%f.ex.length];restart("G",seed);loadCube(GLIDERS[0].concat(e.b));lastEvent="Ciocnire: "+f.n;setRun(true);cv.scrollIntoView({block:"center"});};
+  s.onchange=()=>{ix=0;};
+})();
+
+/* ---------- Observatorul pe curbe reale: căutare de tranzite (BLS, caseta cu două niveluri) în orice curbă de lumină „timp,flux” ---------- */
+function blsParse(txt){const t=[],f=[];for(const ln of txt.split(/\r?\n/)){const m=ln.trim().split(/[\s,;\t]+/).map(Number);if(m.length>=2&&isFinite(m[0])&&isFinite(m[1]))t.push(m[0]),f.push(m[1]);}return{t,f};}
+function blsSynth(P,dur,depth,noise,n,span,ep){let a=123456789;const rnd=()=>{a=(a+0x6D2B79F5)|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};
+  const t=[],f=[];for(let i=0;i<n;i++){const ti=span*i/n+rnd()*span/n/2,ph=((ti-ep)%P+P)%P;const g=(rnd()+rnd()+rnd()+rnd()-2)*Math.sqrt(3)*noise;f.push(1-(ph<dur?depth:0)+g);t.push(ti);}return{t,f};}
+function bls(t0,f0,o){o=o||{};
+  let n=t0.length;if(n<30)return null;
+  const idx=[...t0.keys()].sort((a,b)=>t0[a]-t0[b]);let t=idx.map(i=>t0[i]),f=idx.map(i=>f0[i]);
+  const md=f.slice().sort((a,b)=>a-b)[n>>1]||1;f=f.map(v=>v/md-1);
+  if(n>6000){const m=6000,T=[],F=[];const a=t[0],b=t[n-1];const s=new Float64Array(m),c=new Int32Array(m);for(let i=0;i<n;i++){const k=Math.min(m-1,((t[i]-a)/(b-a)*m)|0);s[k]+=f[i];c[k]++;}
+    const tt=[];for(let k=0;k<m;k++)if(c[k]){T.push(a+(k+.5)*(b-a)/m);F.push(s[k]/c[k]);}t=T;f=F;n=t.length;}
+  const span=t[n-1]-t[0],mean=f.reduce((a,v)=>a+v,0)/n,sd=Math.sqrt(f.reduce((a,v)=>a+(v-mean)**2,0)/n)||1e-9;
+  const Pmin=o.Pmin||Math.max(0.3,span/n*3),Pmax=o.Pmax||span/2,NP=o.NP||5000,NB=200,wmax=Math.max(3,Math.round(NB*.15));
+  let best={snr:-1},sums=new Float64Array(NB),cnt=new Int32Array(NB);
+  const lr=Math.log(Pmax/Pmin),tot=f.reduce((a,v)=>a+v,0);
+  for(let ip=0;ip<NP;ip++){const P=Pmin*Math.exp(lr*ip/(NP-1));sums.fill(0);cnt.fill(0);
+    for(let i=0;i<n;i++){const ph=((t[i]-t[0])/P)%1,k=Math.min(NB-1,(ph*NB)|0);sums[k]+=f[i];cnt[k]++;}
+    for(let w=1;w<=wmax;w++){let s=0,c=0;for(let k=0;k<w;k++){s+=sums[k];c+=cnt[k];}
+      for(let st=0;st<NB;st++){if(st>0){const a=(st-1),b=(st-1+w)%NB;s+=sums[b]-sums[a];c+=cnt[b]-cnt[a];}
+        if(c<3||n-c<3)continue;const din=s/c,dout=(tot-s)/(n-c),dep=dout-din;if(dep<=0)continue;const snr=dep*Math.sqrt(c)/sd;
+        if(snr>best.snr)best={snr,P,depth:dep,dur:w/NB*P,ph0:st/NB*P,c};}}}
+  if(best.snr<0)return null;best.epoch=t[0]+best.ph0;best.n=n;best.sd=sd;best.t=t;best.f=f;return best;}
+(function(){
+  const $b=id=>document.getElementById(id);if(!$b("blsgo"))return;
+  const cv2=$b("blscv"),cx=cv2.getContext("2d");let last=null;
+  function draw(r,base){cx.clearRect(0,0,cv2.width,cv2.height);const W=cv2.width,H=cv2.height;
+    const css=getComputedStyle(document.documentElement),fg=css.getPropertyValue("--fg")||"#888",ac=css.getPropertyValue("--acc")||"#d60";
+    cx.fillStyle=fg.trim()||"#888";const ys=r.f,m=Math.min(...ys),M=Math.max(...ys),y=v=>H-8-(v-m)/(M-m||1)*(H-16);
+    for(let i=0;i<r.t.length;i++){let ph=(((r.t[i]-r.epoch)%r.P)+r.P)%r.P;if(ph>r.P/2)ph-=r.P;const x=W/2+ph/(r.P/2)*(W/2-4);cx.globalAlpha=.35;cx.fillRect(x,y(ys[i]),2,2);}
+    cx.globalAlpha=1;cx.strokeStyle=ac.trim()||"#d60";cx.lineWidth=2;cx.beginPath();const B=60,s=new Float64Array(B),c=new Int32Array(B);
+    for(let i=0;i<r.t.length;i++){let ph=(((r.t[i]-r.epoch)%r.P)+r.P)%r.P;if(ph>r.P/2)ph-=r.P;const k=Math.min(B-1,Math.max(0,((ph/r.P+.5)*B)|0));s[k]+=ys[i];c[k]++;}
+    let first=true;for(let k=0;k<B;k++)if(c[k]){const x=(k+.5)/B*W;first?cx.moveTo(x,y(s[k]/c[k])):cx.lineTo(x,y(s[k]/c[k]));first=false;}cx.stroke();}
+  function run(){const d=blsParse($b("blsin").value);const r=bls(d.t,d.f);
+    if(!r){$b("blsout").textContent="Prea puține puncte valide (trebuie cel puțin 30 de perechi timp,flux).";return null;}
+    last=r;$b("blsout").textContent="Perioadă "+r.P.toFixed(4)+" (în unitățile timpului), adâncime "+(r.depth*100).toFixed(3)+"%, durată "+r.dur.toFixed(3)+", epocă "+r.epoch.toFixed(3)+", raport semnal/zgomot "+r.snr.toFixed(1)+" ("+r.n+" puncte)."+(r.snr<7?" Semnal slab: sub 7 poate fi zgomot.":"");
+    draw(r);return r;}
+  $b("blsgo").onclick=run;
+  $b("blsex").onclick=()=>{const d=blsSynth(3.7,0.2,0.01,0.0015,3000,30,1.1);$b("blsin").value=d.t.map((x,i)=>x.toFixed(4)+","+d.f[i].toFixed(5)).join("\n");run();};
+  $b("blsfile").onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{$b("blsin").value=rd.result;run();};rd.readAsText(fl);};
+})();

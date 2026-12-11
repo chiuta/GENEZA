@@ -258,6 +258,19 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
     <canvas id="atlasc" width="640" height="264" aria-label="Atlasul regulilor 3D: fiecare pătrat este o regulă, colorată după câte specii de planoare are"></canvas>
     <p id="atlasinfo"></p>
   </section>
+  <section class="card">
+    <h2>Reflectoare și deplasatoare</h2>
+    <div class="row"><label for="reflsel">Rezultat</label><select id="reflsel"></select><button id="reflgo">Arată în scenă</button></div>
+    <p id="reflinfo"></p>
+  </section>
+  <section class="card wide">
+    <h2>Observatorul pe curbe reale: caută tranzite</h2>
+    <p class="note">Lipește o curbă de lumină (o pereche „timp,flux” pe rând) sau încarcă un fișier .csv/.txt; programul caută cea mai bună scădere periodică de strălucire (metoda BLS) și împătură curba pe perioada găsită.</p>
+    <textarea id="blsin" rows="5" aria-label="Curbă de lumină: timp,flux" spellcheck="false"></textarea>
+    <div class="row"><button id="blsgo">Caută tranzite</button><button id="blsex">Exemplu sintetic (P = 3,7)</button><label for="blsfile">Fișier</label><input type="file" id="blsfile" accept=".csv,.txt,.tsv,text/plain"></div>
+    <canvas id="blscv" width="640" height="160" role="img" aria-label="Curba împăturită pe perioada găsită"></canvas>
+    <p id="blsout" aria-live="polite"></p>
+  </section>
   <section class="card wide">
     <h2>Exporturi: cronică, centura ca MIDI, fișă de lucru</h2>
     <div class="row"><button id="chronmk">Scrie cronica universului</button><button id="chronsave">Salvează cronica (.md)</button><button id="midisave">Salvează centura (.mid)</button><button id="sheetsave">Salvează fișa de lucru (.html)</button></div>

@@ -141,17 +141,18 @@ impl Rezultat {
     }
 }
 
-fn ruleaza(a: &[P], b: &[P], va: P, vb: P, generatii: u32, tampon: &mut Vec<u64>) -> Rezultat {
+/// Întoarce rezultatul și, dacă a rămas exact un planor fără resturi, viteza lui pe perioadă.
+fn ruleaza(a: &[P], b: &[P], va: P, vb: P, generatii: u32, tampon: &mut Vec<u64>) -> (Rezultat, Option<P>, Option<P>) {
     let mut c: Vec<P> = a.iter().chain(b.iter()).copied().collect();
     c.sort_unstable();
     c.dedup();
     for t in 1..=generatii {
         c = pas(&c, tampon);
         if c.is_empty() {
-            return Rezultat::Anihilare;
+            return (Rezultat::Anihilare, None, None);
         }
         if c.len() > 400 {
-            return Rezultat::Nelamurit;
+            return (Rezultat::Nelamurit, None, None);
         }
         if t < 40 || t % 4 != 0 {
             continue;
@@ -161,13 +162,16 @@ fn ruleaza(a: &[P], b: &[P], va: P, vb: P, generatii: u32, tampon: &mut Vec<u64>
         let mut liber: Vec<P> = a.iter().map(|p| (p.0 + k * va.0, p.1 + k * va.1, p.2 + k * va.2)).chain(b.iter().map(|p| (p.0 + k * vb.0, p.1 + k * vb.1, p.2 + k * vb.2))).collect();
         liber.sort_unstable();
         if liber == c {
-            return Rezultat::Ratare;
+            return (Rezultat::Ratare, None, None);
         }
-        let (mut planoare, mut resturi, mut gata) = (0, 0, true);
+        let (mut planoare, mut resturi, mut gata, mut viteza) = (0, 0, true, None::<P>);
         for ins in insule(&c) {
             match soarta(&ins, tampon) {
                 Some((0, 0, 0)) => resturi += ins.len(),
-                Some(_) => planoare += 1,
+                Some(v) => {
+                    planoare += 1;
+                    viteza = Some(v);
+                }
                 None => {
                     gata = false;
                     break;
@@ -175,10 +179,18 @@ fn ruleaza(a: &[P], b: &[P], va: P, vb: P, generatii: u32, tampon: &mut Vec<u64>
             }
         }
         if gata {
-            return if planoare == 0 { Rezultat::Resturi(resturi) } else { Rezultat::Planoare(planoare, resturi) };
+            if planoare == 1 && resturi == 0 {
+                // deplasarea supraviețuitorului față de zborul liber al planorului cu aceeași viteză, dacă are aceeași formă în aceeași fază
+                let zbor = |g: &[P], v: P| -> Vec<P> { g.iter().map(|p| (p.0 + k * v.0, p.1 + k * v.1, p.2 + k * v.2)).collect() };
+                let (fc, mc) = normalizeaza(&c);
+                let de = |g: &[P], v: P| { let (ff, mf) = normalizeaza(&zbor(g, v)); if ff == fc { Some((mc.0 - mf.0, mc.1 - mf.1, mc.2 - mf.2)) } else { None } };
+                let dep = if viteza == Some(va) { de(a, va) } else { de(b, vb) };
+                return (Rezultat::Planoare(1, 0), viteza, dep.or(Some((i32::MAX, 0, 0))));
+            }
+            return if planoare == 0 { (Rezultat::Resturi(resturi), None, None) } else { (Rezultat::Planoare(planoare, resturi), None, None) };
         }
     }
-    Rezultat::Nelamurit
+    (Rezultat::Nelamurit, None, None)
 }
 
 fn main() {
@@ -255,7 +267,7 @@ fn main() {
     }
     println!("{} variante ale celui de-al doilea planor ({} merg paralel cu primul și sunt sărite), {} întâlniri de rulat.", variante.len(), paralele, cazuri.len());
 
-    let rezultate: Vec<(usize, P, Rezultat)> = thread::scope(|sc| {
+    let rezultate: Vec<(usize, P, Rezultat, Option<P>, Option<P>)> = thread::scope(|sc| {
         let h: Vec<_> = (0..fire)
             .map(|t| {
                 let (cazuri, variante, a) = (&cazuri, &variante, &a);
@@ -267,7 +279,7 @@ fn main() {
                         .step_by(fire)
                         .map(|&(k, d)| {
                             let b: Vec<P> = variante[k].0.iter().map(|p| (p.0 + d.0, p.1 + d.1, p.2 + d.2)).collect();
-                            (k, d, ruleaza(a, &b, v0, variante[k].1, generatii, &mut tampon))
+                            { let (r, v, dp) = ruleaza(a, &b, v0, variante[k].1, generatii, &mut tampon); (k, d, r, v, dp) }
                         })
                         .collect::<Vec<_>>()
                 })
@@ -284,7 +296,7 @@ fn main() {
     };
     let mut tabel: BTreeMap<i32, BTreeMap<Rezultat, usize>> = BTreeMap::new();
     let mut exemple: BTreeMap<Rezultat, (usize, P)> = BTreeMap::new();
-    for (k, d, r) in &rezultate {
+    for (k, d, r, _, _) in &rezultate {
         *tabel.entry(unghi(variante[*k].1)).or_default().entry(r.clone()).or_default() += 1;
         // exemplul păstrat este cel mai apropiat de o ciocnire frontală (decalaj lateral minim)
         let marime = |d: &P| d.0.abs() + d.1.abs() + d.2.abs();
@@ -296,7 +308,7 @@ fn main() {
     let atinse = rezultate.iter().filter(|x| x.2 != Rezultat::Ratare).count();
     println!("\nDin {total} întâlniri, {atinse} sunt ciocniri adevărate. Clasarea lor:");
     let mut pe_fel: BTreeMap<String, usize> = BTreeMap::new();
-    for (_, _, r) in &rezultate {
+    for (_, _, r, _, _) in &rezultate {
         let fel = match r {
             Rezultat::Ratare => continue,
             Rezultat::Anihilare => "anihilare completă".to_string(),
@@ -321,6 +333,29 @@ fn main() {
     for (r, (k, d)) in &exemple {
         println!("  {:<48} exemplu: varianta {k}, decalaj {d:?}", r.nume());
     }
+    // un singur planor fără resturi: continuă unul dintre cei doi, se întoarce înapoi sau pleacă pe altă direcție (redirecționare)
+    let neg = |v: P| (-v.0, -v.1, -v.2);
+    let fel = |k: usize, v: P, dp: Option<P>| -> &'static str {
+        let vb = variante[k].1;
+        let fara = if v == v0 { "planorul de bază" } else if v == vb { "al doilea planor" } else if v == neg(v0) || v == neg(vb) { return "se întoarce înapoi" } else { return "pleacă pe altă direcție" };
+        match (fara, dp) {
+            ("planorul de bază", Some((0, 0, 0))) => "continuă planorul de bază neatins",
+            ("al doilea planor", Some((0, 0, 0))) => "continuă al doilea planor neatins",
+            (_, Some((x, _, _))) if x == i32::MAX => "continuă un planor cu altă fază (întârziat sau avansat)",
+            ("planorul de bază", _) => "planorul de bază continuă deplasat",
+            _ => "al doilea planor continuă deplasat",
+        }
+    };
+    let mut pe_fel_unul: BTreeMap<&str, usize> = BTreeMap::new();
+    for (k, _, _, v, dp) in &rezultate {
+        if let Some(v) = v {
+            *pe_fel_unul.entry(fel(*k, *v, *dp)).or_default() += 1;
+        }
+    }
+    println!("\nCiocniri care lasă exact un planor și nimic altceva:");
+    for (f, n) in &pe_fel_unul {
+        println!("  {f:<32} {n}");
+    }
     if let Some(cale) = json {
         // pentru pagina HTML: câte un exemplu din fiecare reacție, cu celulele celor două planoare
         let mut s = format!("{{\"total\":{total},\"ciocniri\":{atinse},\"reactii\":[");
@@ -329,7 +364,27 @@ fn main() {
             let n = rezultate.iter().filter(|x| x.2 == *r).count();
             s += &format!("{}{{\"n\":\"{}\",\"c\":{},\"b\":[{}]}}", if i > 0 { "," } else { "" }, r.nume(), n, b.join(","));
         }
-        s += "]}";
+        // pentru fiecare fel de rezultat cu un singur planor, până la 6 exemple cu decalaj mic și viteze rezultate diferite
+        s += "],\"reflectoare\":{\"fel\":[";
+        let mut primul = true;
+        for (f, n) in &pe_fel_unul {
+            if !primul { s += ","; }
+            primul = false;
+            let mut ex: Vec<&(usize, P, Rezultat, Option<P>, Option<P>)> = rezultate.iter().filter(|x| x.3.map_or(false, |v| fel(x.0, v, x.4) == *f)).collect();
+            ex.sort_by_key(|x| (x.1 .0.abs() + x.1 .1.abs() + x.1 .2.abs(), x.0));
+            let mut vazute: Vec<P> = Vec::new();
+            let mut lista: Vec<String> = Vec::new();
+            for x in ex {
+                let v = x.3.unwrap();
+                if vazute.contains(&v) { continue; }
+                vazute.push(v);
+                let b: Vec<String> = variante[x.0].0.iter().map(|p| format!("[{},{},{}]", p.0 + x.1 .0, p.1 + x.1 .1, p.2 + x.1 .2)).collect();
+                lista.push(format!("{{\"v\":[{},{},{}],\"b\":[{}]}}", v.0, v.1, v.2, b.join(",")));
+                if lista.len() == 6 { break; }
+            }
+            s += &format!("{{\"n\":\"{f}\",\"c\":{n},\"ex\":[{}]}}", lista.join(","));
+        }
+        s += "]}}";
         if let Err(e) = std::fs::write(&cale, s) {
             fail(&format!("nu pot scrie {cale}: {e}"));
         }

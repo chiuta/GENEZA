@@ -64,6 +64,7 @@ async def exporturi(ctx, cale):
     await pg.goto("file://" + os.path.abspath(cale) + "#E-22"); await pg.wait_for_timeout(400)
     await pg.click("#chips button:nth-child(4)")
     await pg.wait_for_function("gen>=480", timeout=60000)
+    await pg.evaluate("setRun(false)")
     await pg.click("#chronmk")
     t = await pg.input_value("#chrontext")
     verifica("cronica are titlu cu codul și evenimente", t.startswith("# ") and "E-22" in t.split("\n")[0] and t.count("\n- ") >= 3, t[:120])
@@ -88,6 +89,19 @@ async def exporturi(ctx, cale):
     h = await pg.evaluate("sheetHTML(22)")
     cheie = await pg.evaluate("loadCore().then(f=>{const q=Array.from(unpack(f.ruleaza_samanta(22)));if(coreOn)bindCore();return q;})")
     verifica("fișa de lucru poartă răspunsurile nucleului", f"<b>{cheie[0]}</b>" in h and f"<b>{cheie[1]}</b>" in h and "page-break" in h, cheie)
+    # reflectoare: datele din atlas sunt coerente și exemplele se încarcă în scenă
+    r = await pg.evaluate("CIOCNIRI.reflectoare.fel.map(f=>[f.n,f.c,f.ex.length])")
+    verifica("atlasul de reflectoare: 554 de ciocniri cu un singur planor, fiecare fel are exemple", sum(x[1] for x in r) == 554 and all(x[2] > 0 for x in r), r)
+    await pg.select_option("#reflsel", "3"); await pg.click("#reflgo"); await pg.wait_for_timeout(300)
+    verifica("exemplul de reflector se încarcă în scena planorului", await pg.evaluate("scene")=="G" and "Ciocnire" in await pg.evaluate("lastEvent"))
+    await pg.evaluate("setRun(false);restart('E',22);while(gen<480&&age<2400)step()"); await pg.wait_for_timeout(300)
+    # observator BLS: curba sintetică cu perioada cunoscută 3,7 trebuie regăsită cu eroare sub 1%
+    await pg.click("#blsex"); await pg.wait_for_timeout(500)
+    r = await pg.evaluate("(()=>{const d=blsParse(document.getElementById('blsin').value);const r=bls(d.t,d.f);return[r.P,r.depth,r.dur,r.snr]})()")
+    verifica("BLS regăsește perioada 3,7 cu eroare sub 1%", abs(r[0]-3.7)/3.7 < .01 and abs(r[1]-.01) < .003 and r[3] > 10, r)
+    zg = await pg.evaluate("(()=>{let a=7;const t=[],f=[];for(let i=0;i<800;i++){a=(a*1103515245+12345)&0x7fffffff;t.push(i*.04);f.push(1+(a/0x7fffffff-.5)*.01)}const r=bls(t,f);return r.snr})()")
+    verifica("BLS nu inventează semnal pe zgomot pur (raport sub semnalul real)", zg < r[3]/2, (zg, r[3]))
+    verifica("BLS: intrare prea scurtă dă mesaj, nu eroare", await pg.evaluate("bls([1,2],[1,1])===null"))
     # tastatura: editorul și harta galaxiei
     await pg.evaluate("sel=0;$('psel').value=0"); await pg.focus("#editor")
     n0 = await pg.evaluate("actions.length"); c0 = await pg.evaluate("bodies[0].board[0]")
