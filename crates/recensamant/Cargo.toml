@@ -1,0 +1,8 @@
+[package]
+name = "recensamant"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Recensământul nebuloaselor — statistică pe semințe pentru scena emergentă din Viața 3D"
+
+[dependencies]

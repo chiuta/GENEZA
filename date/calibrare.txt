@@ -1,0 +1,12 @@
+Calibrare — pasul 1: 160 combinații pe 12 semințe
+Pasul 2: primele 6 combinații cu zonă locuibilă în cel puțin jumătate din sisteme, pe 100 semințe
+  prag  int  ext  entropie  locuibile  planete (min–max)
+    21    2    3     1.229      97.0%  6–8   (clasic)
+    21    1    6     1.672      99.0%  4–8
+    21    3    2     1.629      80.0%  7–10
+    25    1    6     1.821      73.0%  2–6
+    25    2    6     1.682      54.0%  2–5
+    12    1    2     1.868     100.0%  8–13
+    18    1    5     1.578     100.0%  6–9
+
+Cea mai lată distribuție: --prag 12 --spatiu-int 1 --spatiu-ext 2  (entropie 1.868 biți)

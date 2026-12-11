@@ -1,0 +1,9 @@
+[package]
+name = "nucleu"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Nucleul Rust al scenei emergente din Viața 3D, compilat în WebAssembly pentru pagina HTML"
+
+[lib]
+crate-type = ["cdylib"]

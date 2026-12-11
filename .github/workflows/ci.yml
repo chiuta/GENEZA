@@ -1,0 +1,25 @@
+name: verificări
+on: [push, pull_request]
+jobs:
+  tot:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest   # cel mai recent Node.js (minimum 24)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Rust cu ținta WebAssembly
+        run: rustup update stable && rustup target add wasm32-unknown-unknown
+      - name: Playwright și Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          echo "CHROME=$(python -c 'from playwright.sync_api import sync_playwright as p; b=p().start(); print(b.chromium.executable_path)')" >> "$GITHUB_ENV"
+      - run: make test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pagini
+          path: dist/*.html

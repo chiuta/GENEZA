@@ -1,0 +1,31 @@
+Planorul de bază: 10 celule, perioadă 4, viteză (1, 0, -1) pe perioadă.
+48 variante ale celui de-al doilea planor (4 merg paralel cu primul și sunt sărite), 16200 întâlniri de rulat.
+
+Din 16200 întâlniri, 5440 sunt ciocniri adevărate. Clasarea lor:
+  1 planor(e), fără resturi           554  (10.2%)
+  anihilare completă                 4079  (75.0%)
+  doar resturi stabile                807  (14.8%)
+
+Pe unghiul dintre direcții (grade): ciocniri / anihilări / cu cel puțin un planor rămas
+    60°    1518 /    950 /    282
+    90°     892 /    642 /    116
+   120°    2404 /   1948 /    144
+   180°     626 /    539 /     12
+
+Reacții distincte: 16
+  trec fără să se atingă                           exemplu: varianta 39, decalaj (-2, 3, 0)
+  anihilare completă                               exemplu: varianta 16, decalaj (0, 0, -3)
+  doar resturi stabile (6 celule)                  exemplu: varianta 35, decalaj (1, -3, -1)
+  doar resturi stabile (7 celule)                  exemplu: varianta 27, decalaj (0, 0, -3)
+  doar resturi stabile (8 celule)                  exemplu: varianta 33, decalaj (0, -3, 0)
+  doar resturi stabile (10 celule)                 exemplu: varianta 17, decalaj (-2, 0, -3)
+  doar resturi stabile (14 celule)                 exemplu: varianta 15, decalaj (-1, 0, -5)
+  doar resturi stabile (15 celule)                 exemplu: varianta 17, decalaj (2, 0, -3)
+  doar resturi stabile (16 celule)                 exemplu: varianta 26, decalaj (1, 0, -3)
+  doar resturi stabile (18 celule)                 exemplu: varianta 9, decalaj (3, 0, -5)
+  doar resturi stabile (19 celule)                 exemplu: varianta 32, decalaj (1, -3, 0)
+  doar resturi stabile (20 celule)                 exemplu: varianta 44, decalaj (2, 1, -5)
+  doar resturi stabile (28 celule)                 exemplu: varianta 12, decalaj (-1, 0, -5)
+  doar resturi stabile (32 celule)                 exemplu: varianta 10, decalaj (4, 0, -5)
+  doar resturi stabile (40 celule)                 exemplu: varianta 17, decalaj (4, 0, -3)
+  1 planor și nimic altceva                        exemplu: varianta 10, decalaj (0, 0, -5)

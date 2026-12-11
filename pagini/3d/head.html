@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viața 3D — Sistemul Solar</title>
+<meta name="claude:search" content="Jocul Vieții în 3D ca simbol al Sistemului Solar: automat celular pe grilă polară cu rotație kepleriană, gravitație locală, zonă locuibilă și planete care apar singure. Cinci scene: sistemul nostru, sistem emergent, timp reversibil, spațiu în expansiune și un planor 3D autentic în regula Life 5766. Include centura de asteroizi la scară reală, cu lacunele Kirkwood apărute din rezonanțe. Rotești scena, sari între epoci, privești și editezi suprafața fiecărei planete ca Joc al Vieții, urmărești evoluția vieții în stadii până la civilizație spațială, zbori spre o planetă, ții un jurnal de descoperiri cu nume procedurale, lansezi o sondă, asculți muzica sferelor, vezi stereoscopic și împarți universul printr-un cod QR. Pagină unică, offline, fără biblioteci.">
+<!-- SPDX-License-Identifier: Apache-2.0 — implementare clean-room, fără biblioteci externe -->
+<style>
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1d2420;--mute:#6b736d;--line:#d9d4c7;--acc:#c2571a;--sun:#b8860b}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0d12;--panel:#12171f;--ink:#e6ebf2;--mute:#8a94a3;--line:#252d3a;--acc:#ffa45c;--sun:#ffd166}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:10px}
+h1{font-size:22px;margin:0;letter-spacing:.04em}
+h1 span{color:var(--sun)}
+.langbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:32px}
+.stats{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.pills button:hover{border-color:var(--acc)}
+.pills button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+#tabs{margin-bottom:10px}
+.guide{margin:0 0 10px;color:var(--mute);font-size:14px}.guide summary{cursor:pointer;color:var(--ink)}.guide ol{margin:8px 0 0;padding-left:22px}
+</style>
+<header>
+  <h1>VIAȚA 3D · <span>SISTEMUL SOLAR</span></h1>
+  <button id="lang" class="langbtn">English</button>
+  <div class="stats"><span>generația <b id="gen">0</b></span><span>celule <b id="pop">0</b></span><span>planete <b id="npl">0</b></span></div>
+</header>
+<details class="guide"><summary>Ghid rapid, pentru prima deschidere</summary><ol><li>Lasă scena „Sistemul nostru” să ruleze sau sari la o epocă din șirul de sub scenă.</li><li>Trage pe scenă ca să o rotești; atinge o planetă ca să îi vezi suprafața, cerul și carota.</li><li>Desenează pe harta planetei sau lipește un tipar RLE; butonul „Profeția” îți spune soarta lui.</li><li>Lansează sonda după ce apare o civilizație; schimbă-i forma în „Proiectul sondei”.</li><li>Încearcă „Sistem emergent” cu „Sămânță nouă” sau alege o stea din harta galaxiei.</li><li>Codul din „Universul rejucabil” reface exact ce ai văzut, cu tot cu intervențiile tale.</li><li>În „Laborator” găsești sămânța zilei, lecții cu pronostic, observatorul și efectul fluturelui.</li></ol></details>
+<div id="tabs" class="pills" aria-label="Scene"></div>
+
+<style>
+#wrap{position:relative;background:#05070c;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#cv{display:block;width:100%;height:min(64vh,660px);touch-action:none;cursor:grab}
+#wrap:fullscreen #cv{height:100vh}
+#cv:active{cursor:grabbing}
+#epoch{position:absolute;left:14px;top:12px;right:14px;color:#e9eef6;pointer-events:none;text-shadow:0 1px 6px #000}
+#epoch small{display:block;color:#9fb0c6;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+#epoch strong{font-size:18px}
+#event{position:absolute;left:14px;bottom:12px;right:14px;color:#ffd166;pointer-events:none;text-shadow:0 1px 6px #000;font-size:13px}
+#exitfs{display:none;position:absolute;right:14px;top:12px;background:rgba(0,0,0,.5);color:#e9eef6;border:1px solid #555;border-radius:7px;padding:8px 12px;cursor:pointer}
+#wrap:fullscreen #exitfs{display:block}
+#prog{position:absolute;left:0;bottom:0;height:3px;background:#ffd166;width:0}
+</style>
+<div id="wrap">
+  <canvas id="cv" aria-label="Scenă 3D: automat celular care simbolizează evoluția Sistemului Solar"></canvas>
+  <div id="epoch"><small id="etime"></small><strong id="ename"></strong></div>
+  <div id="event" aria-live="polite"></div>
+  <button id="exitfs">✕ Ieși din ecran complet</button>
+  <div id="prog"></div>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px}
+.bar button,.bar select,.card button,.card input,.card select{background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 12px;min-height:38px}
+.bar button,.card button{cursor:pointer}
+.bar button:hover,.card button:hover{border-color:var(--acc)}
+#play{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700;min-width:118px}
+.bar label{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.bar input[type=range]{accent-color:var(--acc);width:100px}
+.sep{flex:1}
+#chips{margin-top:10px}
+#desc{margin:14px 0 0;min-height:3em}
+</style>
+<div class="bar">
+  <button id="play">❚❚ Oprește</button>
+  <button id="restart">↻ De la început</button>
+  <button id="newseed">Sămânță nouă</button>
+  <button id="probe">Lansează sonda</button>
+  <button id="brush">Pensulă: oprită</button>
+  <label>Regula prafului <select id="rule3d"></select></label>
+  <button id="rev">⏪ Inversează timpul</button>
+  <button id="demon">Demon: 50 de mutări</button>
+  <button id="lift">Ridicare stelară</button>
+  <label><input id="phys" type="checkbox"> Fizici locale</label>
+  <label><input id="wide" type="checkbox"> Varietate calibrată</label>
+  <label><input id="rel" type="checkbox"> Timp relativist</label>
+  <label><input id="labels" type="checkbox" checked> Etichete</label>
+  <label><input id="follow" type="checkbox"> Urmărește planeta</label>
+  <span class="sep"></span>
+  <button id="narr">Povestitor: oprit</button>
+  <button id="sound">Sunet: oprit</button>
+  <button id="stereo">3D: oprit</button>
+  <button id="full">Ecran complet</button>
+  <label>Viteză <input id="speed" type="range" min="1" max="40" value="8"><span id="spv">8/s</span></label>
+  <label>Zoom <input id="zoom" type="range" min="50" max="300" value="100"></label>
+</div>
+<div id="chips" class="pills" aria-label="Epoci"></div>
+<p id="desc"></p>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.card p{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#globe{display:block;width:180px;height:180px;margin:10px auto 0}
+#spark{display:block;width:100%;height:90px;background:#05070c;border-radius:6px}
+#editor{display:block;width:100%;max-width:336px;margin:10px auto 0;border-radius:4px;touch-action:none;cursor:crosshair}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:400}
+tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
+.wide{grid-column:1/-1;overflow-x:auto}
+#pgrid{display:grid;grid-template-columns:repeat(3,40px);gap:4px}
+#pgrid button{width:40px;height:40px;min-height:0;padding:0}
+#pgrid button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+#beltc{display:block;width:100%;border-radius:6px}
+#sky,#core,#kymo,#gal{display:block;width:100%;border-radius:6px;margin-top:8px}
+#gal{cursor:pointer}
+.card textarea{width:100%;min-height:54px;background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:12px;resize:vertical;margin-top:8px}
+.card button:disabled,.bar button:disabled{opacity:.5;cursor:not-allowed}
+#qr{display:block;width:145px;height:145px;margin-top:10px;border-radius:4px;image-rendering:pixelated}
+#code{width:150px}
+.lab{grid-column:1/-1;margin:10px 0 0;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.lab small{display:block;text-transform:none;letter-spacing:0;color:var(--mute);font-size:13px;margin-top:4px}
+#bfc,#obsc,#quizc,#wallc,#demonc,#atlasc{display:block;width:100%;border-radius:6px;margin-top:8px;background:#05070c}
+#wallc,#atlasc,#demonc{cursor:pointer}
+.card input[type=number]{width:92px}
+.card select{max-width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<div class="cards">
+  <section class="card">
+    <h2>Viață în Viață</h2>
+    <div class="row"><label for="psel">Planeta</label><select id="psel"></select></div>
+    <canvas id="globe" width="360" height="360" aria-label="Suprafața planetei ca Joc al Vieții"></canvas>
+    <canvas id="editor" width="480" height="240" aria-label="Editor: harta plană a planetei, desenezi celule"></canvas>
+    <p id="ginfo"></p>
+    <div class="row"><textarea id="srle" spellcheck="false" aria-label="Tipar RLE pentru suprafață" placeholder="RLE: lipește un tipar din Jocul Vieții clasic"></textarea></div>
+    <div class="row"><button id="simp">Lipește pe planetă</button><button id="sexp">Scrie ca RLE</button><button id="sproph">Profeția</button></div>
+    <p id="pinfo2"></p>
+  </section>
+  <section class="card">
+    <h2>Cerul și carota planetei</h2>
+    <canvas id="sky" width="720" height="240" aria-label="Cerul văzut de pe planeta aleasă"></canvas>
+    <canvas id="core" width="384" height="260" aria-label="Carota geologică: istoria suprafeței, timpul ca adâncime"></canvas>
+    <p id="skyinfo"></p>
+  </section>
+  <section class="card">
+    <h2>Cartea de identitate a universului</h2>
+    <div class="row"><input id="code" aria-label="Codul universului" spellcheck="false"><button id="load">Încarcă</button><button id="copy">Copiază</button></div>
+    <canvas id="qr" width="290" height="290" aria-label="Cod QR cu codul universului"></canvas>
+    <p id="cinfo">Același cod produce același univers pe orice dispozitiv. N = sistemul nostru, E = emergent, R = reversibil, X = expansiune, G = planor 3D; „-T” pornește timpul relativist.</p>
+  </section>
+  <section class="card">
+    <h2>Entropie</h2>
+    <canvas id="spark" width="560" height="180" aria-label="Graficul entropiei în timp"></canvas>
+    <p id="sinfo"></p>
+  </section>
+  <section class="card wide">
+    <h2>Centura de asteroizi la scară reală</h2>
+    <canvas id="beltc" width="1040" height="320" aria-label="Centura de asteroizi: vedere de sus și histograma ocupării pe distanță, cu lacunele Kirkwood"></canvas>
+    <div class="row" style="margin-top:8px"><button id="blisten">Ascultă centura</button></div>
+    <p id="binfo"></p>
+  </section>
+  <section class="card">
+    <h2>Proiectul sondei</h2>
+    <div id="pgrid" aria-label="Forma sondei, 3 pe 3 celule"><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button></div>
+    <p id="pinfo"></p>
+  </section>
+  <section class="card wide">
+    <h2>Portretul universului</h2>
+    <canvas id="kymo" width="1200" height="264" aria-label="Portretul universului: praful pe inele de-a lungul timpului"></canvas>
+    <div class="row" style="margin-top:8px"><button id="kcopy">Copiază portretul ca imagine</button><label>Citește codul dintr-un portret <input id="kfile" type="file" accept="image/png"></label></div>
+    <p id="kinfo"></p>
+  </section>
+  <section class="card">
+    <h2>Universul rejucabil</h2>
+    <textarea id="rep" spellcheck="false" aria-label="Codul universului cu intervenții"></textarea>
+    <div class="row" style="margin-top:8px"><button id="repload">Rejoacă</button><button id="repcopy">Copiază</button></div>
+    <p id="repinfo"></p>
+  </section>
+  <section class="card wide">
+    <h2>Harta galaxiei</h2>
+    <div class="row"><label for="gfilter">Arată</label><select id="gfilter"><option value="all">toate sistemele</option><option value="ours">asemănătoare cu al nostru</option><option value="5">cu 5 planete</option><option value="6">cu 6 planete</option><option value="7">cu 7 planete</option><option value="8">cu 8 planete</option><option value="9">cu 9 planete</option></select></div>
+    <canvas id="gal" width="1040" height="340" aria-label="Harta galaxiei: fiecare stea este o sămânță din recensământ"></canvas>
+    <p id="galinfo"></p>
+    <div class="row"><textarea id="gcsv" spellcheck="false" aria-label="CSV din recensământ" placeholder="Lipește aici ieșirea comenzii recensamant --csv pentru propria ta galaxie"></textarea><button id="gload">Încarcă CSV</button></div>
+    <div class="row" style="margin-top:8px"><button id="gexplore">Explorează 10 semințe noi cu nucleul Rust</button><button id="gverify">Verifică sistemul curent: pagină = Rust</button></div>
+  </section>
+  <h2 class="lab">Laborator<small>Aici universul nu mai e doar de privit: îi pui întrebări și el răspunde, sau îți pune el ție.</small></h2>
+  <section class="card">
+    <h2>Sămânța zilei</h2>
+    <p id="dinfo" style="margin-top:0"></p>
+    <div class="row" style="margin-top:8px"><button id="dgo">Joacă sămânța de azi</button><button id="dcopy">Copiază scorul</button></div>
+    <textarea id="dcode" spellcheck="false" aria-label="Scor de verificat" placeholder="Lipește aici scorul cuiva: cod|intervenții|generație"></textarea>
+    <div class="row" style="margin-top:8px"><button id="dverify">Verifică scorul</button></div>
+    <p id="dres"></p>
+  </section>
+  <section class="card">
+    <h2>Prezice, apoi rulează</h2>
+    <p id="lq" style="margin-top:0"></p>
+    <div id="lopts" class="opts"></div>
+    <div class="row" style="margin-top:8px"><button id="lrun">Rulează și verifică</button><button id="lnext">Lecția următoare</button></div>
+    <p id="lres"></p>
+  </section>
+  <section class="card wide">
+    <h2>Efectul fluturelui</h2>
+    <div class="row"><button id="bfgo">Rulează de două ori, cu o singură celulă schimbată</button></div>
+    <canvas id="bfc" width="1040" height="300" aria-label="Efectul fluturelui: câte celule diferă între cele două universuri, în timp, și pe ce inele"></canvas>
+    <p id="bfinfo"></p>
+  </section>
+  <section class="card wide">
+    <h2>Observatorul</h2>
+    <div class="row"><button id="obsnew">Sistem nou, ascuns</button><label>Planete <input id="obsn" type="number" min="0" max="15" value="0"></label><label>Cea mai scurtă perioadă <input id="obsp" type="number" min="1" max="9999" value="100"></label><button id="obscheck">Verifică</button><button id="obsopen">Deschide sistemul</button></div>
+    <div class="row" style="margin-top:8px"><label>Pliază curba la perioada <input id="obsfold" type="number" min="20" max="5000" step="0.5" value="150"></label></div>
+    <canvas id="obsc" width="1040" height="320" aria-label="Curba de lumină a stelei și aceeași curbă pliată la perioada aleasă"></canvas>
+    <p id="obsinfo"></p>
+  </section>
+  <section class="card">
+    <h2>Citește portretul, citește carota</h2>
+    <div class="row"><button id="qport">Portret misterios</button><button id="qcore">Carotă misterioasă</button></div>
+    <canvas id="quizc" width="640" height="240" aria-label="Portretul sau carota unui univers ascuns"></canvas>
+    <div class="row" style="margin-top:8px"><label><span id="qa1">Planete</span> <input id="qi1" type="number" min="0" max="100" value="0"></label><label><span id="qa2">Giganți</span> <input id="qi2" type="number" min="0" max="15" value="0"></label><button id="qcheck">Verifică</button></div>
+    <p id="qinfo"></p>
+  </section>
+  <section class="card">
+    <h2>Demonul pe care îl conduci</h2>
+    <canvas id="demonc" width="800" height="176" aria-label="Harta norului reversibil pe căsuțe: inele pe orizontală, sectoare pe verticală"></canvas>
+    <p id="deminfo"></p>
+  </section>
+  <section class="card wide">
+    <h2>Zidul portretelor</h2>
+    <div class="row"><button id="wallgo">Adaugă 12 portrete</button><button id="wallclear">Golește zidul</button></div>
+    <canvas id="wallc" width="1056" height="92" aria-label="Zidul portretelor: fiecare dreptunghi este portretul unui sistem; atinge-l ca să îl vizitezi"></canvas>
+    <p id="wallinfo"></p>
+  </section>
+  <section class="card">
+    <h2>Atlasul ciocnirilor</h2>
+    <div class="row"><label for="colsel">Reacția</label><select id="colsel"></select><button id="colgo">Arată în scenă</button></div>
+    <p id="colinfo"></p>
+  </section>
+  <section class="card">
+    <h2>Atlasul regulilor cu planoare</h2>
+    <canvas id="atlasc" width="640" height="264" aria-label="Atlasul regulilor 3D: fiecare pătrat este o regulă, colorată după câte specii de planoare are"></canvas>
+    <p id="atlasinfo"></p>
+  </section>
+  <section class="card wide">
+    <h2>Jurnal de descoperiri</h2>
+    <table><thead><tr><th>Lume</th><th>Tip</th><th>Zonă</th><th>Stadiul vieții</th><th>Resurse</th></tr></thead><tbody id="jbody"></tbody></table>
+    <p id="jinfo"></p>
+  </section>
+</div>
+<p class="note" id="coreinfo"></p>
+<p class="note">Model simbolic, nu simulare fizică. Praful este un automat de tip „Viață” cu 26 de vecini pe o grilă polară în care inelele interioare se rotesc mai repede. Pragurile regulii depind de zona termică, un potențial local ține loc de gravitație, iar inelele comensurabile cu planeta cea mai mare se golesc. Sonda din sistemul solar urmează reguli locale simple; un planor autentic al unui automat 3D se vede în scena „Planor 3D”. Epocile nu vin la generații fixe: Soarele se aprinde când a adunat destulă masă, sistemul devine stabil când vântul solar a curățat discul, iar durata vieții Soarelui depinde de masa lui. Pe planetele temperate viața urcă în stadii, de la celulă la civilizație spațială, cu atât mai repede cu cât suprafața are tipare care persistă și se mișcă (nici încremenită, nici haotică); civilizația spațială își lansează singură sonda și migrează când lumea ei moare. Numele și resursele lumilor din scena emergentă sunt generate din sămânță. Trage pe scenă ca să o rotești; atinge o planetă ca să îi vezi suprafața și desenează pe harta ei ca să îi schimbi viața.</p>
+
+</main>

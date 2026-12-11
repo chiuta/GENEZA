@@ -1,0 +1,8 @@
+[package]
+name = "planor3d"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Căutare de planoare în automate celulare 3D (implicit regula Life 5766 a lui Carter Bays)"
+
+[dependencies]

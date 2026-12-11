@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/viata", "crates/recensamant", "crates/nucleu", "crates/planor3d"]
+
+[profile.release]
+opt-level = 3
+
+# Nucleul WebAssembly: cât mai mic, fără derulare la panică.
+[profile.wasm]
+inherits = "release"
+lto = true
+panic = "abort"
+codegen-units = 1
+strip = true
