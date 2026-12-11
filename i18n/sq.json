@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Muri kërkon bërthamën Rust, e cila nuk mundi të niset këtu.",
    "complete annihilation": "asgjësim i plotë",
    "they pass without touching": "kalojnë pa u prekur",
-   "still active at the end of the run": "ende aktive në fund të ekzekutimit"
+   "still active at the end of the run": "ende aktive në fund të ekzekutimit",
+   "Find a system with": "Gjej një sistem me",
+   "and": "dhe",
+   "any number of giants": "çfarëdo numri gjigantësh",
+   "0 giants": "0 gjigantë",
+   "1 giant": "1 gjigant",
+   "2 giants": "2 gjigantë",
+   "3 giants": "3 gjigantë",
+   "4 giants": "4 gjigantë",
+   " with a habitable planet": " me një planet të banueshëm",
+   "Search (at most 400 seeds)": "Kërko (më së shumti 400 fara)",
+   "Stop the search": "Ndalo kërkimin",
+   "Starting the search…": "Duke nisur kërkimin…",
+   "5 planets": "5 planetë",
+   "6 planets": "6 planetë",
+   "7 planets": "7 planetë",
+   "8 planets": "8 planetë",
+   "9 planets": "9 planetë"
   },
   "r": {
    "wrong (there are $1)": "gabim (janë $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Kanë kaluar kaq vite të Jupiterit: $1. Boshti është largësia nga Dielli në njësi astronomike; vijat shënojnë rezonancat reale me Jupiterin. Boshllëqet nuk janë vizatuar: ato shfaqen aty ku konjuksionet përsëriten vazhdimisht në të njëjtat vende.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Qielli nga $T1: $S2. Dielli është $3 njësi larg. Karota pranë tij ka kaq shtresa: $4, më e reja në fund; e gjelbra do të thotë sipërfaqe e gjallë, portokallia e nxehtë, bluja e ngrirë.",
    "Entropy $1 · $2": "Entropia $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Qeliza: $1. Shpejtësia e lëshimit $2 unaza për gjeneratë, përballon deri në $3 qeliza pluhuri përreth. Një sondë e lehtë është e shpejtë, por e brishtë; një e rëndë i kalon brezat, ngadalë. Planetët me hidrogjen ose helium-3 japin shpejtësi shtesë."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Qeliza: $1. Shpejtësia e lëshimit $2 unaza për gjeneratë, përballon deri në $3 qeliza pluhuri përreth. Një sondë e lehtë është e shpejtë, por e brishtë; një e rëndë i kalon brezat, ngadalë. Planetët me hidrogjen ose helium-3 japin shpejtësi shtesë.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "U gjet pas $1 farash: fara $2 ($3 planetë, $4 gjigantë). Po e hap.",
+   "Searching… $1 seeds tried, no match yet.": "Duke kërkuar… $1 fara të provuara, ende pa përputhje.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Asnjë përputhje në $1 fara. Objektivi është i rrallë ose i pamundur me rregullat aktuale; provo një tjetër."
   },
   "s": {
    "no sun yet": "ende pa diell",

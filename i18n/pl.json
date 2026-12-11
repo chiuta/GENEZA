@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Ściana wymaga jądra Rust, którego nie udało się tu uruchomić.",
    "complete annihilation": "całkowita anihilacja",
    "they pass without touching": "mijają się bez zetknięcia",
-   "still active at the end of the run": "nadal aktywne na końcu przebiegu"
+   "still active at the end of the run": "nadal aktywne na końcu przebiegu",
+   "Find a system with": "Znajdź układ z",
+   "and": "i",
+   "any number of giants": "dowolną liczbą olbrzymów",
+   "0 giants": "0 olbrzymami",
+   "1 giant": "1 olbrzymem",
+   "2 giants": "2 olbrzymami",
+   "3 giants": "3 olbrzymami",
+   "4 giants": "4 olbrzymami",
+   " with a habitable planet": " z planetą w ekosferze",
+   "Search (at most 400 seeds)": "Szukaj (najwyżej 400 ziaren)",
+   "Stop the search": "Zatrzymaj wyszukiwanie",
+   "Starting the search…": "Rozpoczynanie wyszukiwania…",
+   "5 planets": "5 planetami",
+   "6 planets": "6 planetami",
+   "7 planets": "7 planetami",
+   "8 planets": "8 planetami",
+   "9 planets": "9 planetami"
   },
   "r": {
    "wrong (there are $1)": "źle (poprawnie: $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Liczba lat jowiszowych, które minęły: $1. Oś to odległość od Słońca w jednostkach astronomicznych; linie oznaczają rzeczywiste rezonanse z Jowiszem. Przerwy nie są narysowane: pojawiają się tam, gdzie koniunkcje wciąż powtarzają się w tych samych miejscach.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Niebo z planety $T1: $S2. Słońce jest w odległości $3 jednostek. Rdzeń wiertniczy obok ma taką liczbę warstw: $4, najnowsza jest na dole; zielony oznacza żywą powierzchnię, pomarańczowy gorącą, niebieski zamarzniętą.",
    "Entropy $1 · $2": "Entropia $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Liczba komórek: $1. Prędkość startowa $2 pierścienia na pokolenie, sonda wytrzymuje najwyżej $3 komórek pyłu wokół siebie. Lekka sonda jest szybka, ale krucha; ciężka przechodzi przez pasy, powoli. Planety z wodorem lub helem-3 dają dodatkową prędkość."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Liczba komórek: $1. Prędkość startowa $2 pierścienia na pokolenie, sonda wytrzymuje najwyżej $3 komórek pyłu wokół siebie. Lekka sonda jest szybka, ale krucha; ciężka przechodzi przez pasy, powoli. Planety z wodorem lub helem-3 dają dodatkową prędkość.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Znaleziono po sprawdzeniu $1 ziaren: ziarno $2 (planety: $3, olbrzymy: $4). Otwieram je.",
+   "Searching… $1 seeds tried, no match yet.": "Szukam… sprawdzone ziarna: $1, na razie bez trafienia.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Brak trafienia wśród $1 ziaren. Cel jest rzadki albo niemożliwy przy obecnych regułach; spróbuj innego."
   },
   "s": {
    "no sun yet": "jeszcze bez słońca",

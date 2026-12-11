@@ -47,6 +47,14 @@ async def pagina_3d(ctx, cale):
     await pg.evaluate("for(let i=0;i<40;i++)stepRev(1);for(let i=0;i<40+gen;i++){if(gen<=0)break;stepRev(-1)}")
     verifica("timpul reversibil reface exact starea inițială", await pg.evaluate("gen===0&&hashCur()===revInitHash"))
     verifica("QR-ul codului se generează", await pg.evaluate("!!qrMatrix(universeCode())"))
+    # căutare după țintă: 7 planete sunt frecvente, deci se găsesc repede; sămânța găsită se deschide și chiar are 7 planete
+    await pg.select_option("#gtp", "7"); await pg.select_option("#gtg", "-1")
+    await pg.click("#gseek")
+    await pg.wait_for_function("document.getElementById('galinfo').textContent.startsWith('Găsit')||document.getElementById('galinfo').textContent.startsWith('Nicio')", timeout=60000)
+    info = await pg.inner_text("#galinfo")
+    verifica("căutarea după țintă găsește un sistem cu 7 planete", info.startswith("Găsit") and "7 planete" in info, info)
+    sd = await pg.evaluate("seed")
+    verifica("sistemul găsit se deschide în scenă", await pg.evaluate("galaxy.some(s=>s[0]===seed&&s[1]===7)"), sd)
     verifica("pagina 3D nu are erori JavaScript", not erori, erori[:2])
 
 async def laborator(ctx, cale):

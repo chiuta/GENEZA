@@ -198,6 +198,7 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
     <p id="galinfo"></p>
     <div class="row"><textarea id="gcsv" spellcheck="false" aria-label="CSV din recensământ" placeholder="Lipește aici ieșirea comenzii recensamant --csv pentru propria ta galaxie"></textarea><button id="gload">Încarcă CSV</button></div>
     <div class="row" style="margin-top:8px"><button id="gexplore">Explorează 10 semințe noi cu nucleul Rust</button><button id="gverify">Verifică sistemul curent: pagină = Rust</button></div>
+    <div class="row" style="margin-top:8px"><label for="gtp">Caută un sistem cu</label><select id="gtp"><option value="5">5 planete</option><option value="6">6 planete</option><option value="7">7 planete</option><option value="8" selected>8 planete</option><option value="9">9 planete</option></select><label for="gtg">și</label><select id="gtg"><option value="-1">oricâți giganți</option><option value="0">0 giganți</option><option value="1">1 gigant</option><option value="2">2 giganți</option><option value="3">3 giganți</option><option value="4">4 giganți</option></select><label><input type="checkbox" id="gth"> cu planetă locuibilă</label><button id="gseek">Caută (cel mult 400 de semințe)</button></div>
   </section>
   <h2 class="lab">Laborator<small>Aici universul nu mai e doar de privit: îi pui întrebări și el răspunde, sau îți pune el ție.</small></h2>
   <section class="card">

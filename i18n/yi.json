@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "די וואַנט דאַרף דעם Rust־קערן, וואָס האָט זיך דאָ נישט געקענט אָנהייבן.",
    "complete annihilation": "פֿולע פֿאַרניכטונג",
    "they pass without touching": "זיי גייען פֿאַרבײַ אָן אָנרירן זיך",
-   "still active at the end of the run": "נאָך אַקטיוו בײַם סוף פֿונעם לויף"
+   "still active at the end of the run": "נאָך אַקטיוו בײַם סוף פֿונעם לויף",
+   "Find a system with": "געפֿינט אַ סיסטעם מיט",
+   "and": "און",
+   "any number of giants": "יעדער צאָל ריזן",
+   "0 giants": "0 ריזן",
+   "1 giant": "1 ריז",
+   "2 giants": "2 ריזן",
+   "3 giants": "3 ריזן",
+   "4 giants": "4 ריזן",
+   " with a habitable planet": " מיט אַ באַוווינבאַרער פּלאַנעט",
+   "Search (at most 400 seeds)": "זוכט (העכסטנס 400 זוימען)",
+   "Stop the search": "שטעלט אָפּ די זוכונג",
+   "Starting the search…": "הייבט אָן די זוכונג…",
+   "5 planets": "5 פּלאַנעטן",
+   "6 planets": "6 פּלאַנעטן",
+   "7 planets": "7 פּלאַנעטן",
+   "8 planets": "8 פּלאַנעטן",
+   "9 planets": "9 פּלאַנעטן"
   },
   "r": {
    "wrong (there are $1)": "פֿאַלש (עס זענען דאָ $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "$1 יופּיטער־יאָרן זענען פֿאַרבײַ. די אַקס איז די ווײַטקייט פֿון דער זון אין אַסטראָנאָמישע איינסן; די ליניעס באַצייכענען די אמתע רעזאָנאַנצן מיט יופּיטער. די בלויזן ווערן נישט געצייכנט: זיי באַווײַזן זיך וווּ די קאָניונקציעס חזרן זיך כּסדר איבער אויף די זעלבע ערטער.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "דער הימל פֿון $T1: $S2. די זון איז $3 איינסן ווײַט. דער בויערקערן דערבײַ האָט $4 שיכטן, די נײַסטע אונטן; גרין מיינט אַ לעבעדיקע אייבערפֿלאַך, אָראַנזש — הייס, בלוי — פֿאַרפֿרוירן.",
    "Entropy $1 · $2": "ענטראָפּיע $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 קעמערלעך: אַרויסלאָז־גיכקייט $2 רינגען אַ דור, האַלט אויס ביז $3 שטויב־קעמערלעך אַרום זיך. אַ לײַכטער זאָנד איז גיך אָבער צעברעכלעך; אַ שווערער קומט דורך די פּאַסן, פּאַמעלעך. פּלאַנעטן מיט וואַסערשטאָף אָדער העליום־3 גיבן צו גיכקייט."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 קעמערלעך: אַרויסלאָז־גיכקייט $2 רינגען אַ דור, האַלט אויס ביז $3 שטויב־קעמערלעך אַרום זיך. אַ לײַכטער זאָנד איז גיך אָבער צעברעכלעך; אַ שווערער קומט דורך די פּאַסן, פּאַמעלעך. פּלאַנעטן מיט וואַסערשטאָף אָדער העליום־3 גיבן צו גיכקייט.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "געפֿונען נאָך געפּרוּווטע זוימען: $1; זוימען $2 (פּלאַנעטן: $3, ריזן: $4). עפֿן עס.",
+   "Searching… $1 seeds tried, no match yet.": "זוכט… געפּרוּווטע זוימען: $1, נאָך קיין טרעף.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "קיין טרעף נישט צווישן זוימען: $1. דער ציל איז זעלטן אָדער אוממעגלעך לויט די איצטיקע כּללים; פּרוּװ אַן אַנדערן."
   },
   "s": {
    "no sun yet": "נאָך אָן אַ זון",

@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Для стены нужно ядро Rust, которое не смогло здесь запуститься.",
    "complete annihilation": "полная аннигиляция",
    "they pass without touching": "расходятся, не коснувшись",
-   "still active at the end of the run": "ещё активно в конце запуска"
+   "still active at the end of the run": "ещё активно в конце запуска",
+   "Find a system with": "Найти систему с",
+   "and": "и",
+   "any number of giants": "любым числом гигантов",
+   "0 giants": "0 гигантами",
+   "1 giant": "1 гигантом",
+   "2 giants": "2 гигантами",
+   "3 giants": "3 гигантами",
+   "4 giants": "4 гигантами",
+   " with a habitable planet": " с обитаемой планетой",
+   "Search (at most 400 seeds)": "Искать (не более 400 зёрен)",
+   "Stop the search": "Остановить поиск",
+   "Starting the search…": "Начинаем поиск…",
+   "5 planets": "5 планетами",
+   "6 planets": "6 планетами",
+   "7 planets": "7 планетами",
+   "8 planets": "8 планетами",
+   "9 planets": "9 планетами"
   },
   "r": {
    "wrong (there are $1)": "неправильно (их $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Прошло лет Юпитера: $1. Ось — это расстояние от Солнца в астрономических единицах; линии отмечают настоящие резонансы с Юпитером. Люки не нарисованы: они появляются там, где соединения повторяются в одних и тех же местах.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Небо с планеты $T1: $S2. До Солнца $3 ед. В керне рядом слоёв: $4, самые новые внизу; зелёное — живая поверхность, оранжевое — горячая, синее — замёрзшая.",
    "Entropy $1 · $2": "Энтропия $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Клеток: $1; скорость запуска — $2 кольца за поколение, выдерживает до $3 клеток пыли вокруг себя. Лёгкий зонд быстр, но хрупок; тяжёлый проходит сквозь пояса, медленно. Планеты с водородом или гелием-3 добавляют скорости."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Клеток: $1; скорость запуска — $2 кольца за поколение, выдерживает до $3 клеток пыли вокруг себя. Лёгкий зонд быстр, но хрупок; тяжёлый проходит сквозь пояса, медленно. Планеты с водородом или гелием-3 добавляют скорости.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Найдено после проверки зёрен: $1; зерно $2 (планет: $3, гигантов: $4). Открываю.",
+   "Searching… $1 seeds tried, no match yet.": "Поиск… проверено зёрен: $1, совпадений пока нет.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Совпадений нет среди зёрен: $1. Цель редка или невозможна при текущих правилах; попробуйте другую."
   },
   "s": {
    "no sun yet": "солнца ещё нет",

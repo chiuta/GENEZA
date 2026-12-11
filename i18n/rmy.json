@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "O zido trubul o nukleo Rust, kaj našti teljardja kathe.",
    "complete annihilation": "xasaren pe sa",
    "they pass without touching": "nakhen bi te azban pe",
-   "still active at the end of the run": "inke aktivo ka o agor le phiravimasko"
+   "still active at the end of the run": "inke aktivo ka o agor le phiravimasko",
+   "Find a system with": "Rode jek sistema save si",
+   "and": "thaj",
+   "any number of giants": "sa o numero gigantengo",
+   "0 giants": "0 gigante",
+   "1 giant": "1 gigant",
+   "2 giants": "2 gigante",
+   "3 giants": "3 gigante",
+   "4 giants": "4 gigante",
+   " with a habitable planet": " thaj jek planeta kaj šaj dživdinel",
+   "Search (at most 400 seeds)": "Rode (maximum 400 sumburrja)",
+   "Stop the search": "Ačhav o rodipen",
+   "Starting the search…": "Lel o rodipen…",
+   "5 planets": "5 planete",
+   "6 planets": "6 planete",
+   "7 planets": "7 planete",
+   "8 planets": "8 planete",
+   "9 planets": "9 planete"
   },
   "r": {
    "wrong (there are $1)": "bango (si $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Nakhle $1 berš le Jupiteroske. E aksa si e distanca katar o Kham ande astronomikane unitetura; le linii sikaven le čače rezonance le Jupiterosa. Le šuše thana naj ramome: von sikadon kaj le konjunkcii aven sa pe kodola thana.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "O čeri katar $T1: $S2. O Kham si ka $3 unitetura. E karota paša leste si la $4 thara, o maj nevo tele; zeleno si džuvindi sufraca, portokalio tati, vuneto pahome.",
    "Entropy $1 · $2": "Entropia $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 celule: sigimos ka o teljarimos $2 angrustja pe generacia, inkerel ži ka $3 celule praxoske paša peste. Jekh lokhi sonda si sigo, ale phadjol sigo; jekh phari nakhel prin le kustika, lokhes. Le planete hidrogenosa vaj helio-3 den maj but sigimos."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 celule: sigimos ka o teljarimos $2 angrustja pe generacia, inkerel ži ka $3 celule praxoske paša peste. Jekh lokhi sonda si sigo, ale phadjol sigo; jekh phari nakhel prin le kustika, lokhes. Le planete hidrogenosa vaj helio-3 den maj but sigimos.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Arakhlo palal $1 sumburrja: sumburr $2 ($3 planete, $4 gigante). Phravav les.",
+   "Searching… $1 seeds tried, no match yet.": "Rodav… dikhle $1 sumburrja, ništi na arakhlo.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Ništi na arakhlo maškar $1 sumburrja. O ciljo si ratvalo vaj nashti ovel ke akala pravila; rode avere."
   },
   "s": {
    "no sun yet": "inke bi khamesko",

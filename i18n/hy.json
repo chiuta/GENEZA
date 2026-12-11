@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Պատի համար պետք է Rust միջուկը, որը չկարողացավ գործարկվել այստեղ։",
    "complete annihilation": "լիակատար ոչնչացում",
    "they pass without touching": "անցնում են առանց հպվելու",
-   "still active at the end of the run": "գործարկման վերջում դեռ ակտիվ է"
+   "still active at the end of the run": "գործարկման վերջում դեռ ակտիվ է",
+   "Find a system with": "Գտիր համակարգ՝",
+   "and": "և",
+   "any number of giants": "ցանկացած թվով հսկաներով",
+   "0 giants": "0 հսկայով",
+   "1 giant": "1 հսկայով",
+   "2 giants": "2 հսկայով",
+   "3 giants": "3 հսկայով",
+   "4 giants": "4 հսկայով",
+   " with a habitable planet": " բնակելի մոլորակով",
+   "Search (at most 400 seeds)": "Որոնել (առավելագույնը 400 սերմ)",
+   "Stop the search": "Կանգնեցնել որոնումը",
+   "Starting the search…": "Որոնումը սկսվում է…",
+   "5 planets": "5 մոլորակով",
+   "6 planets": "6 մոլորակով",
+   "7 planets": "7 մոլորակով",
+   "8 planets": "8 մոլորակով",
+   "9 planets": "9 մոլորակով"
   },
   "r": {
    "wrong (there are $1)": "սխալ (ճիշտ թիվը՝ $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Անցած յուպիտերյան տարիներ՝ $1։ Առանցքը հեռավորությունն է Արևից՝ աստղագիտական միավորներով․ գծերը նշում են իրական ռեզոնանսները Յուպիտերի հետ։ Ճեղքերը նկարված չեն․ դրանք առաջանում են այնտեղ, որտեղ միացումները շարունակ կրկնվում են նույն տեղերում։",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Երկինքը $T1 մոլորակից՝ $S2։ Արևը $3 միավոր հեռու է։ Կողքի հորատանմուշն ունի $4 շերտ, ամենանորը՝ ներքևում․ կանաչը նշանակում է կենդանի մակերևույթ, նարնջագույնը՝ տաք, կապույտը՝ սառած։",
    "Entropy $1 · $2": "Էնտրոպիա $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 բջիջ․ արձակման արագությունը՝ $2 օղակ մեկ սերնդում, դիմանում է իր շուրջը մինչև $3 փոշու բջջի։ Թեթև զոնդն արագ է, բայց փխրուն․ ծանրը գոտիներն անցնում է դանդաղ։ Ջրածին կամ հելիում-3 ունեցող մոլորակները տալիս են լրացուցիչ արագություն։"
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 բջիջ․ արձակման արագությունը՝ $2 օղակ մեկ սերնդում, դիմանում է իր շուրջը մինչև $3 փոշու բջջի։ Թեթև զոնդն արագ է, բայց փխրուն․ ծանրը գոտիներն անցնում է դանդաղ։ Ջրածին կամ հելիում-3 ունեցող մոլորակները տալիս են լրացուցիչ արագություն։",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Գտնվեց՝ ստուգվել է $1 սերմ։ Սերմ $2 (մոլորակներ՝ $3, հսկաներ՝ $4)։ Բացվում է։",
+   "Searching… $1 seeds tried, no match yet.": "Որոնում… ստուգվել է $1 սերմ, համընկնում դեռ չկա։",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Համընկնում չկա ($1 սերմ ստուգվել է)։ Թիրախը հազվադեպ է կամ անհնար է ընթացիկ կանոններով․ փորձիր մեկ ուրիշը։"
   },
   "s": {
    "no sun yet": "արև դեռ չկա",

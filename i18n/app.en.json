@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.",
    "complete annihilation",
    "they pass without touching",
-   "still active at the end of the run"
+   "still active at the end of the run",
+   "Find a system with",
+   "and",
+   "any number of giants",
+   "0 giants",
+   "1 giant",
+   "2 giants",
+   "3 giants",
+   "4 giants",
+   " with a habitable planet",
+   "Search (at most 400 seeds)",
+   "Stop the search",
+   "Starting the search…",
+   "5 planets",
+   "6 planets",
+   "7 planets",
+   "8 planets",
+   "9 planets"
   ],
   "r": [
    "wrong (there are $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.",
    "Entropy $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.",
+   "Searching… $1 seeds tried, no match yet.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another."
   ],
   "s": [
    "no sun yet",

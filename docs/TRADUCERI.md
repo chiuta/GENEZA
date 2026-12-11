@@ -413,3 +413,9 @@ AI-assisted translation, not reviewed by a native speaker.
 - "bitorum" (bits), "calibratio", "civilizatio", "potentiale" are modern formations. Names: Conwayi, Kirkwoodianae, Maxwellianus, Iuppiter/Iove.
 - Date given as "die 11 Decembris 2026" to keep the numeral, rather than the Roman calendar form.
 - Overall confidence: medium. Grammar should be sound; the modern technical vocabulary is partly my own choice and a Latinist may want other words.
+
+## Căutarea după țintă (adăugată după 0.1.0 inițial)
+
+Cele 20 de texte noi (17 etichete, 3 șabloane) sunt traduse de IA, nerevizuite. Fraza „Caută un sistem cu … 5 planete și … 2 giganți”
+este lipită din patru controale, deci în limbile cu cazuri (cs, hu, hy, la, el, hr, de, pl, ru, uk, sk, sr) numele sunt puse
+la cazul cerut de „cu”; la romani, tătara crimeeană, rusină și idiș gramatica este ghicită.

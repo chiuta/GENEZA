@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Duvar için Rust çekirdeği gerekir; o da burada başlatılamadı.",
    "complete annihilation": "tam yok oluş",
    "they pass without touching": "birbirine değmeden geçerler",
-   "still active at the end of the run": "çalıştırmanın sonunda hâlâ etkin"
+   "still active at the end of the run": "çalıştırmanın sonunda hâlâ etkin",
+   "Find a system with": "Şu özelliklerde bir sistem bul:",
+   "and": "ve",
+   "any number of giants": "herhangi sayıda dev",
+   "0 giants": "0 dev",
+   "1 giant": "1 dev",
+   "2 giants": "2 dev",
+   "3 giants": "3 dev",
+   "4 giants": "4 dev",
+   " with a habitable planet": " ve yaşanabilir bir gezegen",
+   "Search (at most 400 seeds)": "Ara (en fazla 400 tohum)",
+   "Stop the search": "Aramayı durdur",
+   "Starting the search…": "Arama başlıyor…",
+   "5 planets": "5 gezegen",
+   "6 planets": "6 gezegen",
+   "7 planets": "7 gezegen",
+   "8 planets": "8 gezegen",
+   "9 planets": "9 gezegen"
   },
   "r": {
    "wrong (there are $1)": "yanlış (doğrusu: $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Geçen Jüpiter yılı sayısı: $1. Eksen, Güneş'e astronomik birim cinsinden uzaklıktır; çizgiler Jüpiter'le gerçek rezonansları işaretler. Boşluklar çizilmiş değildir: kavuşumların hep aynı yerlerde yinelendiği yerlerde ortaya çıkarlar.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Gökyüzü, $T1 üzerinden: $S2. Güneş $3 birim uzakta. Yanındaki karot $4 katmanlıdır, en yenisi alttadır; yeşil canlı bir yüzey, turuncu sıcak, mavi donmuş demektir.",
    "Entropy $1 · $2": "Entropi $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 hücre: fırlatma hızı nesil başına $2 halka; çevresinde en çok $3 toz hücresine dayanır. Hafif bir sonda hızlı ama kırılgandır; ağır olanı kuşakları yavaş yavaş aşar. Hidrojen ya da helyum-3 bulunan gezegenler ek hız verir."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 hücre: fırlatma hızı nesil başına $2 halka; çevresinde en çok $3 toz hücresine dayanır. Hafif bir sonda hızlı ama kırılgandır; ağır olanı kuşakları yavaş yavaş aşar. Hidrojen ya da helyum-3 bulunan gezegenler ek hız verir.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "$1 tohum denendikten sonra bulundu: $2 numaralı tohum ($3 gezegen, $4 dev). Açılıyor.",
+   "Searching… $1 seeds tried, no match yet.": "Aranıyor… denenen tohum: $1, henüz eşleşme yok.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "$1 tohumda eşleşme yok. Hedef nadir ya da mevcut kurallarla imkânsız; başka bir hedef dene."
   },
   "s": {
    "no sun yet": "henüz güneş yok",

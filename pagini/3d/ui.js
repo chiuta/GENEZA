@@ -437,6 +437,24 @@ function exploreNext(){
     setTimeout(exploreNext,30);
   }).catch(e=>{exploring=0;$("galinfo").textContent="Nucleul WebAssembly nu a putut porni aici ("+e.message+").";});
 }
+/* căutare după țintă: semințele nu au vecinătate (o schimbare mică dă alt univers), deci nu există gradient;
+   căutarea dirijată este rulare cu buget și oprire la prima potrivire, raportând și câte semințe a costat */
+let seeking=0;
+function seekNext(tp,tg,th,left,tried){
+  if(!seeking)return;
+  if(left<=0){seeking=0;$("gseek").textContent="Caută (cel mult 400 de semințe)";$("galinfo").textContent="Nicio potrivire în "+tried+" de semințe. Ținta este rară sau imposibilă cu regulile curente; încearcă alta.";return;}
+  loadCore().then(f=>{let sd;do{sd=1000+Math.floor(Math.random()*900000);}while(galaxy.some(s=>s[0]===sd));
+    const q=unpack(f.ruleaza_samanta(sd));if(coreOn)bindCore();galaxy.push([sd,q[0],q[1],q[2]]);
+    if(q[0]===tp&&(tg<0||q[1]===tg)&&(!th||q[2])){seeking=0;$("gseek").textContent="Caută (cel mult 400 de semințe)";drawGalaxy();
+      $("galinfo").textContent="Găsit după "+(tried+1)+" de semințe: sămânța "+sd+" ("+q[0]+" planete, "+q[1]+" giganți"+"). Se deschide.";
+      restart("E",sd);setRun(true);cv.scrollIntoView({block:"center"});return;}
+    if(tried%10===9){drawGalaxy();$("galinfo").textContent="Caut… "+(tried+1)+" de semințe încercate, nicio potrivire încă.";}
+    setTimeout(()=>seekNext(tp,tg,th,left-1,tried+1),0);
+  }).catch(e=>{seeking=0;$("galinfo").textContent="Nucleul WebAssembly nu a putut porni aici ("+e.message+").";});
+}
+$("gseek").onclick=()=>{if(seeking){seeking=0;$("gseek").textContent="Caută (cel mult 400 de semințe)";return;}
+  seeking=1;$("gseek").textContent="Oprește căutarea";$("galinfo").textContent="Pornesc căutarea…";
+  seekNext(+$("gtp").value,+$("gtg").value,$("gth").checked,400,0);};
 $("gexplore").onclick=()=>{if(exploring>0){exploring=0;return;}exploring=10;$("galinfo").textContent="Pornesc nucleul Rust…";setTimeout(exploreNext,30);};
 $("gverify").onclick=()=>{
   if(scene!=="E"||gen<480){$("galinfo").textContent="Verificarea cere scena „Sistem emergent”, după ce sistemul a devenit stabil.";return;}

@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "A falhoz a Rust mag kell, amely itt nem tudott elindulni.",
    "complete annihilation": "teljes megsemmisülés",
    "they pass without touching": "érintés nélkül elhaladnak egymás mellett",
-   "still active at the end of the run": "a futás végén még aktív"
+   "still active at the end of the run": "a futás végén még aktív",
+   "Find a system with": "Keress rendszert",
+   "and": "és",
+   "any number of giants": "tetszőleges számú óriással",
+   "0 giants": "0 óriással",
+   "1 giant": "1 óriással",
+   "2 giants": "2 óriással",
+   "3 giants": "3 óriással",
+   "4 giants": "4 óriással",
+   " with a habitable planet": " lakható bolygóval",
+   "Search (at most 400 seeds)": "Keresés (legfeljebb 400 mag)",
+   "Stop the search": "Keresés leállítása",
+   "Starting the search…": "A keresés indul…",
+   "5 planets": "5 bolygóval",
+   "6 planets": "6 bolygóval",
+   "7 planets": "7 bolygóval",
+   "8 planets": "8 bolygóval",
+   "9 planets": "9 bolygóval"
   },
   "r": {
    "wrong (there are $1)": "téves ($1 van)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Eltelt Jupiter-évek: $1. A tengely a Naptól mért távolság csillagászati egységben; a vonalak a Jupiterrel való valódi rezonanciákat jelölik. A rések nincsenek berajzolva: ott jelennek meg, ahol az együttállások újra meg újra ugyanazokon a helyeken ismétlődnek.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Az égbolt innen nézve: $T1 — $S2. A Nap távolsága: $3 egység. A mellette lévő fúrómag rétegeinek száma: $4, a legújabb alul van; a zöld élő felszínt jelent, a narancs forrót, a kék fagyottat.",
    "Entropy $1 · $2": "Entrópia $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 sejt: indulási sebesség $2 gyűrű generációnként, legfeljebb $3 porsejtet visel el maga körül. A könnyű szonda gyors, de törékeny; a nehéz átjut az öveken, de lassan. A hidrogént vagy hélium-3-at tartalmazó bolygók többletsebességet adnak."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 sejt: indulási sebesség $2 gyűrű generációnként, legfeljebb $3 porsejtet visel el maga körül. A könnyű szonda gyors, de törékeny; a nehéz átjut az öveken, de lassan. A hidrogént vagy hélium-3-at tartalmazó bolygók többletsebességet adnak.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Találat az átvizsgált magok után: $1. Mag: $2 (bolygók: $3, óriások: $4). Megnyitás.",
+   "Searching… $1 seeds tried, no match yet.": "Keresés… átvizsgált magok: $1, még nincs találat.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Nincs találat (átvizsgált magok: $1). A cél ritka, vagy a jelenlegi szabályok mellett lehetetlen; próbálj másikat."
   },
   "s": {
    "no sun yet": "még nincs nap",

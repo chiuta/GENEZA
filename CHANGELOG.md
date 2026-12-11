@@ -18,4 +18,7 @@ Prima versiune publică.
 - Interfață, ghid de utilizare, README și pagină de prezentare în 27 de limbi (25 dintre ele asistate de IA, nerevizuite).
 - Lista de planete și panourile legate de ea explică de ce sunt goale înainte de aprinderea Soarelui.
 
+- **Căutare după țintă** în harta galaxiei: număr de planete, giganți, planetă locuibilă; rulează semințe cu nucleul Rust, cu buget de 400, și deschide prima potrivire. Semințele nu au vecinătate, deci nu există urcare de gradient; costul căutării se raportează.
+- Flux de lansare (`release.yml`) și `AUDIT.md`.
+
 Limite cunoscute: sunetul, vocea și telefoanele reale nu au fost verificate.

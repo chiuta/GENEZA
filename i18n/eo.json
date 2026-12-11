@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "La muro bezonas la Rust-kernon, kiu ne povis starti ĉi tie.",
    "complete annihilation": "kompleta neniigo",
    "they pass without touching": "ili preterpasas sen tuŝi sin",
-   "still active at the end of the run": "ankoraŭ aktiva ĉe la fino de la rulo"
+   "still active at the end of the run": "ankoraŭ aktiva ĉe la fino de la rulo",
+   "Find a system with": "Trovi sistemon kun",
+   "and": "kaj",
+   "any number of giants": "ajna nombro da gigantoj",
+   "0 giants": "0 gigantoj",
+   "1 giant": "1 giganto",
+   "2 giants": "2 gigantoj",
+   "3 giants": "3 gigantoj",
+   "4 giants": "4 gigantoj",
+   " with a habitable planet": " kun loĝebla planedo",
+   "Search (at most 400 seeds)": "Serĉi (maksimume 400 semoj)",
+   "Stop the search": "Haltigi la serĉon",
+   "Starting the search…": "La serĉo komenciĝas…",
+   "5 planets": "5 planedoj",
+   "6 planets": "6 planedoj",
+   "7 planets": "7 planedoj",
+   "8 planets": "8 planedoj",
+   "9 planets": "9 planedoj"
   },
   "r": {
    "wrong (there are $1)": "malĝuste (estas $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Pasis $1 jupiteraj jaroj. La akso estas la distanco de la Suno en astronomiaj unuoj; la linioj markas la realajn resonancojn kun Jupitero. La breĉoj ne estas desegnitaj: ili aperas tie, kie la konjunkcioj ripetiĝas en la samaj lokoj.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "La ĉielo de $T1: $S2. La Suno estas je $3 unuoj. La apuda borkerno havas $4 tavolojn, la plej novan malsupre; verdo signifas vivan surfacon, oranĝo varmegan, bluo frostan.",
    "Entropy $1 · $2": "Entropio $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 ĉeloj: lanĉrapido $2 ringoj en generacio, eltenas ĝis $3 polvoĉelojn ĉirkaŭ si. Malpeza sondilo estas rapida sed fragila; peza trairas la zonojn, malrapide. Planedoj kun hidrogeno aŭ heliumo-3 donas kroman rapidon."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 ĉeloj: lanĉrapido $2 ringoj en generacio, eltenas ĝis $3 polvoĉelojn ĉirkaŭ si. Malpeza sondilo estas rapida sed fragila; peza trairas la zonojn, malrapide. Planedoj kun hidrogeno aŭ heliumo-3 donas kroman rapidon.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Trovita post kontrolo de semoj: $1. Semo $2 (planedoj: $3, gigantoj: $4). Malfermiĝas.",
+   "Searching… $1 seeds tried, no match yet.": "Serĉado… kontrolitaj semoj: $1, ankoraŭ neniu kongruo.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Neniu kongruo (kontrolitaj semoj: $1). La celo estas malofta aŭ neebla laŭ la nunaj reguloj; provu alian."
   },
   "s": {
    "no sun yet": "ankoraŭ sen suno",

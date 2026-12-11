@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "За зид је потребно Rust језгро, које овде није могло да се покрене.",
    "complete annihilation": "потпуно поништење",
    "they pass without touching": "мимоилазе се без додира",
-   "still active at the end of the run": "још активно на крају покретања"
+   "still active at the end of the run": "још активно на крају покретања",
+   "Find a system with": "Пронађи систем са",
+   "and": "и",
+   "any number of giants": "било којим бројем џинова",
+   "0 giants": "0 џинова",
+   "1 giant": "1 џином",
+   "2 giants": "2 џина",
+   "3 giants": "3 џина",
+   "4 giants": "4 џина",
+   " with a habitable planet": " са насељивом планетом",
+   "Search (at most 400 seeds)": "Тражи (највише 400 семена)",
+   "Stop the search": "Заустави тражење",
+   "Starting the search…": "Почињем тражење…",
+   "5 planets": "5 планета",
+   "6 planets": "6 планета",
+   "7 planets": "7 планета",
+   "8 planets": "8 планета",
+   "9 planets": "9 планета"
   },
   "r": {
    "wrong (there are $1)": "нетачно (има их $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Протеклих Јупитерових година: $1. Оса је удаљеност од Сунца у астрономским јединицама; линије означавају стварне резонанце с Јупитером. Празнине нису нацртане: појављују се тамо где се конјункције понављају на истим местима.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Небо са $T1: $S2. Сунце је на $3 јединица удаљености. Узорак језгра поред њега има слојева: $4, најновији је на дну; зелено значи живу површину, наранџасто врућу, плаво залеђену.",
    "Entropy $1 · $2": "Ентропија $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Ћелија: $1. Брзина лансирања: $2 прстенова по генерацији; издржава до $3 ћелија прашине око себе. Лака сонда је брза, али крхка; тешка пролази кроз појасеве, полако. Планете с водоником или хелијумом-3 дају додатну брзину."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Ћелија: $1. Брзина лансирања: $2 прстенова по генерацији; издржава до $3 ћелија прашине око себе. Лака сонда је брза, али крхка; тешка пролази кроз појасеве, полако. Планете с водоником или хелијумом-3 дају додатну брзину.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Пронађено после испробаних семена: $1; семе $2 (планета: $3, џинова: $4). Отварам га.",
+   "Searching… $1 seeds tried, no match yet.": "Тражим… испробано семена: $1, још нема погодака.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Нема погодака међу семенима: $1. Циљ је редак или немогућ по важећим правилима; пробајте други."
   },
   "s": {
    "no sun yet": "још нема сунца",

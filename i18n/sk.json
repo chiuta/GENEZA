@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Stena vyžaduje jadro Rust, ktoré sa tu nepodarilo spustiť.",
    "complete annihilation": "úplná anihilácia",
    "they pass without touching": "minú sa bez dotyku",
-   "still active at the end of the run": "na konci behu stále aktívne"
+   "still active at the end of the run": "na konci behu stále aktívne",
+   "Find a system with": "Nájsť sústavu s",
+   "and": "a",
+   "any number of giants": "ľubovoľným počtom obrov",
+   "0 giants": "0 obrami",
+   "1 giant": "1 obrom",
+   "2 giants": "2 obrami",
+   "3 giants": "3 obrami",
+   "4 giants": "4 obrami",
+   " with a habitable planet": " s obývateľnou planétou",
+   "Search (at most 400 seeds)": "Hľadať (najviac 400 semienok)",
+   "Stop the search": "Zastaviť hľadanie",
+   "Starting the search…": "Spúšťam hľadanie…",
+   "5 planets": "5 planétami",
+   "6 planets": "6 planétami",
+   "7 planets": "7 planétami",
+   "8 planets": "8 planétami",
+   "9 planets": "9 planétami"
   },
   "r": {
    "wrong (there are $1)": "nesprávne (správne: $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Počet uplynutých jupiterských rokov: $1. Os je vzdialenosť od Slnka v astronomických jednotkách; čiary označujú skutočné rezonancie s Jupiterom. Medzery nie sú nakreslené: vznikajú tam, kde sa konjunkcie stále opakujú na tých istých miestach.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Obloha z planéty $T1: $S2. Slnko je vo vzdialenosti $3 jednotiek. Vrtné jadro vedľa má tento počet vrstiev: $4, najnovšia je dole; zelená znamená živý povrch, oranžová horúci, modrá zamrznutý.",
    "Entropy $1 · $2": "Entropia $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Počet buniek: $1. Štartová rýchlosť $2 prstenca za generáciu, sonda znesie okolo seba najviac $3 buniek prachu. Ľahká sonda je rýchla, ale krehká; ťažká prejde pásmi, pomaly. Planéty s vodíkom alebo héliom-3 pridávajú rýchlosť."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Počet buniek: $1. Štartová rýchlosť $2 prstenca za generáciu, sonda znesie okolo seba najviac $3 buniek prachu. Ľahká sonda je rýchla, ale krehká; ťažká prejde pásmi, pomaly. Planéty s vodíkom alebo héliom-3 pridávajú rýchlosť.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Nájdené po vyskúšaní semienok: $1; semienko $2 (planét: $3, obrov: $4). Otváram ho.",
+   "Searching… $1 seeds tried, no match yet.": "Hľadám… vyskúšané semienka: $1, zatiaľ bez zhody.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Žiadna zhoda v semienkach: $1. Cieľ je vzácny alebo pri súčasných pravidlách nemožný; skús iný."
   },
   "s": {
    "no sun yet": "zatiaľ bez slnka",

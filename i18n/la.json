@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Paries nucleum Rust requirit, qui hic incipere non potuit.",
    "complete annihilation": "deletio plena",
    "they pass without touching": "sine contactu praetereunt",
-   "still active at the end of the run": "in fine cursus adhuc activum"
+   "still active at the end of the run": "in fine cursus adhuc activum",
+   "Find a system with": "Inveni systema cum",
+   "and": "et",
+   "any number of giants": "quolibet gigantum numero",
+   "0 giants": "0 gigantibus",
+   "1 giant": "1 gigante",
+   "2 giants": "2 gigantibus",
+   "3 giants": "3 gigantibus",
+   "4 giants": "4 gigantibus",
+   " with a habitable planet": " cum planeta habitabili",
+   "Search (at most 400 seeds)": "Quaere (usque ad 400 semina)",
+   "Stop the search": "Quaestionem siste",
+   "Starting the search…": "Quaestio incipit…",
+   "5 planets": "5 planetis",
+   "6 planets": "6 planetis",
+   "7 planets": "7 planetis",
+   "8 planets": "8 planetis",
+   "9 planets": "9 planetis"
   },
   "r": {
    "wrong (there are $1)": "perperam (sunt $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Anni Ioviales praeterierunt $1. Axis est distantia a Sole in unitatibus astronomicis; lineae veras resonantias cum Iove notant. Lacunae non pinguntur: apparent ubi coniunctiones iisdem locis identidem redeunt.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Caelum e $T1: $S2. Sol $3 unitates abest. Specimen terebratum iuxta positum strata habet $4, novissimo in imo; viride superficiem vivam significat, aurantium calidam, caeruleum gelatam.",
    "Entropy $1 · $2": "Entropia $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Cellulae $1: celeritas emissionis $2 anuli per generationem; cellulas pulveris circa se sustinet usque ad $3. Sonda levis celeris est sed fragilis; gravis per cingula transit, lente. Planetae hydrogenium aut helium-3 habentes celeritatem addunt."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Cellulae $1: celeritas emissionis $2 anuli per generationem; cellulas pulveris circa se sustinet usque ad $3. Sonda levis celeris est sed fragilis; gravis per cingula transit, lente. Planetae hydrogenium aut helium-3 habentes celeritatem addunt.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Inventum post semina examinata: $1. Semen $2 (planetae: $3, gigantes: $4). Aperitur.",
+   "Searching… $1 seeds tried, no match yet.": "Quaeritur… semina examinata: $1, nondum par aliquid.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Nihil par (semina examinata: $1). Meta rara est aut sub praesentibus legibus impossibilis; aliam tempta."
   },
   "s": {
    "no sun yet": "nondum sol",

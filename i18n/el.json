@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Ο τοίχος χρειάζεται τον πυρήνα Rust, που δεν μπόρεσε να ξεκινήσει εδώ.",
    "complete annihilation": "πλήρης αλληλοεξόντωση",
    "they pass without touching": "περνούν χωρίς να αγγιχτούν",
-   "still active at the end of the run": "ακόμη ενεργό στο τέλος της εκτέλεσης"
+   "still active at the end of the run": "ακόμη ενεργό στο τέλος της εκτέλεσης",
+   "Find a system with": "Βρες ένα σύστημα με",
+   "and": "και",
+   "any number of giants": "οποιονδήποτε αριθμό γιγάντων",
+   "0 giants": "0 γίγαντες",
+   "1 giant": "1 γίγαντα",
+   "2 giants": "2 γίγαντες",
+   "3 giants": "3 γίγαντες",
+   "4 giants": "4 γίγαντες",
+   " with a habitable planet": " με κατοικήσιμο πλανήτη",
+   "Search (at most 400 seeds)": "Αναζήτηση (έως 400 σπόρους)",
+   "Stop the search": "Διακοπή αναζήτησης",
+   "Starting the search…": "Εκκίνηση της αναζήτησης…",
+   "5 planets": "5 πλανήτες",
+   "6 planets": "6 πλανήτες",
+   "7 planets": "7 πλανήτες",
+   "8 planets": "8 πλανήτες",
+   "9 planets": "9 πλανήτες"
   },
   "r": {
    "wrong (there are $1)": "λάθος (είναι $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Έτη του Δία που πέρασαν: $1. Ο άξονας είναι η απόσταση από τον Ήλιο σε αστρονομικές μονάδες· οι γραμμές σημειώνουν τους πραγματικούς συντονισμούς με τον Δία. Τα διάκενα δεν είναι ζωγραφισμένα: εμφανίζονται εκεί όπου οι σύνοδοι επαναλαμβάνονται διαρκώς στα ίδια σημεία.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Ο ουρανός από τον πλανήτη $T1: $S2. Ο Ήλιος απέχει $3 μονάδες. Ο πυρήνας δειγματοληψίας δίπλα έχει στρώματα: $4, με το νεότερο στο κάτω μέρος· το πράσινο σημαίνει ζωντανή επιφάνεια, το πορτοκαλί θερμή, το μπλε παγωμένη.",
    "Entropy $1 · $2": "Εντροπία $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Κύτταρα: $1. Ταχύτητα εκτόξευσης $2 δακτύλιοι ανά γενιά, αντέχει έως $3 κύτταρα σκόνης γύρω της. Μια ελαφριά βολίδα είναι γρήγορη αλλά εύθραυστη· μια βαριά περνά τις ζώνες, αργά. Οι πλανήτες με υδρογόνο ή ήλιο-3 δίνουν επιπλέον ταχύτητα."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "Κύτταρα: $1. Ταχύτητα εκτόξευσης $2 δακτύλιοι ανά γενιά, αντέχει έως $3 κύτταρα σκόνης γύρω της. Μια ελαφριά βολίδα είναι γρήγορη αλλά εύθραυστη· μια βαριά περνά τις ζώνες, αργά. Οι πλανήτες με υδρογόνο ή ήλιο-3 δίνουν επιπλέον ταχύτητα.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Βρέθηκε μετά από έλεγχο σπόρων: $1. Σπόρος $2 (πλανήτες: $3, γίγαντες: $4). Ανοίγει.",
+   "Searching… $1 seeds tried, no match yet.": "Αναζήτηση… σπόροι που ελέγχθηκαν: $1, καμία αντιστοιχία ακόμη.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Καμία αντιστοιχία (σπόροι που ελέγχθηκαν: $1). Ο στόχος είναι σπάνιος ή αδύνατος με τους τρέχοντες κανόνες· δοκίμασε άλλον."
   },
   "s": {
    "no sun yet": "δεν υπάρχει ακόμη ήλιος",

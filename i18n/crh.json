@@ -305,7 +305,24 @@
    "The wall needs the Rust core, which could not start here.": "Divar içün Rust özegi kerek, o ise mında başlap olamadı.",
    "complete annihilation": "tam yoq oluv",
    "they pass without touching": "toqunmayıp keçeler",
-   "still active at the end of the run": "çalıştıruvnıñ soñunda alâ daa faal"
+   "still active at the end of the run": "çalıştıruvnıñ soñunda alâ daa faal",
+   "Find a system with": "Sistema tap, onda:",
+   "and": "ve",
+   "any number of giants": "istegen sayıda dev",
+   "0 giants": "0 dev",
+   "1 giant": "1 dev",
+   "2 giants": "2 dev",
+   "3 giants": "3 dev",
+   "4 giants": "4 dev",
+   " with a habitable planet": " ve yaşamağa yararlı bir planeta",
+   "Search (at most 400 seeds)": "Qıdır (eñ çoq 400 urluq)",
+   "Stop the search": "Qıdıruvnı toqtat",
+   "Starting the search…": "Qıdıruv başlana…",
+   "5 planets": "5 planeta",
+   "6 planets": "6 planeta",
+   "7 planets": "7 planeta",
+   "8 planets": "8 planeta",
+   "9 planets": "9 planeta"
   },
   "r": {
    "wrong (there are $1)": "yañlış (doğrusı: $1)",
@@ -402,7 +419,10 @@
    "$1 Jovian years have passed. The axis is the distance from the Sun in astronomical units; the lines mark the real resonances with Jupiter. The gaps are not drawn: they appear where conjunctions keep recurring in the same places.": "Keçken Yupiter yılları: $1. Oq — Küneşke qadar astronomik birliklernen mesafe; sızıqlar Yupiternen kerçek rezonanslarnı işaretley. Boşluqlar sızılmağan: olar qavuşuvlar er vaqıt aynı yerlerde tekrarlanğan yerlerde peyda ola.",
    "The sky from $T1: $S2. The Sun is $3 units away. The core sample beside it has $4 layers, newest at the bottom; green means a living surface, orange hot, blue frozen.": "Kök, $T1 üstünden: $S2. Küneş $3 birlik uzaqta. Yanındaki kern $4 qatlı, eñ yañısı aşağıda; yeşil — canlı sath, narıncı — sıcaq, mavı — buzlağan.",
    "Entropy $1 · $2": "Entropiya $1 · $2",
-   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 üceyre: yiberüv tezligi nesil başına $2 alqa; etrafında eñ çoq $3 toz üceyresine dayana. Yengil zond tez, amma nazik; ağırı quşaqlardan yavaş keçe. Vodorod ya da geliy-3 olğan planetalar qoşma tezlik bere."
+   "$1 cells: launch speed $2 rings per generation, withstands up to $3 dust cells around it. A light probe is fast but fragile; a heavy one gets through the belts, slowly. Planets with hydrogen or helium-3 give extra speed.": "$1 üceyre: yiberüv tezligi nesil başına $2 alqa; etrafında eñ çoq $3 toz üceyresine dayana. Yengil zond tez, amma nazik; ağırı quşaqlardan yavaş keçe. Vodorod ya da geliy-3 olğan planetalar qoşma tezlik bere.",
+   "Found after $1 seeds: seed $2 ($3 planets, $4 giants). Opening it.": "Tekşerilgen urluqlar: $1. Tapıldı: urluq $2 (planeta: $3, dev: $4). Açıla.",
+   "Searching… $1 seeds tried, no match yet.": "Qıdıruv devam eta… tekşerilgen urluqlar: $1, daa oşağan yoq.",
+   "No match in $1 seeds. The target is rare or impossible under the current rules; try another.": "Oşağan yoq (tekşerilgen urluqlar: $1). Maqsat nadir ya da areki qaideler ile mümkün degil; başqasını ceribe et."
   },
   "s": {
    "no sun yet": "küneş daa yoq",

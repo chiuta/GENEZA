@@ -1,0 +1,39 @@
+name: lansare
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  lansare:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Rust cu ținta WebAssembly
+        run: rustup update stable && rustup target add wasm32-unknown-unknown
+      - name: Construiește paginile și uneltele
+        run: make all
+      - name: Pachetul
+        run: |
+          V="${GITHUB_REF_NAME}"
+          D="GENEZA-${V#v}"
+          mkdir -p "$D/bin"
+          cp -r dist "$D/aplicatii"
+          for b in recensamant planor3d ciocniri viata; do cp "target/release/$b" "$D/bin/" 2>/dev/null || true; done
+          cp README.md LICENSE NOTICE CHANGELOG.md AUDIT.md "$D/"
+          cp -r docs "$D/docs"
+          zip -r "$D.zip" "$D"
+          sha256sum "$D.zip" > "$D.zip.sha256"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            GENEZA-*.zip
+            GENEZA-*.zip.sha256
+          generate_release_notes: false
+          body_path: CHANGELOG.md
