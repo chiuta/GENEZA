@@ -272,6 +272,15 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
     <p id="blsout" aria-live="polite"></p>
   </section>
   <section class="card wide">
+    <h2>Duelul de intervenții</h2>
+    <p class="note">Doi jucători, același univers, cel mult trei intervenții fiecare. Câștigă cine aduce mai repede o civilizație în stadiul Spațiu. Scorurile nu se iau pe cuvânt: programul rejucă ambele coduri.</p>
+    <div class="row"><label for="duelseed">Sămânța (gol = sămânța zilei)</label><input id="duelseed" inputmode="numeric" size="8"><button id="duelstart">Începe duelul</button><button id="duelmk">Codul meu de duel</button></div>
+    <textarea id="duela" rows="2" spellcheck="false" aria-label="Codul jucătorului 1" placeholder="Jucătorul 1: cod|intervenții|generație"></textarea>
+    <textarea id="duelb" rows="2" spellcheck="false" aria-label="Codul jucătorului 2" placeholder="Jucătorul 2: cod|intervenții|generație"></textarea>
+    <div class="row"><button id="duelgo">Verifică și decide</button></div>
+    <p id="duelres" aria-live="polite"></p>
+  </section>
+  <section class="card wide">
     <h2>Exporturi: cronică, centura ca MIDI, fișă de lucru</h2>
     <div class="row"><button id="chronmk">Scrie cronica universului</button><button id="chronsave">Salvează cronica (.md)</button><button id="midisave">Salvează centura (.mid)</button><button id="sheetsave">Salvează fișa de lucru (.html)</button></div>
     <textarea id="chrontext" spellcheck="false" aria-label="Cronica universului, în Markdown" readonly></textarea>

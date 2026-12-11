@@ -121,3 +121,32 @@ function bls(t0,f0,o){o=o||{};
   $b("blsex").onclick=()=>{const d=blsSynth(3.7,0.2,0.01,0.0015,3000,30,1.1);$b("blsin").value=d.t.map((x,i)=>x.toFixed(4)+","+d.f[i].toFixed(5)).join("\n");run();};
   $b("blsfile").onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{$b("blsin").value=rd.result;run();};rd.readAsText(fl);};
 })();
+
+/* ---------- Duelul de intervenții: același univers, cel mult 3 intervenții fiecare, câștigă cine ajunge mai repede în stadiul Spațiu; scorurile se verifică prin rejucare ---------- */
+const DUEL_MAX=3;
+function duelParse(t){const p=(t||"").trim().split("|"),c=parseCode(p[0]||""),a=textToActions(p[1]||""),claim=+p[2];
+  if(!c||!a||!(claim>0)||(c.scene!=="E"&&c.scene!=="N"))return{err:"nerecunoscut (format: cod|intervenții|generație)"};
+  if(a.length>DUEL_MAX)return{err:"are "+a.length+" intervenții, duelul admite cel mult "+DUEL_MAX};
+  return{code:p[0],c,a,claim};}
+function duelReplay(d,cb){resetOpts();opts.rel=c_(d).rel;opts.wide=c_(d).wide;$("rel").checked=opts.rel;restart(d.c.scene,d.c.seed);replay=d.a;verifying=true;
+  startJob({done:()=>spaceAge>0||gen>=END,end:()=>{verifying=false;cb(spaceAge);}});}
+const c_=d=>d.c;
+(function(){
+  const out=$("duelres");
+  $("duelmk").onclick=()=>{if(actions.length>DUEL_MAX){out.textContent="Ai făcut "+actions.length+" intervenții; duelul admite cel mult "+DUEL_MAX+".";return;}
+    if(!spaceAge){out.textContent="Codul de duel există după ce o civilizație din universul tău ajunge în stadiul Spațiu.";return;}
+    const t=universeCode()+"|"+actionsToText()+"|"+spaceAge;$("duela").value=t;out.textContent="Codul tău de duel este în prima casetă: trimite-l adversarului.";};
+  $("duelstart").onclick=()=>{if(job)return;const v=$("duelseed").value.trim();const sd=/^\d+$/.test(v)?+v:dailySeed();resetOpts();restart("E",sd);setRun(true);cv.scrollIntoView({block:"center"});
+    out.textContent="Duel pe universul E-"+sd+": ai cel mult "+DUEL_MAX+" intervenții. Când o civilizație ajunge în stadiul Spațiu, apasă „Codul meu de duel”.";};
+  $("duelgo").onclick=()=>{if(job)return;const A=duelParse($("duela").value),B=duelParse($("duelb").value);
+    if(A.err||B.err){out.textContent=(A.err?"Jucătorul 1: "+A.err+". ":"")+(B.err?"Jucătorul 2: "+B.err+".":"");return;}
+    if(A.c.scene!==B.c.scene||A.c.seed!==B.c.seed||A.c.rel!==B.c.rel||A.c.wide!==B.c.wide){out.textContent="Cele două coduri nu sunt din același univers ("+A.code+" și "+B.code+").";return;}
+    out.textContent="Rulez universul primului jucător…";
+    duelReplay(A,ga=>{out.textContent="Rulez universul celui de-al doilea jucător…";
+      duelReplay(B,gb=>{const ok1=ga===A.claim,ok2=gb===B.claim,m=[];
+        m.push("Jucătorul 1: "+(ok1?"confirmat, generația "+ga:"scor infirmat (rularea dă "+(ga?"generația "+ga:"niciun stadiu Spațiu")+", nu "+A.claim+")"));
+        m.push("Jucătorul 2: "+(ok2?"confirmat, generația "+gb:"scor infirmat (rularea dă "+(gb?"generația "+gb:"niciun stadiu Spațiu")+", nu "+B.claim+")"));
+        const v1=ok1&&ga>0?ga:Infinity,v2=ok2&&gb>0?gb:Infinity;
+        m.push(!ok1&&!ok2?"Niciun scor nu se confirmă: duel fără câștigător.":v1===v2?"Egalitate la generația "+ga+".":(v1<v2?"Câștigă jucătorul 1":"Câștigă jucătorul 2")+(isFinite(Math.abs(v1-v2))?", cu "+Math.abs(v1-v2)+" de generații mai repede":", pentru că celălalt scor nu se confirmă")+" (conform rulărilor, nu afirmațiilor).");
+        out.textContent=m.join(" ");setRun(true);});});};
+})();

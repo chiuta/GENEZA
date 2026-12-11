@@ -278,6 +278,26 @@ async def pagina_clasica(ctx, cale):
     verifica("HashLife: R-pentomino are 116 celule la generația 1103", "116 celule" in await pg.inner_text("#msg"), await pg.inner_text("#msg"))
     verifica("pagina clasică nu are erori JavaScript", not erori, erori[:2])
 
+async def duel(ctx, cale):
+    pg = await ctx.new_page(); erori = []
+    pg.on("pageerror", lambda e: erori.append(str(e)))
+    await pg.goto("file://" + os.path.abspath(cale)); await pg.wait_for_timeout(400)
+    S = await pg.evaluate("(()=>{setRun(false);resetOpts();restart('E',22);while(!spaceAge&&gen<END)step();return spaceAge})()")
+    async def decide(a, b):
+        await pg.fill("#duela", a); await pg.fill("#duelb", b); await pg.click("#duelgo")
+        await pg.wait_for_function("job===null&&!verifying&&/Câștig|Egalitate|fără câștigător|nu sunt|admite|nerecunoscut/.test(document.getElementById('duelres').textContent)", timeout=240000)
+        return await pg.inner_text("#duelres")
+    r = await decide(f"E-22||{S}", f"E-22||{S+9}")
+    verifica("duel: scorul adevărat bate scorul fals (rejucat, nu crezut)", "Câștigă jucătorul 1" in r and "infirmat" in r, r)
+    r = await decide(f"E-22||{S}", f"E-22||{S}")
+    verifica("duel: două scoruri egale dau egalitate", "Egalitate" in r, r)
+    r = await decide("E-22|1s1;2s1;3s1;4s1|500", f"E-22||{S}")
+    verifica("duel: peste 3 intervenții este respins", "admite cel mult 3" in r, r)
+    r = await decide(f"E-22||{S}", f"E-23||{S}")
+    verifica("duel: universuri diferite sunt respinse", "nu sunt din același univers" in r, r)
+    verifica("duel: fără erori JavaScript", not erori, erori[:2])
+    await pg.close()
+
 async def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -287,6 +307,7 @@ async def main():
         print("Viața 3D"); await pagina_3d(ctx, sys.argv[1])
         print("Laborator"); await laborator(ctx, sys.argv[1])
         print("Exporturi"); await exporturi(ctx, sys.argv[1])
+        print("Duel"); await duel(ctx, sys.argv[1])
         print("Offline"); await offline(b, sys.argv[1])
         print("Acces"); await acces(b, sys.argv[1]); await acces(b, sys.argv[2])
         print("Limbi"); await limbi(ctx, sys.argv[1], "VIAȚA 3D · SISTEMUL SOLAR"); await limbi(ctx, sys.argv[2], "JOCUL VIEȚII")
