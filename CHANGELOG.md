@@ -21,4 +21,20 @@ Prima versiune publică.
 - **Căutare după țintă** în harta galaxiei: număr de planete, giganți, planetă locuibilă; rulează semințe cu nucleul Rust, cu buget de 400, și deschide prima potrivire. Semințele nu au vecinătate, deci nu există urcare de gradient; costul căutării se raportează.
 - Flux de lansare (`release.yml`) și `AUDIT.md`.
 
+- **Din recenzia a patra**: cronica universului (Markdown), centura ca fișier MIDI, fișă de lucru pentru clasă (cu cheie
+  de răspunsuri din nucleu), comenzi de la tastatură pentru editor și hartă, contrast AA verificat în ambele teme,
+  pachet offline cu service worker, registru de scoruri verificat în depozit (`scoruri/`, `unelte/verifica_scor.py`),
+  `CITATION.cff`.
+- **Observator pe curbe reale**: lipești „timp,flux” și programul caută tranzite (BLS) și împătură curba; verificat pe o
+  curbă sintetică cu perioada cunoscută 3,7 (eroare sub 1%).
+- **Reflectoare și deplasatoare**: atlasul ciocnirilor clasifică acum și ce lasă ciocnirile cu un singur planor. Rezultat
+  negativ: din 554 de cazuri, niciunul nu schimbă direcția (276 + 266 continuă neatinse, 12 deplasate sau cu altă fază).
+- **Duelul de intervenții**: doi jucători, același univers, cel mult 3 intervenții fiecare; scorurile se rejucă, iar un
+  scor care nu se confirmă pierde.
+- **Praf cu conservare** (experiment): masa totală se păstrează exact; pe 400 de semințe apar 78–120 de grămezi
+  (medie 100,6), adică NU planete: varianta nu alimentează acreția din nucleu.
+- **Regula care desenează**: căutare evolutivă de reguli B/S pentru o siluetă, urcare locală la sfârșit.
+- **Predecesori în Life clasic**: căutare cu revenire pentru tipare de cel mult 6×6; verificat față de forța brută pe
+  toate cele 16 tipare 2×2. Lipsa unui predecesor într-o căsuță nu dovedește o Grădină a Edenului.
+
 Limite cunoscute: sunetul, vocea și telefoanele reale nu au fost verificate.

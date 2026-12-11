@@ -62,6 +62,13 @@ intervențiile tale; „Portretul” le ascunde într-o imagine.
 | Zidul portretelor | multe sisteme alăturate; atinge unul ca să îl vizitezi |
 | Atlasul ciocnirilor | alegi o reacție între două planoare și o privești |
 | Atlasul regulilor | atinge o regulă 3D ca să îi vezi planorul |
+| Reflectoare și deplasatoare | ce lasă ciocnirile cu un singur planor; în fereastra căutată nu există niciun reflector |
+| Observator pe curbe reale | lipești „timp,flux”, găsești perioada și adâncimea tranzitului |
+| Duelul de intervenții | doi jucători, același univers, cel mult 3 intervenții; scorurile se rejucă |
+| Praf cu conservare | experiment: masa nu se pierde; numără grămezile pe 400 de semințe |
+| Regula care desenează | găsește o regulă B/S care duce o sămânță la o siluetă |
+| Predecesori | caută un tipar care într-un pas dă tiparul tău (cel mult 6×6) |
+| Exporturi | cronica (.md), centura (.mid), fișa de lucru (.html) |
 
 ### Sunet și voce
 
