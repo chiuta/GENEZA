@@ -139,17 +139,22 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
   <section class="card">
     <h2>Viață în Viață</h2>
     <div class="row"><label for="psel">Planeta</label><select id="psel"></select></div>
+    <div id="pnone" class="row" style="margin-top:10px"><button id="pjump">Sari la apariția planetelor</button></div>
+    <div id="pbody">
     <canvas id="globe" width="360" height="360" aria-label="Suprafața planetei ca Joc al Vieții"></canvas>
     <canvas id="editor" width="480" height="240" aria-label="Editor: harta plană a planetei, desenezi celule"></canvas>
     <p id="ginfo"></p>
     <div class="row"><textarea id="srle" spellcheck="false" aria-label="Tipar RLE pentru suprafață" placeholder="RLE: lipește un tipar din Jocul Vieții clasic"></textarea></div>
     <div class="row"><button id="simp">Lipește pe planetă</button><button id="sexp">Scrie ca RLE</button><button id="sproph">Profeția</button></div>
     <p id="pinfo2"></p>
+    </div>
   </section>
-  <section class="card">
+  <section class="card" id="skycard">
     <h2>Cerul și carota planetei</h2>
+    <div id="skybody">
     <canvas id="sky" width="720" height="240" aria-label="Cerul văzut de pe planeta aleasă"></canvas>
     <canvas id="core" width="384" height="260" aria-label="Carota geologică: istoria suprafeței, timpul ca adâncime"></canvas>
+    </div>
     <p id="skyinfo"></p>
   </section>
   <section class="card">
@@ -158,7 +163,7 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
     <canvas id="qr" width="290" height="290" aria-label="Cod QR cu codul universului"></canvas>
     <p id="cinfo">Același cod produce același univers pe orice dispozitiv. N = sistemul nostru, E = emergent, R = reversibil, X = expansiune, G = planor 3D; „-T” pornește timpul relativist.</p>
   </section>
-  <section class="card">
+  <section class="card" id="entcard">
     <h2>Entropie</h2>
     <canvas id="spark" width="560" height="180" aria-label="Graficul entropiei în timp"></canvas>
     <p id="sinfo"></p>

@@ -312,7 +312,13 @@ function hud(){
   if(sig!==bodySig){bodySig=sig;const s=$("psel");s.innerHTML="";
     bodies.forEach((b,i)=>{if(!b.alive)return;const o=document.createElement("option");o.value=i;o.textContent=b.name;s.appendChild(o);});
     if(!bodies[sel]||!bodies[sel].alive){sel=-1;for(let i=0;i<bodies.length;i++)if(bodies[i].alive&&(sel<0||bodies[i].name==="Pământ"))sel=i;}
-    s.value=sel;}
+    /* fără planete, lista nu rămâne goală: spune de ce și se dezactivează */
+    if(!s.options.length){const o=document.createElement("option");o.value=-1;o.textContent=solar()?"— încă nicio planetă —":"— scena nu are planete —";s.appendChild(o);}
+    s.disabled=sel<0;s.value=sel;}
+  {const has=solar()&&sel>=0&&bodies[sel]&&bodies[sel].alive;
+    $("pbody").style.display=has?"":"none";$("skybody").style.display=has?"":"none";$("pnone").style.display=has?"none":"";
+    $("pjump").textContent=solar()?"Sari la apariția planetelor":"Deschide „Sistemul nostru”";
+    $("entcard").style.display=scene==="R"||scene==="X"?"":"none";}
   if(pendingSel>=0&&bodies[pendingSel]&&bodies[pendingSel].alive){sel=pendingSel;pendingSel=-1;$("psel").value=sel;}
   drawGlobe();drawSpark();drawBelt();drawJournal();recordDiscovery();drawKymo();drawExtras();labHud();
 }
@@ -369,6 +375,7 @@ $("rev").onclick=()=>{revDir=-revDir;$("rev").textContent=revDir>0?"⏪ Inversea
 $("speed").oninput=e=>{speed=+e.target.value;$("spv").textContent=speed+"/s";};
 $("zoom").oninput=e=>{zoom=e.target.value/100;};
 $("psel").onchange=e=>{sel=+e.target.value;};
+$("pjump").onclick=()=>{if(!solar()){restart("N",seed);}else if(gen>=END||!bodies.some(b=>b.alive)&&gen>=440)restart(scene,seed);ffTarget=scene==="E"?260:205;frac=0;setRun(true);};
 $("phys").onchange=e=>{act({t:"f",v:e.target.checked?1:0});};
 $("lift").onclick=()=>{act({t:"l",v:lifting?0:1});lastEvent=lifting?"Ridicare stelară: Soarele pierde masă, trăiește mai mult, iar zona locuibilă se strânge":"Ridicarea stelară s-a oprit";};
 $("demon").onclick=()=>{demonMoves(50);hist.push(entropy);lastEvent="Demonul a cheltuit "+demonCost.toFixed(0)+" biți și a câștigat "+demonGain.toFixed(0)+" biți de ordine";};
