@@ -122,7 +122,7 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
 #beltc{display:block;width:100%;border-radius:6px}
 #sky,#core,#kymo,#gal{display:block;width:100%;border-radius:6px;margin-top:8px}
 #gal{cursor:pointer}
-.card textarea{width:100%;min-height:54px;background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:12px;resize:vertical;margin-top:8px}
+.card textarea{width:100%;min-height:54px;background:transparent;color:var(--ink);font-family:inherit;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:12px;resize:vertical;margin-top:8px}
 .card button:disabled,.bar button:disabled{opacity:.5;cursor:not-allowed}
 #qr{display:block;width:145px;height:145px;margin-top:10px;border-radius:4px;image-rendering:pixelated}
 #code{width:150px}
@@ -279,6 +279,32 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
     <textarea id="duelb" rows="2" spellcheck="false" aria-label="Codul jucătorului 2" placeholder="Jucătorul 2: cod|intervenții|generație"></textarea>
     <div class="row"><button id="duelgo">Verifică și decide</button></div>
     <p id="duelres" aria-live="polite"></p>
+  </section>
+  <section class="card wide">
+    <h2>Praf cu conservare</h2>
+    <p class="note">Variantă de laborator: praful curge în blocuri 2×2 și masa totală nu se schimbă niciodată (nu alimentează planetele din simularea principală). Se numără grămezile care se strâng.</p>
+    <div class="row"><label for="dustseed">Sămânța</label><input id="dustseed" inputmode="numeric" size="8"><button id="dustgo">Rulează o sămânță</button><button id="dustmany">Rulează 400 de semințe</button></div>
+    <canvas id="dustcv" width="288" height="288" role="img" aria-label="Praful cu conservare, după 240 de pași"></canvas>
+    <p id="dustout" aria-live="polite"></p>
+  </section>
+  <section class="card wide">
+    <h2>Regula care desenează</h2>
+    <p class="note">Scrie o sămânță și o siluetă (rânduri cu # și .), în căsuța de 40×40. Programul caută, evolutiv, regula de tip Life (naștere/supraviețuire) în care sămânța ajunge, după câte generații alegi, cât mai aproape de siluetă.</p>
+    <textarea id="ruleseed" rows="4" spellcheck="false" aria-label="Sămânța" placeholder="Sămânța">.##
+##.
+.#.</textarea>
+    <textarea id="ruletarget" rows="4" spellcheck="false" aria-label="Silueta țintă" placeholder="Silueta"></textarea>
+    <div class="row"><label for="rulegens">Generații</label><input id="rulegens" inputmode="numeric" size="4" value="20"><button id="rulego">Caută regula</button></div>
+    <p id="ruleout" aria-live="polite"></p>
+  </section>
+  <section class="card wide">
+    <h2>Predecesori și Grădini ale Edenului</h2>
+    <p class="note">Pentru un tipar mic (cel mult 6×6), caută în Life clasic un tipar care, într-un singur pas, ajunge exact la el. Dacă nu găsește niciunul în căsuța aleasă, spune doar asta; nu dovedește o Grădină a Edenului.</p>
+    <textarea id="edentarget" rows="4" spellcheck="false" aria-label="Tiparul țintă" placeholder="Tiparul">.#.
+.#.
+.#.</textarea>
+    <div class="row"><label for="edenmargin">Margine</label><input id="edenmargin" inputmode="numeric" size="2" value="1"><button id="edengo">Caută predecesor</button></div>
+    <pre id="edenout" aria-live="polite" style="white-space:pre-wrap"></pre>
   </section>
   <section class="card wide">
     <h2>Exporturi: cronică, centura ca MIDI, fișă de lucru</h2>

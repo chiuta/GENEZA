@@ -298,6 +298,39 @@ async def duel(ctx, cale):
     verifica("duel: fără erori JavaScript", not erori, erori[:2])
     await pg.close()
 
+async def laborator2(ctx, cale):
+    pg = await ctx.new_page(); erori = []
+    pg.on("pageerror", lambda e: erori.append(str(e)))
+    await pg.goto("file://" + os.path.abspath(cale)); await pg.wait_for_timeout(400)
+    # grădini ale Edenului: predecesorul găsit rulează înainte exact în tipar
+    await pg.fill("#edentarget", ".#.\n.#.\n.#."); await pg.click("#edengo")
+    o = await pg.inner_text("#edenout")
+    verifica("predecesor pentru blinker: găsit și verificat înainte", "verificat înainte: da" in o, o)
+    # solver contra forță brută pe toate cele 16 tipare 2x2 cu margine 1 (P de 4x4)
+    r = await pg.evaluate("""(()=>{const bad=[];
+      const all=new Map();for(let m=0;m<65536;m++){const p=[0,1,2,3].map(y=>[0,1,2,3].map(x=>(m>>(y*4+x))&1));const f=lifeForward(p);
+        // rezultat în ferestra 2x2 centrală (indici 3..4 în R, pentru P 4x4 cu inel 2) ȘI zero în rest
+        let z=true,key='';for(let y=0;y<f.length;y++)for(let x=0;x<f[0].length;x++){const inside=y>=3&&y<=4&&x>=3&&x<=4;if(inside)key+=f[y][x];else if(f[y][x]){z=false}}
+        if(z)all.set(key,true);}
+      for(let t=0;t<16;t++){const T=[[t&1,(t>>1)&1],[(t>>2)&1,(t>>3)&1]];const key=''+T[0][0]+T[0][1]+T[1][0]+T[1][1];
+        const r=lifePred(T,{margin:1});const has=all.has(key);if(!!r.pred!==has&&r.exhaustive!==!has)bad.push([t,!!r.pred,has]);
+        if(r.pred){const f=lifeForward(r.pred);let k='';for(let y=3;y<=4;y++)for(let x=3;x<=4;x++)k+=f[y][x];if(k!==key)bad.push(['fwd',t]);}}
+      return bad})()""")
+    verifica("predecesori: soluția se potrivește cu forța brută pe toate tiparele 2×2", r == [], r)
+    # praf cu conservare
+    d = await pg.evaluate("(()=>{let lost=0;const h=new Set();for(let s=1;s<=400;s++){const r=dustRun(s);if(r.m0!==r.m1)lost++;h.add(r.clumps)}return[lost,h.size]})()")
+    verifica("praf cu conservare: masa se păstrează exact în 400 de semințe, rezultate variate", d[0] == 0 and d[1] > 3, d)
+    await pg.click("#dustmany"); await pg.wait_for_timeout(300)
+    verifica("praf cu conservare: butonul raportează 400 de semințe fără masă pierdută", "400 de semințe" in await pg.inner_text("#dustout") and "pierdută: 0" in await pg.inner_text("#dustout"))
+    # regula care desenează
+    q = await pg.evaluate("""(()=>{const N=40,seed=[[21,20],[22,20],[20,21],[21,21],[21,22]];let R0=null,tg=null;for(const c of [[104,38],[8,28],[136,12],[40,12],[72,12]]){const t=lifeRun(seed,c[0],c[1],20,N);if(t.reduce((a,v)=>a+v,0)>=10&&!(c[0]===8&&c[1]===12)){R0=c;tg=t;break}}const r=searchRule(seed,tg,20,N,{seed:3});
+      const chk=iou(lifeRun(seed,r.B,r.S,20,N),tg);return[r.iou,chk,r.name,R0+'']})()""")
+    verifica("regula care desenează: găsește o regulă cu suprapunere ≥ 90% și raportul e adevărat", q[0] >= .9 and abs(q[0]-q[1]) < 1e-9, q)
+    await pg.fill("#ruleseed", "###"); await pg.fill("#ruletarget", "#.#"); await pg.click("#rulego"); await pg.wait_for_timeout(1500)
+    verifica("regula care desenează: interfața dă un răspuns", "suprapunere" in await pg.inner_text("#ruleout"), await pg.inner_text("#ruleout"))
+    verifica("laborator 2: fără erori JavaScript", not erori, erori[:2])
+    await pg.close()
+
 async def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -307,6 +340,7 @@ async def main():
         print("Viața 3D"); await pagina_3d(ctx, sys.argv[1])
         print("Laborator"); await laborator(ctx, sys.argv[1])
         print("Exporturi"); await exporturi(ctx, sys.argv[1])
+        print("Laborator 2"); await laborator2(ctx, sys.argv[1])
         print("Duel"); await duel(ctx, sys.argv[1])
         print("Offline"); await offline(b, sys.argv[1])
         print("Acces"); await acces(b, sys.argv[1]); await acces(b, sys.argv[2])

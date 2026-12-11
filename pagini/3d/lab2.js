@@ -107,7 +107,7 @@ function bls(t0,f0,o){o=o||{};
   const $b=id=>document.getElementById(id);if(!$b("blsgo"))return;
   const cv2=$b("blscv"),cx=cv2.getContext("2d");let last=null;
   function draw(r,base){cx.clearRect(0,0,cv2.width,cv2.height);const W=cv2.width,H=cv2.height;
-    const css=getComputedStyle(document.documentElement),fg=css.getPropertyValue("--fg")||"#888",ac=css.getPropertyValue("--acc")||"#d60";
+    const css=getComputedStyle(document.documentElement),fg=css.getPropertyValue("--ink")||"#888",ac=css.getPropertyValue("--acc")||"#d60";
     cx.fillStyle=fg.trim()||"#888";const ys=r.f,m=Math.min(...ys),M=Math.max(...ys),y=v=>H-8-(v-m)/(M-m||1)*(H-16);
     for(let i=0;i<r.t.length;i++){let ph=(((r.t[i]-r.epoch)%r.P)+r.P)%r.P;if(ph>r.P/2)ph-=r.P;const x=W/2+ph/(r.P/2)*(W/2-4);cx.globalAlpha=.35;cx.fillRect(x,y(ys[i]),2,2);}
     cx.globalAlpha=1;cx.strokeStyle=ac.trim()||"#d60";cx.lineWidth=2;cx.beginPath();const B=60,s=new Float64Array(B),c=new Int32Array(B);
@@ -149,4 +149,96 @@ const c_=d=>d.c;
         const v1=ok1&&ga>0?ga:Infinity,v2=ok2&&gb>0?gb:Infinity;
         m.push(!ok1&&!ok2?"Niciun scor nu se confirmă: duel fără câștigător.":v1===v2?"Egalitate la generația "+ga+".":(v1<v2?"Câștigă jucătorul 1":"Câștigă jucătorul 2")+(isFinite(Math.abs(v1-v2))?", cu "+Math.abs(v1-v2)+" de generații mai repede":", pentru că celălalt scor nu se confirmă")+" (conform rulărilor, nu afirmațiilor).");
         out.textContent=m.join(" ");setRun(true);});});};
+})();
+
+/* ---------- Praf cu conservare: variantă de laborator în care masa totală nu se schimbă niciodată (nu alimentează acreția planetelor din nucleu) ---------- */
+function dustMulberry(a){return()=>{a=(a+0x6D2B79F5)|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};}
+function dustRun(sd,steps,N){N=N||48;steps=steps||240;const rnd=dustMulberry(sd*7919+13),g=new Int32Array(N*N);
+  for(let i=0;i<N*N;i++)g[i]=rnd()<.28?1+(rnd()<.2?1:0):0;
+  let m0=0;for(const v of g)m0+=v;
+  for(let t=0;t<steps;t++){const o=t&1;
+    for(let y=o;y<N+o;y+=2)for(let x=o;x<N+o;x+=2){
+      const ix=[(y%N)*N+(x%N),(y%N)*N+((x+1)%N),((y+1)%N)*N+(x%N),((y+1)%N)*N+((x+1)%N)];
+      const v=ix.map(i=>g[i]),tot=v[0]+v[1]+v[2]+v[3];
+      if(tot>=3){let b=0;for(let k=1;k<4;k++)if(v[k]>v[b])b=k;               // grămada: tot ce are vecini curge spre cea mai grea căsuță
+        for(let k=0;k<4;k++)if(k!==b&&v[k]>0){g[ix[k]]--;g[ix[b]]++;}}
+      else if(tot>0){const w=[v[2],v[0],v[3],v[1]];ix.forEach((i,k)=>g[i]=w[k]);}  // praf rar: se rotește în bloc (difuzie)
+    }}
+  let m1=0;for(const v of g)m1+=v;
+  const seen=new Uint8Array(N*N);let clumps=0,biggest=0;
+  for(let s=0;s<N*N;s++){if(seen[s]||g[s]<4)continue;clumps++;let sz=0;const st=[s];seen[s]=1;
+    while(st.length){const c=st.pop();sz+=g[c];const cx=c%N,cy=(c/N)|0;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=((cy+dy+N)%N)*N+(cx+dx+N)%N;if(!seen[n]&&g[n]>=4){seen[n]=1;st.push(n);}}}
+    biggest=Math.max(biggest,sz);}
+  return{g,N,m0,m1,clumps,biggest};}
+(function(){
+  const cv3=$("dustcv"),c3=cv3.getContext("2d");
+  const show=r=>{const w=cv3.width/r.N;c3.clearRect(0,0,cv3.width,cv3.height);const css=getComputedStyle(document.documentElement);c3.fillStyle=(css.getPropertyValue("--acc")||"#d60").trim();
+    for(let i=0;i<r.N*r.N;i++){const v=r.g[i];if(v){c3.globalAlpha=Math.min(1,.25+v*.2);c3.fillRect((i%r.N)*w,((i/r.N)|0)*w,w,w);}}c3.globalAlpha=1;};
+  $("dustgo").onclick=()=>{const sd=/^\d+$/.test($("dustseed").value.trim())?+$("dustseed").value.trim():seed,r=dustRun(sd);show(r);
+    $("dustout").textContent="Sămânța "+sd+": masa înainte "+r.m0+", după "+r.m1+(r.m0===r.m1?" (conservată exact)":" (EROARE: masa s-a schimbat)")+"; "+r.clumps+" grămezi de cel puțin 4 unități, cea mai mare cu masa "+r.biggest+".";};
+  $("dustmany").onclick=()=>{const h=new Map();let lost=0,sum=0;for(let s=1;s<=400;s++){const r=dustRun(s);if(r.m0!==r.m1)lost++;h.set(r.clumps,(h.get(r.clumps)||0)+1);sum+=r.clumps;}
+    const ks=[...h.keys()].sort((a,b)=>a-b);
+    $("dustout").textContent="400 de semințe: media "+(sum/400).toFixed(2)+" grămezi; distribuția (grămezi: semințe) "+ks.map(k=>k+": "+h.get(k)).join(", ")+". Semințe cu masă pierdută: "+lost+".";};
+})();
+
+/* ---------- Regula care desenează: căutare evolutivă de reguli de tip Life (naștere/supraviețuire) a căror creștere dintr-o sămânță seamănă cu o siluetă desenată ---------- */
+function lifeRun(seedCells,B,S,gens,N){let a=new Uint8Array(N*N),b=new Uint8Array(N*N);for(const[x,y]of seedCells)a[y*N+x]=1;
+  for(let t=0;t<gens;t++){for(let y=0;y<N;y++)for(let x=0;x<N;x++){let n=0;for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=N)continue;for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx;if(xx>=0&&xx<N)n+=a[yy*N+xx];}}
+      b[y*N+x]=a[y*N+x]?(S>>n)&1:(B>>n)&1;}[a,b]=[b,a];}return a;}
+function iou(a,b){let i=0,u=0;for(let k=0;k<a.length;k++){if(a[k]&&b[k])i++;if(a[k]||b[k])u++;}return u?i/u:0;}
+function ruleName(B,S){let s="B";for(let n=0;n<9;n++)if((B>>n)&1)s+=n;s+="/S";for(let n=0;n<9;n++)if((S>>n)&1)s+=n;return s;}
+function searchRule(seedCells,target,gens,N,o){o=o||{};const rnd=dustMulberry(o.seed||1),P=o.pop||40,G=o.generations||30;
+  const fit=g=>iou(lifeRun(seedCells,g[0],g[1],gens,N),target);
+  let pop=[[8,12],[72,12],[456,200],[4,0]];while(pop.length<P)pop.push([(rnd()*512)|0,(rnd()*512)|0]);   // câteva reguli cunoscute (Life, HighLife, Day&Night, Seeds) + hazard
+  let best=null;
+  for(let e=0;e<G;e++){const sc=pop.map(g=>[fit(g),g]).sort((x,y)=>y[0]-x[0]);if(!best||sc[0][0]>best[0])best=sc[0];
+    if(best[0]>=.999)break;
+    const el=sc.slice(0,P>>2).map(x=>x[1]);pop=el.slice();
+    while(pop.length<P){const p=el[(rnd()*el.length)|0].slice(),k=1+((rnd()*2)|0);for(let j=0;j<k;j++)p[rnd()<.5?0:1]^=1<<((rnd()*9)|0);pop.push(p);}}
+  const climb=g0=>{let cur=g0.slice(),cf=fit(cur),imp=true;while(imp&&cf<.999){imp=false;let bg=null,bf=cf;for(let j=0;j<18;j++){const g=cur.slice();g[j<9?0:1]^=1<<(j%9);const f=fit(g);if(f>bf+1e-12){bf=f;bg=g;}}if(bg){cur=bg;cf=bf;imp=true;}}return[cf,cur];};
+  const starts=[best[1],[8,12],[72,12],[456,200],[4,0]];let cur=best[1],cf=best[0];   // urcare locală din cel mai bun și din regulile cunoscute
+  for(const st of starts){const[f,g]=climb(st);if(f>cf){cf=f;cur=g;}}
+  return{B:cur[0],S:cur[1],iou:cf,name:ruleName(cur[0],cur[1])};}
+function gridToCells(t){const c=[];t.split(/\r?\n/).forEach((ln,y)=>[...ln].forEach((ch,x)=>{if(ch==="#"||ch==="O"||ch==="*"||ch==="1")c.push([x,y]);}));return c;}
+(function(){
+  const N=40;
+  $("rulego").onclick=()=>{const sc=gridToCells($("ruleseed").value),tc=gridToCells($("ruletarget").value),gens=Math.max(1,Math.min(200,+$("rulegens").value||20));
+    if(!sc.length||!tc.length){$("ruleout").textContent="Scrie sămânța și silueta ca rânduri cu # (celulă vie) și . (goală).";return;}
+    if([...sc,...tc].some(([x,y])=>x>=N||y>=N)){$("ruleout").textContent="Sămânța și silueta trebuie să încapă în "+N+"×"+N+".";return;}
+    const tg=new Uint8Array(N*N);for(const[x,y]of tc)tg[y*N+x]=1;
+    const r=searchRule(sc,tg,gens,N);$("ruleout").textContent="Cea mai bună regulă găsită: "+r.name+", suprapunere (IoU) "+(r.iou*100).toFixed(1)+"% la generația "+gens+"."+(r.iou<.6?" Nicio regulă din această căutare nu desenează silueta; încearcă altă generație sau altă sămânță.":"");};
+})();
+
+/* ---------- Grădini ale Edenului: caută un predecesor al unui tipar în Life clasic (B3/S23), prin căutare cu revenire pe rânduri; dacă nu există în căsuța dată, spune că nu există ---------- */
+function lifePred(target,opts){opts=opts||{};const h=target.length,w=target[0].length,m=opts.margin==null?1:opts.margin,H=h+2*m,W=w+2*m,K=2,QH=H+2*K+2,QW=W+2*K+2; // Q = P cu un inel de zerouri; R = pasul lui Q
+  const q=new Uint8Array(QH*QW),off=K+1;                   // P începe la (off,off) în Q
+  const ti=off+m,tj=off+m;                                 // silueta, în coordonatele lui Q
+  const want=(i,j)=>{const y=i-ti,x=j-tj;return y>=0&&y<h&&x>=0&&x<w?target[y][x]:0;};
+  const res=(i,j)=>{if(i<1||j<1||i>=QH-1||j>=QW-1)return 0;let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dy||dx)n+=q[(i+dy)*QW+j+dx];return q[i*QW+j]?(n===2||n===3?1:0):(n===3?1:0);};
+  const cells=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)cells.push([off+y,off+x]);
+  let nodes=0,max=opts.budget||3e6,found=null,cut=false;
+  const ok=(i,j)=>res(i,j)===want(i,j);
+  function rec(k){if(found||cut)return;if(++nodes>max){cut=true;return;}
+    if(k===cells.length){for(let i=1;i<QH-1;i++)for(let j=1;j<QW-1;j++)if(!ok(i,j))return;found=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>q[(off+y)*QW+off+x]));return;}
+    const[r,c]=cells[k];
+    for(const v of[0,1]){q[r*QW+c]=v;let good=ok(r-1,c-1);const last=(c===off+W-1);
+      if(good&&last)good=ok(r-1,c)&&ok(r-1,c+1);
+      if(good&&r===off+H-1&&last){for(let j=1;j<QW-1&&good;j++)good=ok(r,j)&&ok(r+1,j);}
+      else if(good&&r===off+H-1&&c>=off+2){good=ok(r,c-1);}
+      if(good)rec(k+1);if(found||cut){if(!found)q[r*QW+c]=0;return;}}
+    q[r*QW+c]=0;}
+  rec(0);return{pred:found,exhaustive:!cut&&!found,nodes};}
+function lifeForward(p){const H=p.length,W=p[0].length,R=Array.from({length:H+4},()=>Array(W+4).fill(0));
+  const g=(y,x)=>y>=0&&y<H&&x>=0&&x<W?p[y][x]:0;
+  for(let y=-2;y<H+2;y++)for(let x=-2;x<W+2;x++){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dy||dx)n+=g(y+dy,x+dx);R[y+2][x+2]=g(y,x)?(n===2||n===3?1:0):(n===3?1:0);}return R;}
+(function(){
+  $("edengo").onclick=()=>{const rows=$("edentarget").value.split(/\r?\n/).map(s=>s.trimEnd()).filter(s=>s.length);if(!rows.length){$("edenout").textContent="Scrie tiparul ca rânduri cu # și .";return;}
+    const w=Math.max(...rows.map(s=>s.length)),t=rows.map(s=>Array.from({length:w},(_,x)=>(s[x]==="#"||s[x]==="O")?1:0));
+    if(t.length>6||w>6){$("edenout").textContent="Tiparul poate avea cel mult 6×6 celule (căutarea crește exponențial).";return;}
+    const r=lifePred(t,{margin:+$("edenmargin").value||1});
+    if(r.pred){const ft=lifeForward(r.pred);let ok=true;const margin=(r.pred.length-t.length)/2;
+      for(let y=0;y<ft.length;y++)for(let x=0;x<ft[0].length;x++){const ty=y-2-margin+0,tx=x-2-margin+0;const want=ty>=0&&ty<t.length&&tx>=0&&tx<w?t[ty][tx]:0;if(ft[y][x]!==want)ok=false;}
+      $("edenout").textContent="Predecesor găsit ("+r.nodes+" noduri; verificat înainte: "+(ok?"da, dă exact tiparul":"NU")+"):\n"+r.pred.map(a=>a.map(v=>v?"#":".").join("")).join("\n");}
+    else $("edenout").textContent=r.exhaustive?"Nu există predecesor în căsuța de "+(t.length+2*(+$("edenmargin").value||1))+"×"+(w+2*(+$("edenmargin").value||1))+" (căutare completă, "+r.nodes+" noduri). Cu o căsuță mai mare poate există: aceasta nu e o dovadă de Grădină a Edenului.":"Căutarea a fost oprită la limita de noduri, fără răspuns.";};
 })();
