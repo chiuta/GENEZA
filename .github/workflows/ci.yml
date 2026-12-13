@@ -1,5 +1,8 @@
 name: verificări
 on: [push, pull_request]
+permissions:
+  contents: read
+
 jobs:
   tot:
     runs-on: ubuntu-26.04
