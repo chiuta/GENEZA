@@ -33,7 +33,14 @@ pub struct HashLife {
 impl HashLife {
     /// Universul pornește cu celulele date (coordonate oarecare, pot fi negative).
     pub fn nou(celule: &[(i64, i64)], nastere: [bool; 9], supravietuire: [bool; 9]) -> Self {
-        let frunza = |v: u64| Nod { nw: 0, ne: 0, sw: 0, se: 0, nivel: 0, pop: v };
+        let frunza = |v: u64| Nod {
+            nw: 0,
+            ne: 0,
+            sw: 0,
+            se: 0,
+            nivel: 0,
+            pop: v,
+        };
         let mut h = HashLife {
             noduri: vec![frunza(0), frunza(1)],
             index: HashMap::new(),
@@ -46,8 +53,16 @@ impl HashLife {
             limita: usize::MAX,
             depasit: false,
         };
-        let (x0, y0) = (celule.iter().map(|c| c.0).min().unwrap_or(0), celule.iter().map(|c| c.1).min().unwrap_or(0));
-        let intindere = celule.iter().map(|c| (c.0 - x0).max(c.1 - y0)).max().unwrap_or(0) + 1;
+        let (x0, y0) = (
+            celule.iter().map(|c| c.0).min().unwrap_or(0),
+            celule.iter().map(|c| c.1).min().unwrap_or(0),
+        );
+        let intindere = celule
+            .iter()
+            .map(|c| (c.0 - x0).max(c.1 - y0))
+            .max()
+            .unwrap_or(0)
+            + 1;
         let mut nivel = 3u8;
         while (1i64 << nivel) < intindere {
             nivel += 1;
@@ -128,7 +143,12 @@ impl HashLife {
     fn baza(&mut self, nod: u32) -> u32 {
         let n = self.noduri[nod as usize];
         let mut g = [[0u8; 4]; 4];
-        for (q, (ox, oy)) in [(n.nw, (0, 0)), (n.ne, (2, 0)), (n.sw, (0, 2)), (n.se, (2, 2))] {
+        for (q, (ox, oy)) in [
+            (n.nw, (0, 0)),
+            (n.ne, (2, 0)),
+            (n.sw, (0, 2)),
+            (n.se, (2, 2)),
+        ] {
             let c = self.noduri[q as usize];
             g[oy][ox] = c.nw as u8;
             g[oy][ox + 1] = c.ne as u8;
@@ -136,7 +156,10 @@ impl HashLife {
             g[oy + 1][ox + 1] = c.se as u8;
         }
         let mut rez = [0u32; 4];
-        for (k, (x, y)) in [(1usize, 1usize), (2, 1), (1, 2), (2, 2)].into_iter().enumerate() {
+        for (k, (x, y)) in [(1usize, 1usize), (2, 1), (1, 2), (2, 2)]
+            .into_iter()
+            .enumerate()
+        {
             let mut v = 0usize;
             for dy in 0..3 {
                 for dx in 0..3 {
@@ -145,14 +168,23 @@ impl HashLife {
                     }
                 }
             }
-            rez[k] = if g[y][x] == 1 { self.supravietuire[v] } else { self.nastere[v] } as u32;
+            rez[k] = if g[y][x] == 1 {
+                self.supravietuire[v]
+            } else {
+                self.nastere[v]
+            } as u32;
         }
         self.uneste(rez[0], rez[1], rez[2], rez[3])
     }
 
     fn centru(&mut self, nod: u32) -> u32 {
         let n = self.noduri[nod as usize];
-        let (a, b, c, d) = (self.noduri[n.nw as usize].se, self.noduri[n.ne as usize].sw, self.noduri[n.sw as usize].ne, self.noduri[n.se as usize].nw);
+        let (a, b, c, d) = (
+            self.noduri[n.nw as usize].se,
+            self.noduri[n.ne as usize].sw,
+            self.noduri[n.sw as usize].ne,
+            self.noduri[n.se as usize].nw,
+        );
         self.uneste(a, b, c, d)
     }
 
@@ -169,7 +201,12 @@ impl HashLife {
         let rez = if n.nivel == 2 {
             self.baza(nod)
         } else {
-            let (nw, ne, sw, se) = (self.noduri[n.nw as usize], self.noduri[n.ne as usize], self.noduri[n.sw as usize], self.noduri[n.se as usize]);
+            let (nw, ne, sw, se) = (
+                self.noduri[n.nw as usize],
+                self.noduri[n.ne as usize],
+                self.noduri[n.sw as usize],
+                self.noduri[n.se as usize],
+            );
             let n01 = self.uneste(nw.ne, ne.nw, nw.se, ne.sw);
             let n10 = self.uneste(nw.sw, nw.se, sw.nw, sw.ne);
             let n11 = self.uneste(nw.se, ne.sw, sw.ne, se.nw);
@@ -180,13 +217,22 @@ impl HashLife {
             let viteza_maxima = j == n.nivel - 2;
             for k in 0..9 {
                 // la viteză maximă prima fază avansează deja jumătate din drum; altfel doar taie centrul
-                r[k] = if viteza_maxima { self.pas(noua[k], j) } else { self.centru(noua[k]) };
+                r[k] = if viteza_maxima {
+                    self.pas(noua[k], j)
+                } else {
+                    self.centru(noua[k])
+                };
             }
             let q0 = self.uneste(r[0], r[1], r[3], r[4]);
             let q1 = self.uneste(r[1], r[2], r[4], r[5]);
             let q2 = self.uneste(r[3], r[4], r[6], r[7]);
             let q3 = self.uneste(r[4], r[5], r[7], r[8]);
-            let (a, b, c, d) = (self.pas(q0, j), self.pas(q1, j), self.pas(q2, j), self.pas(q3, j));
+            let (a, b, c, d) = (
+                self.pas(q0, j),
+                self.pas(q1, j),
+                self.pas(q2, j),
+                self.pas(q3, j),
+            );
             self.uneste(a, b, c, d)
         };
         self.memo.insert((nod, j), rez);
@@ -196,7 +242,12 @@ impl HashLife {
     fn extinde(&mut self) {
         let n = self.noduri[self.radacina as usize];
         let e = self.gol(n.nivel - 1);
-        let (a, b, c, d) = (self.uneste(e, e, e, n.nw), self.uneste(e, e, n.ne, e), self.uneste(e, n.sw, e, e), self.uneste(n.se, e, e, e));
+        let (a, b, c, d) = (
+            self.uneste(e, e, e, n.nw),
+            self.uneste(e, e, n.ne, e),
+            self.uneste(e, n.sw, e, e),
+            self.uneste(n.se, e, e, e),
+        );
         self.radacina = self.uneste(a, b, c, d);
     }
 
@@ -231,8 +282,15 @@ impl HashLife {
         }
         let mut out = Vec::new();
         self.aduna(self.radacina, 0, 0, &mut out);
-        let (x0, y0) = (out.iter().map(|c| c.0).min()?, out.iter().map(|c| c.1).min()?);
-        Some(out.into_iter().map(|(x, y)| ((x - x0) as u64, (y - y0) as u64)).collect())
+        let (x0, y0) = (
+            out.iter().map(|c| c.0).min()?,
+            out.iter().map(|c| c.1).min()?,
+        );
+        Some(
+            out.into_iter()
+                .map(|(x, y)| ((x - x0) as u64, (y - y0) as u64))
+                .collect(),
+        )
     }
 
     fn aduna(&self, nod: u32, x: u128, y: u128, out: &mut Vec<(u128, u128)>) {

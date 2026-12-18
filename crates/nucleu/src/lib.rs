@@ -11,7 +11,10 @@ mod recensamant;
 #[no_mangle]
 pub extern "C" fn ruleaza_samanta(seed: u32) -> u32 {
     let o = recensamant::run_cu(seed, var(), None);
-    (o.planets() as u32 & 15) | ((o.giants() as u32 & 15) << 4) | ((o.habitable() as u32) << 8) | ((o.merges.min(127)) << 9)
+    (o.planets() as u32 & 15)
+        | ((o.giants() as u32 & 15) << 4)
+        | ((o.habitable() as u32) << 8)
+        | ((o.merges.min(127)) << 9)
 }
 
 // ---------- Parametrii de varietate și portretele ----------
@@ -26,7 +29,15 @@ fn var() -> recensamant::Var {
 /// Un prag negativ readuce valorile clasice.
 #[no_mangle]
 pub extern "C" fn core_set_var(th_emb: f64, need_in: u32, need_out: u32) {
-    let v = if th_emb < 0.0 { recensamant::CLASIC } else { recensamant::Var { th_emb, need_in: need_in as usize, need_out: need_out as usize } };
+    let v = if th_emb < 0.0 {
+        recensamant::CLASIC
+    } else {
+        recensamant::Var {
+            th_emb,
+            need_in: need_in as usize,
+            need_out: need_out as usize,
+        }
+    };
     unsafe { *std::ptr::addr_of_mut!(VAR) = v };
 }
 
@@ -37,7 +48,10 @@ pub extern "C" fn port_run(seed: u32) -> u32 {
     let p = unsafe { &mut *std::ptr::addr_of_mut!(PORTRET) };
     p.clear();
     let o = recensamant::run_cu(seed, var(), Some(p));
-    (o.planets() as u32 & 15) | ((o.giants() as u32 & 15) << 4) | ((o.habitable() as u32) << 8) | ((o.merges.min(127)) << 9)
+    (o.planets() as u32 & 15)
+        | ((o.giants() as u32 & 15) << 4)
+        | ((o.habitable() as u32) << 8)
+        | ((o.merges.min(127)) << 9)
 }
 #[no_mangle]
 pub extern "C" fn port_len() -> u32 {
@@ -57,7 +71,10 @@ struct Punte {
     intrare: Vec<(i64, i64)>,
     iesire: Vec<(u64, u64)>,
 }
-static mut PUNTE: Punte = Punte { intrare: Vec::new(), iesire: Vec::new() };
+static mut PUNTE: Punte = Punte {
+    intrare: Vec::new(),
+    iesire: Vec::new(),
+};
 
 fn punte() -> &'static mut Punte {
     // pagina apelează dintr-un singur fir; nu există acces concurent
@@ -108,11 +125,17 @@ pub extern "C" fn hl_out_len() -> u32 {
 /// Coordonatele celulei `i` din rezultat, relative la colțul dreptunghiului minim; saturate la u32.
 #[no_mangle]
 pub extern "C" fn hl_out_x(i: u32) -> u32 {
-    punte().iesire.get(i as usize).map_or(0, |c| c.0.min(u32::MAX as u64) as u32)
+    punte()
+        .iesire
+        .get(i as usize)
+        .map_or(0, |c| c.0.min(u32::MAX as u64) as u32)
 }
 #[no_mangle]
 pub extern "C" fn hl_out_y(i: u32) -> u32 {
-    punte().iesire.get(i as usize).map_or(0, |c| c.1.min(u32::MAX as u64) as u32)
+    punte()
+        .iesire
+        .get(i as usize)
+        .map_or(0, |c| c.1.min(u32::MAX as u64) as u32)
 }
 
 // ---------- Nucleul paginii: automatul de praf rulează aici, pagina conduce restul ----------
@@ -120,7 +143,11 @@ static mut SIM: Option<recensamant::Sim> = None;
 
 fn sim() -> &'static mut recensamant::Sim {
     // pagina apelează dintr-un singur fir și creează simularea înainte de orice alt apel
-    unsafe { (*std::ptr::addr_of_mut!(SIM)).as_mut().expect("core_new nu a fost apelat") }
+    unsafe {
+        (*std::ptr::addr_of_mut!(SIM))
+            .as_mut()
+            .expect("core_new nu a fost apelat")
+    }
 }
 
 /// Simulare nouă: nebuloasa inițială este umplută cu același generator ca în pagină.
@@ -162,7 +189,15 @@ pub extern "C" fn core_rnd() -> f64 {
 }
 /// Un pas al automatului de praf. Întoarce câte celule a înghițit Soarele.
 #[no_mangle]
-pub extern "C" fn core_step(g: u32, age: f64, ign_age: f64, sr: f64, hz: f64, rel: u32, rule: u32) -> u32 {
+pub extern "C" fn core_step(
+    g: u32,
+    age: f64,
+    ign_age: f64,
+    sr: f64,
+    hz: f64,
+    rel: u32,
+    rule: u32,
+) -> u32 {
     let s = sim();
     s.phi_src.clear();
     for b in &s.bodies {
@@ -170,7 +205,15 @@ pub extern "C" fn core_step(g: u32, age: f64, ign_age: f64, sr: f64, hz: f64, re
             s.phi_src.push((b.r, b.j, b.w));
         }
     }
-    s.core_step(&recensamant::CoreParams { g, age, ign_age, sr, hz, rel: rel != 0, rule })
+    s.core_step(&recensamant::CoreParams {
+        g,
+        age,
+        ign_age,
+        sr,
+        hz,
+        rel: rel != 0,
+        rule,
+    })
 }
 
 /// O planetă din „Sistemul nostru”; suprafața ei este însămânțată cu generatorul comun.
@@ -191,7 +234,13 @@ pub extern "C" fn core_body_rule(i: u32, g_b: u32, g_s: u32) {
 /// Tot ce ține de planete într-o generație: apariție, acreție, suprafețe, impacturi, migrație, centuri.
 #[no_mangle]
 pub extern "C" fn core_after(gen: u32, sr: f64, hz: f64, emergent: u32, phys: u32) {
-    sim().after_bodies(&recensamant::AfterParams { gen, sr, hz, emergent: emergent != 0, phys: phys != 0 });
+    sim().after_bodies(&recensamant::AfterParams {
+        gen,
+        sr,
+        hz,
+        emergent: emergent != 0,
+        phys: phys != 0,
+    });
 }
 /// Doar suprafețele, când ceasul epocilor așteaptă.
 #[no_mangle]

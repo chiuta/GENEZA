@@ -36,9 +36,14 @@ pub struct TiparRle {
 /// Notația B/S: cifrele după B nasc o celulă, cele după S o țin în viață.
 pub fn citeste_regula(text: &str) -> Result<([bool; 9], [bool; 9]), String> {
     let t = text.trim().to_uppercase();
-    let (b, s) = t.split_once('/').ok_or_else(|| format!("regulă invalidă: {text}"))?;
+    let (b, s) = t
+        .split_once('/')
+        .ok_or_else(|| format!("regulă invalidă: {text}"))?;
     let cifre = |parte: &str, litera: char| -> Result<[bool; 9], String> {
-        let rest = parte.trim().strip_prefix(litera).ok_or_else(|| format!("regulă invalidă: {text}"))?;
+        let rest = parte
+            .trim()
+            .strip_prefix(litera)
+            .ok_or_else(|| format!("regulă invalidă: {text}"))?;
         let mut v = [false; 9];
         for c in rest.chars() {
             match c.to_digit(10) {
@@ -73,7 +78,12 @@ pub fn din_rle(text: &str) -> Result<TiparRle, String> {
             n.push(ch);
             continue;
         }
-        let k: usize = if n.is_empty() { 1 } else { n.parse().map_err(|_| "număr prea mare în RLE".to_string())? };
+        let k: usize = if n.is_empty() {
+            1
+        } else {
+            n.parse()
+                .map_err(|_| "număr prea mare în RLE".to_string())?
+        };
         n.clear();
         match ch {
             'b' => x += k,
@@ -95,7 +105,12 @@ pub fn din_rle(text: &str) -> Result<TiparRle, String> {
     }
     let latime = celule.iter().map(|c| c.0 + 1).max().unwrap();
     let inaltime = celule.iter().map(|c| c.1 + 1).max().unwrap();
-    Ok(TiparRle { celule, latime, inaltime, regula })
+    Ok(TiparRle {
+        celule,
+        latime,
+        inaltime,
+        regula,
+    })
 }
 
 impl Lume {
@@ -105,7 +120,13 @@ impl Lume {
         nastere[3] = true;
         supravietuire[2] = true;
         supravietuire[3] = true;
-        Lume { latime, inaltime, celule: vec![false; latime * inaltime], nastere, supravietuire }
+        Lume {
+            latime,
+            inaltime,
+            celule: vec![false; latime * inaltime],
+            nastere,
+            supravietuire,
+        }
     }
 
     pub fn cu_regula(mut self, text: &str) -> Result<Self, String> {
@@ -116,7 +137,12 @@ impl Lume {
     }
 
     pub fn regula(&self) -> String {
-        let cifre = |v: &[bool; 9]| (0..9).filter(|&i| v[i]).map(|i| i.to_string()).collect::<String>();
+        let cifre = |v: &[bool; 9]| {
+            (0..9)
+                .filter(|&i| v[i])
+                .map(|i| i.to_string())
+                .collect::<String>()
+        };
         format!("B{}/S{}", cifre(&self.nastere), cifre(&self.supravietuire))
     }
 
@@ -129,8 +155,14 @@ impl Lume {
         if vii.is_empty() {
             return format!("x = 0, y = 0, rule = {}\n!", self.regula());
         }
-        let (x0, x1) = (vii.iter().map(|c| c.0).min().unwrap(), vii.iter().map(|c| c.0).max().unwrap());
-        let (y0, y1) = (vii.iter().map(|c| c.1).min().unwrap(), vii.iter().map(|c| c.1).max().unwrap());
+        let (x0, x1) = (
+            vii.iter().map(|c| c.0).min().unwrap(),
+            vii.iter().map(|c| c.0).max().unwrap(),
+        );
+        let (y0, y1) = (
+            vii.iter().map(|c| c.1).min().unwrap(),
+            vii.iter().map(|c| c.1).max().unwrap(),
+        );
         let mut out = String::new();
         let scrie = |out: &mut String, n: usize, ch: char| {
             if n > 1 {
@@ -165,8 +197,18 @@ impl Lume {
             scrie(&mut out, run, ch);
         }
         out.push('!');
-        let linii: Vec<String> = out.as_bytes().chunks(70).map(|c| String::from_utf8_lossy(c).into_owned()).collect();
-        format!("x = {}, y = {}, rule = {}\n{}", x1 - x0 + 1, y1 - y0 + 1, self.regula(), linii.join("\n"))
+        let linii: Vec<String> = out
+            .as_bytes()
+            .chunks(70)
+            .map(|c| String::from_utf8_lossy(c).into_owned())
+            .collect();
+        format!(
+            "x = {}, y = {}, rule = {}\n{}",
+            x1 - x0 + 1,
+            y1 - y0 + 1,
+            self.regula(),
+            linii.join("\n")
+        )
     }
 
     pub fn vie(&self, x: usize, y: usize) -> bool {
@@ -207,7 +249,11 @@ impl Lume {
         for y in 0..self.inaltime {
             for x in 0..self.latime {
                 let n = self.vecini(x, y) as usize;
-                urm.celule[y * self.latime + x] = if self.vie(x, y) { self.supravietuire[n] } else { self.nastere[n] };
+                urm.celule[y * self.latime + x] = if self.vie(x, y) {
+                    self.supravietuire[n]
+                } else {
+                    self.nastere[n]
+                };
             }
         }
         urm
@@ -312,8 +358,14 @@ fn main() {
 
     let mut args = env::args().skip(1);
     while let Some(a) = args.next() {
-        let mut val = || args.next().unwrap_or_else(|| eroare(&format!("lipsește valoarea pentru {a}")));
-        let numar = |v: String| v.parse::<u64>().unwrap_or_else(|_| eroare(&format!("număr invalid: {v}")));
+        let mut val = || {
+            args.next()
+                .unwrap_or_else(|| eroare(&format!("lipsește valoarea pentru {a}")))
+        };
+        let numar = |v: String| {
+            v.parse::<u64>()
+                .unwrap_or_else(|_| eroare(&format!("număr invalid: {v}")))
+        };
         match a.as_str() {
             "--latime" => latime = numar(val()) as usize,
             "--inaltime" => inaltime = numar(val()) as usize,
@@ -326,7 +378,10 @@ fn main() {
             "--exporta" => exporta = true,
             "--hashlife" => {
                 let v = val();
-                hashlife_gen = Some(v.parse::<u128>().unwrap_or_else(|_| eroare(&format!("număr invalid: {v}"))));
+                hashlife_gen = Some(
+                    v.parse::<u128>()
+                        .unwrap_or_else(|_| eroare(&format!("număr invalid: {v}"))),
+                );
             }
             "-h" | "--help" => eroare("ajutor"),
             _ => eroare(&format!("argument necunoscut: {a}")),
@@ -337,7 +392,8 @@ fn main() {
     }
 
     let rle = fisier_rle.map(|cale| {
-        let text = fs::read_to_string(&cale).unwrap_or_else(|e| eroare(&format!("nu pot citi {cale}: {e}")));
+        let text = fs::read_to_string(&cale)
+            .unwrap_or_else(|e| eroare(&format!("nu pot citi {cale}: {e}")));
         din_rle(&text).unwrap_or_else(|e| eroare(&e))
     });
     if let Some(t) = &rle {
@@ -389,9 +445,14 @@ fn main() {
         if exporta {
             match h.celule(200_000) {
                 Some(c) if !c.is_empty() => {
-                    let (w, hh) = (c.iter().map(|p| p.0).max().unwrap() + 1, c.iter().map(|p| p.1).max().unwrap() + 1);
+                    let (w, hh) = (
+                        c.iter().map(|p| p.0).max().unwrap() + 1,
+                        c.iter().map(|p| p.1).max().unwrap() + 1,
+                    );
                     if w.max(hh) <= 4000 {
-                        let mut l = Lume::noua(w as usize, hh as usize).cu_regula(&lume.regula()).unwrap();
+                        let mut l = Lume::noua(w as usize, hh as usize)
+                            .cu_regula(&lume.regula())
+                            .unwrap();
                         for (x, y) in c {
                             l.seteaza(x as i64, y as i64, true);
                         }
@@ -422,7 +483,11 @@ fn main() {
             lume.reda(),
             lume.populatie()
         );
-        if out.write_all(cadru.as_bytes()).and_then(|_| out.flush()).is_err() {
+        if out
+            .write_all(cadru.as_bytes())
+            .and_then(|_| out.flush())
+            .is_err()
+        {
             break;
         }
         if generatii != 0 && g >= generatii {
@@ -533,7 +598,10 @@ mod teste {
 
     fn hl(tipar: &[&str]) -> hashlife::HashLife {
         let l = din(tipar, 64, 64, 10, 10);
-        let c: Vec<(i64, i64)> = (0..64).flat_map(|y| (0..64).map(move |x| (x, y))).filter(|&(x, y)| l.vie(x as usize, y as usize)).collect();
+        let c: Vec<(i64, i64)> = (0..64)
+            .flat_map(|y| (0..64).map(move |x| (x, y)))
+            .filter(|&(x, y)| l.vie(x as usize, y as usize))
+            .collect();
         hashlife::HashLife::nou(&c, l.nastere, l.supravietuire)
     }
 
@@ -558,7 +626,11 @@ mod teste {
             for _ in 0..total {
                 l = l.pas();
             }
-            assert_eq!(h.populatie() as usize, l.populatie(), "la generația {total}");
+            assert_eq!(
+                h.populatie() as usize,
+                l.populatie(),
+                "la generația {total}"
+            );
             naiv = l;
         }
         let c = hl(RPENTOMINO);

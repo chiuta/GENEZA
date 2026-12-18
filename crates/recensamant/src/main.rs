@@ -61,12 +61,30 @@ pub struct Body {
 impl Body {
     pub fn nou(r: usize, j: usize, w: usize, scripted: bool, size: f64, rng: &mut Rng) -> Self {
         let board: Vec<u8> = (0..BW * BH).map(|_| (rng.next() < 0.3) as u8).collect();
-        Body { r, j, w, mass: 1, alive: true, board, bn: vec![0; BW * BH], scripted, size, dead: 0, g_b: 8, g_s: 12, alive_n: 0, act: 0 }
+        Body {
+            r,
+            j,
+            w,
+            mass: 1,
+            alive: true,
+            board,
+            bn: vec![0; BW * BH],
+            scripted,
+            size,
+            dead: 0,
+            g_b: 8,
+            g_s: 12,
+            alive_n: 0,
+            act: 0,
+        }
     }
     fn radius(&self, gen: u32) -> f64 {
         if self.scripted {
             let need = 60.0 * self.size * self.size * self.size;
-            let f = (self.mass as f64 / need).max((gen as f64 - 200.0) / 260.0).max(0.02).min(1.0);
+            let f = (self.mass as f64 / need)
+                .max((gen as f64 - 200.0) / 260.0)
+                .max(0.02)
+                .min(1.0);
             return self.size * f.cbrt();
         }
         (0.3 + 0.0085 * (self.mass as f64).sqrt()).min(2.5)
@@ -150,7 +168,11 @@ pub struct Var {
     /// la fel, dincolo de linia zăpezii
     pub need_out: usize,
 }
-pub const CLASIC: Var = Var { th_emb: TH_EMB, need_in: 2, need_out: 3 };
+pub const CLASIC: Var = Var {
+    th_emb: TH_EMB,
+    need_in: 2,
+    need_out: 3,
+};
 
 pub struct Sim {
     pub var: Var,
@@ -282,12 +304,24 @@ impl Sim {
     pub fn core_step(&mut self, p: &CoreParams) -> u32 {
         let (g, sr) = (p.g as f64, p.sr);
         for r in 0..R {
-            self.sh_dn[r] = if r > 0 { js_round(self.off[r] - self.off[r - 1]) } else { 0 };
-            self.sh_up[r] = if r < R - 1 { js_round(self.off[r] - self.off[r + 1]) } else { 0 };
+            self.sh_dn[r] = if r > 0 {
+                js_round(self.off[r] - self.off[r - 1])
+            } else {
+                0
+            };
+            self.sh_up[r] = if r < R - 1 {
+                js_round(self.off[r] - self.off[r + 1])
+            } else {
+                0
+            };
         }
         self.relax_phi();
         self.births = [0; R];
-        let h = if g < 80.0 { ZH as f64 } else { lerp(ZH as f64, 1.0, (g - 80.0) / 110.0) };
+        let h = if g < 80.0 {
+            ZH as f64
+        } else {
+            lerp(ZH as f64, 1.0, (g - 80.0) / 110.0)
+        };
         let rf = (p.age - p.ign_age) * 0.12;
         let rs = 10.0 + (g - 900.0) * 0.25;
         // regula 0 depinde de zonă; 1 și 2 sunt regulile fixe ale lui Bays (5766, 4555)
@@ -301,8 +335,21 @@ impl Sim {
         for r in 0..R {
             let rad = (r + 2) as f64;
             let deb = self.debris[r];
-            let zt: u8 = if p.hz < 0.0 { 0 } else if rad < p.hz - 1.5 { 1 } else if rad > p.hz + 1.5 { 2 } else { 3 };
-            let (b_lo, b_hi, s_lo, s_hi) = fixa.unwrap_or((if zt == 1 { 6 } else { 5 }, if zt == 2 { 6 } else { 7 }, 3, if zt == 1 { 6 } else { 9 }));
+            let zt: u8 = if p.hz < 0.0 {
+                0
+            } else if rad < p.hz - 1.5 {
+                1
+            } else if rad > p.hz + 1.5 {
+                2
+            } else {
+                3
+            };
+            let (b_lo, b_hi, s_lo, s_hi) = fixa.unwrap_or((
+                if zt == 1 { 6 } else { 5 },
+                if zt == 2 { 6 } else { 7 },
+                3,
+                if zt == 1 { 6 } else { 9 },
+            ));
             for z in 0..Z {
                 let dzc = (z as i32 - ZH).abs() as f64;
                 for j in 0..S {
@@ -312,13 +359,19 @@ impl Sim {
                     let mut per = 1u32;
                     if p.rel {
                         let ph = self.phi[r * S + j] as f64;
-                        per += (ph > 14.0) as u32 + (ph > 30.0) as u32 + (sr > 0.0 && rad < sr * 2.5 + 3.0) as u32;
+                        per += (ph > 14.0) as u32
+                            + (ph > 30.0) as u32
+                            + (sr > 0.0 && rad < sr * 2.5 + 3.0) as u32;
                     }
                     let mut v = if per > 1 && (p.g + j as u32 + r as u32) % per != 0 {
                         a == 1
                     } else {
                         let n = self.neighbours(i, r, z, j);
-                        if a == 1 { n >= s_lo && n <= s_hi } else { n >= b_lo && n <= b_hi }
+                        if a == 1 {
+                            n >= s_lo && n <= s_hi
+                        } else {
+                            n >= b_lo && n <= b_hi
+                        }
                     };
                     if (80.0..200.0).contains(&g) {
                         if v && dzc > h && self.rng.next() < 0.3 {
@@ -329,7 +382,8 @@ impl Sim {
                             }
                         } else if v && (1..12).contains(&r) && self.rng.next() < 0.04 {
                             v = false;
-                            self.moves.push(((r - 1) * Z + z) * S + mapj(j, self.sh_dn[r]));
+                            self.moves
+                                .push(((r - 1) * Z + z) * S + mapj(j, self.sh_dn[r]));
                         }
                     }
                     if (200.0..900.0).contains(&g) {
@@ -420,7 +474,15 @@ impl Sim {
             }
         }
         let g = self.gen;
-        let p = CoreParams { g, age: self.age as f64, ign_age: self.ign_age, sr: sun_radius(g as f64), hz: if g < 200 { -99.0 } else { 11.0 }, rel: false, rule: 0 };
+        let p = CoreParams {
+            g,
+            age: self.age as f64,
+            ign_age: self.ign_age,
+            sr: sun_radius(g as f64),
+            hz: if g < 200 { -99.0 } else { 11.0 },
+            rel: false,
+            rule: 0,
+        };
         self.sun_mass += self.core_step(&p) as u64;
         if self.advance_clock() {
             self.after_step();
@@ -438,7 +500,10 @@ impl Sim {
             if self.debris[r] || zone_of((r + 2) as f64, g) == 3 {
                 continue;
             }
-            c += self.cur[r * Z * S..(r + 1) * Z * S].iter().map(|&x| x as u64).sum::<u64>();
+            c += self.cur[r * Z * S..(r + 1) * Z * S]
+                .iter()
+                .map(|&x| x as u64)
+                .sum::<u64>();
         }
         c
     }
@@ -464,7 +529,13 @@ impl Sim {
 
     fn after_step(&mut self) {
         let gen = self.gen;
-        let p = AfterParams { gen, sr: sun_radius(gen as f64), hz: if gen < 200 { -99.0 } else { 11.0 }, emergent: true, phys: false };
+        let p = AfterParams {
+            gen,
+            sr: sun_radius(gen as f64),
+            hz: if gen < 200 { -99.0 } else { 11.0 },
+            emergent: true,
+            phys: false,
+        };
         self.after_bodies(&p);
     }
 
@@ -485,8 +556,16 @@ impl Sim {
         if p.emergent && (200..440).contains(&gen) && gen % 4 == 0 {
             let (mut bp, mut br, mut bj) = (self.var.th_emb, usize::MAX, 0);
             for r in 4..R - 1 {
-                let need = if (r + 2) as f64 >= SNOW { self.var.need_out } else { self.var.need_in };
-                if self.bodies.iter().any(|b| b.alive && b.r.abs_diff(r) <= need) {
+                let need = if (r + 2) as f64 >= SNOW {
+                    self.var.need_out
+                } else {
+                    self.var.need_in
+                };
+                if self
+                    .bodies
+                    .iter()
+                    .any(|b| b.alive && b.r.abs_diff(r) <= need)
+                {
                     continue;
                 }
                 for j in 0..S {
@@ -507,14 +586,23 @@ impl Sim {
             if !self.bodies[k].alive {
                 continue;
             }
-            let (br, bj, bw, scripted) = (self.bodies[k].r, self.bodies[k].j, self.bodies[k].w, self.bodies[k].scripted);
+            let (br, bj, bw, scripted) = (
+                self.bodies[k].r,
+                self.bodies[k].j,
+                self.bodies[k].w,
+                self.bodies[k].scripted,
+            );
             if ((br + 2) as f64) < sr + 0.5 {
                 self.bodies[k].alive = false;
                 self.bodies[k].dead = 1;
                 continue;
             }
             if gen < 900 {
-                let gain = if !scripted && (br + 2) as f64 >= SNOW { 2 } else { 1 };
+                let gain = if !scripted && (br + 2) as f64 >= SNOW {
+                    2
+                } else {
+                    1
+                };
                 let mut mass = self.bodies[k].mass;
                 for rr in br.saturating_sub(bw)..=(br + bw).min(R - 1) {
                     let pj = mapj(bj, js_round(self.off[br] - self.off[rr])) as i32;
@@ -536,7 +624,13 @@ impl Sim {
                 }
                 self.bodies[k].mass = mass;
                 if !scripted {
-                    self.bodies[k].w = if mass < 1500 { 0 } else if mass < 12000 { 1 } else { 2 };
+                    self.bodies[k].w = if mass < 1500 {
+                        0
+                    } else if mass < 12000 {
+                        1
+                    } else {
+                        2
+                    };
                 }
             }
             self.step_board(k, zone_la((br + 2) as f64, p.hz), p.phys);
@@ -549,7 +643,8 @@ impl Sim {
                         continue;
                     }
                     let s = S as f64;
-                    let mut d = ((x.j as f64 + self.off[x.r] - y.j as f64 - self.off[y.r]) % s + s) % s;
+                    let mut d =
+                        ((x.j as f64 + self.off[x.r] - y.j as f64 - self.off[y.r]) % s + s) % s;
                     if d > s / 2.0 {
                         d -= s;
                     }
@@ -569,9 +664,14 @@ impl Sim {
                     if !alive || w < 2 || br <= 8 {
                         continue;
                     }
-                    let blocked = self.bodies.iter().enumerate().any(|(i, o)| i != k && o.alive && o.r < br && br - o.r <= 4);
+                    let blocked = self
+                        .bodies
+                        .iter()
+                        .enumerate()
+                        .any(|(i, o)| i != k && o.alive && o.r < br && br - o.r <= 4);
                     if !blocked {
-                        self.bodies[k].j = mapj(self.bodies[k].j, js_round(self.off[br] - self.off[br - 1]));
+                        self.bodies[k].j =
+                            mapj(self.bodies[k].j, js_round(self.off[br] - self.off[br - 1]));
                         self.bodies[k].r = br - 1;
                         self.migrations += 1;
                     }
@@ -599,7 +699,14 @@ impl Sim {
                 for x in 0..BW {
                     let (l, r) = ((x + BW - 1) % BW, (x + 1) % BW);
                     let c = &b.board;
-                    let n = c[u + l] + c[u + x] + c[u + r] + c[m + l] + c[m + r] + c[d + l] + c[d + x] + c[d + r];
+                    let n = c[u + l]
+                        + c[u + x]
+                        + c[u + r]
+                        + c[m + l]
+                        + c[m + r]
+                        + c[d + l]
+                        + c[d + x]
+                        + c[d + r];
                     let v = ((if c[m + x] == 1 { sm } else { bm }) >> n & 1) as u8;
                     act += (v != c[m + x]) as u32;
                     b.bn[m + x] = v;
@@ -626,9 +733,15 @@ impl Sim {
                 big = Some(b);
             }
         }
-        let big = big.filter(|b| b.radius(gen) > 1.2).map(|b| (b.r + 2) as f64);
+        let big = big
+            .filter(|b| b.radius(gen) > 1.2)
+            .map(|b| (b.r + 2) as f64);
         for r in 0..R {
-            let cov = r < 4 || self.bodies.iter().any(|b| b.alive && b.r.abs_diff(r) <= b.w + 1);
+            let cov = r < 4
+                || self
+                    .bodies
+                    .iter()
+                    .any(|b| b.alive && b.r.abs_diff(r) <= b.w + 1);
             let mut res = false;
             if let (Some(rb), false) = (big, cov) {
                 let rad = (r + 2) as f64;
@@ -657,10 +770,14 @@ impl Outcome {
         self.rings.iter().filter(|p| p.2 == 2).count()
     }
     pub fn habitable(&self) -> bool {
-        self.rings.iter().any(|p| ((p.0 + 2) as f64 - 11.0).abs() <= 1.5)
+        self.rings
+            .iter()
+            .any(|p| ((p.0 + 2) as f64 - 11.0).abs() <= 1.5)
     }
     fn inner_giant(&self) -> bool {
-        self.rings.iter().any(|p| p.2 == 2 && ((p.0 + 2) as f64) < SNOW)
+        self.rings
+            .iter()
+            .any(|p| p.2 == 2 && ((p.0 + 2) as f64) < SNOW)
     }
     fn like_ours(&self) -> bool {
         self.planets() == 8 && self.habitable() && !self.inner_giant() && self.giants() >= 2
@@ -685,13 +802,30 @@ pub fn run_cu(seed: u32, var: Var, mut portret: Option<&mut Vec<u8>>) -> Outcome
             }
         }
     }
-    let mut rings: Vec<_> = s.bodies.iter().filter(|b| b.alive).map(|b| (b.r, b.mass, b.w)).collect();
+    let mut rings: Vec<_> = s
+        .bodies
+        .iter()
+        .filter(|b| b.alive)
+        .map(|b| (b.r, b.mass, b.w))
+        .collect();
     rings.sort();
-    Outcome { seed, rings, merges: s.merges, migrations: s.migrations, age: s.age, belts: s.debris.iter().filter(|&&d| d).count() }
+    Outcome {
+        seed,
+        rings,
+        merges: s.merges,
+        migrations: s.migrations,
+        age: s.age,
+        belts: s.debris.iter().filter(|&&d| d).count(),
+    }
 }
 
 /// Rulează semințele pe mai multe fire; cu `cu_portrete`, fiecare rezultat vine cu portretul lui.
-fn recenseaza(seeds: &[u32], var: Var, threads: usize, cu_portrete: bool) -> Vec<(Outcome, Vec<u8>)> {
+fn recenseaza(
+    seeds: &[u32],
+    var: Var,
+    threads: usize,
+    cu_portrete: bool,
+) -> Vec<(Outcome, Vec<u8>)> {
     let mut out: Vec<(Outcome, Vec<u8>)> = thread::scope(|sc| {
         let handles: Vec<_> = (0..threads)
             .map(|t| {
@@ -709,7 +843,10 @@ fn recenseaza(seeds: &[u32], var: Var, threads: usize, cu_portrete: bool) -> Vec
                 })
             })
             .collect();
-        handles.into_iter().flat_map(|h| h.join().expect("fir căzut")).collect()
+        handles
+            .into_iter()
+            .flat_map(|h| h.join().expect("fir căzut"))
+            .collect()
     });
     out.sort_by_key(|o| o.0.seed);
     out
@@ -722,7 +859,10 @@ fn entropie_planete(rez: &[(Outcome, Vec<u8>)]) -> f64 {
         hist[o.planets().min(31)] += 1;
     }
     let n = rez.len().max(1) as f64;
-    hist.iter().filter(|&&c| c > 0).map(|&c| -(c as f64 / n) * (c as f64 / n).log2()).sum()
+    hist.iter()
+        .filter(|&&c| c > 0)
+        .map(|&c| -(c as f64 / n) * (c as f64 / n).log2())
+        .sum()
 }
 
 /// Zidul portretelor: o imagine PPM cu câte un portret mic pe sămânță, timpul spre dreapta, Soarele sus.
@@ -735,14 +875,22 @@ fn scrie_zid(cale: &str, rez: &[(Outcome, Vec<u8>)]) -> std::io::Result<()> {
     let (w, h) = (pe_rand * (TW + GOL) + GOL, randuri * (R + GOL) + GOL);
     let mut px = vec![[5u8, 7, 12]; w * h];
     for (k, (_, p)) in rez.iter().enumerate() {
-        let (x0, y0, gens) = (GOL + (k % pe_rand) * (TW + GOL), GOL + (k / pe_rand) * (R + GOL), p.len() / R);
+        let (x0, y0, gens) = (
+            GOL + (k % pe_rand) * (TW + GOL),
+            GOL + (k / pe_rand) * (R + GOL),
+            p.len() / R,
+        );
         for x in 0..TW {
             let g = x * gens / TW;
             for r in 0..R {
                 let d = p.get(g * R + r).copied().unwrap_or(0);
                 if d > 0 {
                     let v = (d as f64 / 110.0).min(1.0);
-                    px[(y0 + r) * w + x0 + x] = [(40.0 + 215.0 * v) as u8, (30.0 + 130.0 * v) as u8, (30.0 + 60.0 * v * v) as u8];
+                    px[(y0 + r) * w + x0 + x] = [
+                        (40.0 + 215.0 * v) as u8,
+                        (30.0 + 130.0 * v) as u8,
+                        (30.0 + 60.0 * v * v) as u8,
+                    ];
                 }
             }
         }
@@ -760,11 +908,19 @@ fn scrie_zid(cale: &str, rez: &[(Outcome, Vec<u8>)]) -> std::io::Result<()> {
 fn calibreaza(seeds: &[u32], threads: usize) {
     let scurt: Vec<u32> = seeds.iter().copied().take(12).collect();
     let mut candidati: Vec<(f64, f64, Var)> = Vec::new();
-    println!("Calibrare — pasul 1: {} combinații pe {} semințe", 8 * 4 * 5, scurt.len());
+    println!(
+        "Calibrare — pasul 1: {} combinații pe {} semințe",
+        8 * 4 * 5,
+        scurt.len()
+    );
     for th in [12.0, 15.0, 18.0, 21.0, 25.0, 30.0, 36.0, 44.0] {
         for need_in in 1..=4 {
             for need_out in 2..=6 {
-                let var = Var { th_emb: th, need_in, need_out };
+                let var = Var {
+                    th_emb: th,
+                    need_in,
+                    need_out,
+                };
                 let rez = recenseaza(&scurt, var, threads, false);
                 let loc = rez.iter().filter(|o| o.0.habitable()).count() as f64 / rez.len() as f64;
                 candidati.push((entropie_planete(&rez), loc, var));
@@ -773,13 +929,32 @@ fn calibreaza(seeds: &[u32], threads: usize) {
     }
     candidati.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
     println!("Pasul 2: primele 6 combinații cu zonă locuibilă în cel puțin jumătate din sisteme, pe {} semințe", seeds.len());
-    println!("{:>6} {:>4} {:>4}  {:>8}  {:>9}  planete (min–max)", "prag", "int", "ext", "entropie", "locuibile");
+    println!(
+        "{:>6} {:>4} {:>4}  {:>8}  {:>9}  planete (min–max)",
+        "prag", "int", "ext", "entropie", "locuibile"
+    );
     let mut best: Option<(f64, Var)> = None;
-    for var in std::iter::once(CLASIC).chain(candidati.iter().filter(|c| c.1 >= 0.5).take(6).map(|c| c.2)) {
+    for var in
+        std::iter::once(CLASIC).chain(candidati.iter().filter(|c| c.1 >= 0.5).take(6).map(|c| c.2))
+    {
         let rez = recenseaza(seeds, var, threads, false);
-        let (e, loc) = (entropie_planete(&rez), rez.iter().filter(|o| o.0.habitable()).count() as f64 / rez.len() as f64);
-        let (mn, mx) = (rez.iter().map(|o| o.0.planets()).min().unwrap_or(0), rez.iter().map(|o| o.0.planets()).max().unwrap_or(0));
-        println!("{:>6} {:>4} {:>4}  {:>8.3}  {:>8.1}%  {mn}–{mx}{}", var.th_emb, var.need_in, var.need_out, e, loc * 100.0, if var == CLASIC { "   (clasic)" } else { "" });
+        let (e, loc) = (
+            entropie_planete(&rez),
+            rez.iter().filter(|o| o.0.habitable()).count() as f64 / rez.len() as f64,
+        );
+        let (mn, mx) = (
+            rez.iter().map(|o| o.0.planets()).min().unwrap_or(0),
+            rez.iter().map(|o| o.0.planets()).max().unwrap_or(0),
+        );
+        println!(
+            "{:>6} {:>4} {:>4}  {:>8.3}  {:>8.1}%  {mn}–{mx}{}",
+            var.th_emb,
+            var.need_in,
+            var.need_out,
+            e,
+            loc * 100.0,
+            if var == CLASIC { "   (clasic)" } else { "" }
+        );
         if var != CLASIC && loc >= 0.5 && best.map_or(true, |b| e > b.0) {
             best = Some((e, var));
         }
@@ -794,7 +969,9 @@ fn main() {
     let (mut count, mut start, mut csv) = (200u32, 1u32, false);
     let (mut vrea_planete, mut vrea_giganti) = (None::<usize>, None::<usize>);
     let (mut var, mut zid, mut calib) = (CLASIC, None::<String>, false);
-    let mut threads = thread::available_parallelism().map(|n| n.get()).unwrap_or(4);
+    let mut threads = thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4);
     let mut args = env::args().skip(1);
     let fail = |m: &str| -> ! {
         eprintln!("eroare: {m}\nutilizare: recensamant [--seminte N] [--start S] [--fire T] [--csv] [--planete N] [--giganti N]\n                   [--prag X] [--spatiu-int N] [--spatiu-ext N] [--portrete FIȘIER.ppm] [--calibreaza]");
@@ -802,14 +979,24 @@ fn main() {
     };
     while let Some(a) = args.next() {
         if a == "--portrete" {
-            zid = Some(args.next().unwrap_or_else(|| fail("lipsește numele fișierului")));
+            zid = Some(
+                args.next()
+                    .unwrap_or_else(|| fail("lipsește numele fișierului")),
+            );
             continue;
         }
         if a == "--prag" {
-            var.th_emb = args.next().and_then(|v| v.parse::<f64>().ok()).unwrap_or_else(|| fail("valoare numerică lipsă"));
+            var.th_emb = args
+                .next()
+                .and_then(|v| v.parse::<f64>().ok())
+                .unwrap_or_else(|| fail("valoare numerică lipsă"));
             continue;
         }
-        let mut num = || args.next().and_then(|v| v.parse::<u32>().ok()).unwrap_or_else(|| fail("valoare numerică lipsă"));
+        let mut num = || {
+            args.next()
+                .and_then(|v| v.parse::<u32>().ok())
+                .unwrap_or_else(|| fail("valoare numerică lipsă"))
+        };
         match a.as_str() {
             "--seminte" => count = num(),
             "--start" => start = num(),
@@ -841,9 +1028,16 @@ fn main() {
         // problema inversă: care semințe produc sistemul cerut
         let potrivite: Vec<&Outcome> = results
             .iter()
-            .filter(|o| vrea_planete.map_or(true, |p| o.planets() == p) && vrea_giganti.map_or(true, |g| o.giants() == g))
+            .filter(|o| {
+                vrea_planete.map_or(true, |p| o.planets() == p)
+                    && vrea_giganti.map_or(true, |g| o.giants() == g)
+            })
             .collect();
-        println!("{} din {} semințe se potrivesc:", potrivite.len(), results.len());
+        println!(
+            "{} din {} semințe se potrivesc:",
+            potrivite.len(),
+            results.len()
+        );
         for o in potrivite {
             let inele: Vec<String> = o.rings.iter().map(|p| p.0.to_string()).collect();
             println!("  E-{}  inele: {}", o.seed, inele.join(" "));
@@ -855,28 +1049,69 @@ fn main() {
         println!("samanta,planete,giganti,zona_locuibila,gigant_interior,impacturi,inele_cu_resturi,inele");
         for o in &results {
             let rings: Vec<String> = o.rings.iter().map(|p| p.0.to_string()).collect();
-            println!("{},{},{},{},{},{},{},{}", o.seed, o.planets(), o.giants(), o.habitable() as u8, o.inner_giant() as u8, o.merges, o.belts, rings.join(" "));
+            println!(
+                "{},{},{},{},{},{},{},{}",
+                o.seed,
+                o.planets(),
+                o.giants(),
+                o.habitable() as u8,
+                o.inner_giant() as u8,
+                o.merges,
+                o.belts,
+                rings.join(" ")
+            );
         }
         return;
     }
     let n = results.len().max(1) as f64;
-    println!("Recensământul nebuloaselor — {} semințe ({}..{}), până la faza stabilă\n", results.len(), start, start + count - 1);
+    println!(
+        "Recensământul nebuloaselor — {} semințe ({}..{}), până la faza stabilă\n",
+        results.len(),
+        start,
+        start + count - 1
+    );
     println!("Număr de planete:");
     let max = results.iter().map(|o| o.planets()).max().unwrap_or(0);
     for k in 0..=max {
         let c = results.iter().filter(|o| o.planets() == k).count();
         if c > 0 {
-            println!("  {k:>2}  {:<50} {c} ({:.1}%)", "█".repeat((c as f64 / n * 50.0).ceil() as usize), c as f64 / n * 100.0);
+            println!(
+                "  {k:>2}  {:<50} {c} ({:.1}%)",
+                "█".repeat((c as f64 / n * 50.0).ceil() as usize),
+                c as f64 / n * 100.0
+            );
         }
     }
-    let pct = |f: &dyn Fn(&Outcome) -> bool| results.iter().filter(|o| f(o)).count() as f64 / n * 100.0;
-    println!("\nCu o planetă în zona locuibilă:        {:.1}%", pct(&|o| o.habitable()));
-    println!("Cu un gigant în interiorul liniei zăpezii: {:.1}%", pct(&|o| o.inner_giant()));
-    println!("Cu cel puțin un impact gigantic:       {:.1}%", pct(&|o| o.merges > 0));
-    println!("Cu un gigant care a migrat:            {:.1}%", pct(&|o| o.migrations > 0));
-    println!("Vârsta medie la care sistemul devine stabil: {:.0} generații", results.iter().map(|o| o.age as f64).sum::<f64>() / n);
-    println!("Fără niciun gigant:                    {:.1}%", pct(&|o| o.giants() == 0));
-    println!("Asemănătoare cu al nostru*:            {:.1}%", pct(&|o| o.like_ours()));
+    let pct =
+        |f: &dyn Fn(&Outcome) -> bool| results.iter().filter(|o| f(o)).count() as f64 / n * 100.0;
+    println!(
+        "\nCu o planetă în zona locuibilă:        {:.1}%",
+        pct(&|o| o.habitable())
+    );
+    println!(
+        "Cu un gigant în interiorul liniei zăpezii: {:.1}%",
+        pct(&|o| o.inner_giant())
+    );
+    println!(
+        "Cu cel puțin un impact gigantic:       {:.1}%",
+        pct(&|o| o.merges > 0)
+    );
+    println!(
+        "Cu un gigant care a migrat:            {:.1}%",
+        pct(&|o| o.migrations > 0)
+    );
+    println!(
+        "Vârsta medie la care sistemul devine stabil: {:.0} generații",
+        results.iter().map(|o| o.age as f64).sum::<f64>() / n
+    );
+    println!(
+        "Fără niciun gigant:                    {:.1}%",
+        pct(&|o| o.giants() == 0)
+    );
+    println!(
+        "Asemănătoare cu al nostru*:            {:.1}%",
+        pct(&|o| o.like_ours())
+    );
     println!("\n* exact 8 planete, una în zona locuibilă, cel puțin doi giganți, toți dincolo de linia zăpezii.");
     println!("Codul fiecărui sistem pentru pagina HTML este E-<sămânță>.");
 }
@@ -906,8 +1141,21 @@ mod teste {
     #[test]
     fn parametrii_de_varietate_schimba_sistemul() {
         let clasic = run(22);
-        let des = run_cu(22, Var { th_emb: 12.0, need_in: 1, need_out: 2 }, None);
-        assert!(des.planets() > clasic.planets(), "{} față de {}", des.planets(), clasic.planets());
+        let des = run_cu(
+            22,
+            Var {
+                th_emb: 12.0,
+                need_in: 1,
+                need_out: 2,
+            },
+            None,
+        );
+        assert!(
+            des.planets() > clasic.planets(),
+            "{} față de {}",
+            des.planets(),
+            clasic.planets()
+        );
     }
 
     #[test]

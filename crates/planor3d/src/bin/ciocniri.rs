@@ -14,14 +14,29 @@ use std::{env, process, thread};
 type P = (i32, i32, i32);
 
 /// Planorul de 10 celule găsit de `planor3d` (aceeași formă ca în pagina HTML).
-const PLANOR: [P; 10] = [(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 0, 2), (1, 1, 0), (1, 1, 2), (2, 0, 0), (2, 0, 1), (2, 1, 0), (2, 1, 1)];
+const PLANOR: [P; 10] = [
+    (0, 0, 0),
+    (0, 1, 0),
+    (1, 0, 0),
+    (1, 0, 2),
+    (1, 1, 0),
+    (1, 1, 2),
+    (2, 0, 0),
+    (2, 0, 1),
+    (2, 1, 0),
+    (2, 1, 1),
+];
 
 fn cheie(p: P) -> u64 {
     (((p.0 + 2048) as u64) << 24 | ((p.1 + 2048) as u64) << 12 | (p.2 + 2048) as u64) << 1
 }
 fn din_cheie(k: u64) -> P {
     let k = k >> 1;
-    (((k >> 24) & 4095) as i32 - 2048, ((k >> 12) & 4095) as i32 - 2048, (k & 4095) as i32 - 2048)
+    (
+        ((k >> 24) & 4095) as i32 - 2048,
+        ((k >> 12) & 4095) as i32 - 2048,
+        (k & 4095) as i32 - 2048,
+    )
 }
 
 /// O generație pe o grilă nemărginită: fiecare celulă vie își anunță cei 26 de vecini, apoi se numără anunțurile.
@@ -33,7 +48,11 @@ fn pas(vii: &[P], tampon: &mut Vec<u64>) -> Vec<P> {
                 for dz in -1..=1 {
                     let k = cheie((x + dx, y + dy, z + dz));
                     // bitul 0 marchează celula însăși; restul sunt anunțuri către vecini
-                    tampon.push(if dx == 0 && dy == 0 && dz == 0 { k | 1 } else { k });
+                    tampon.push(if dx == 0 && dy == 0 && dz == 0 {
+                        k | 1
+                    } else {
+                        k
+                    });
                 }
             }
         }
@@ -60,8 +79,15 @@ fn pas(vii: &[P], tampon: &mut Vec<u64>) -> Vec<P> {
 }
 
 fn normalizeaza(v: &[P]) -> (Vec<P>, P) {
-    let m = (v.iter().map(|c| c.0).min().unwrap(), v.iter().map(|c| c.1).min().unwrap(), v.iter().map(|c| c.2).min().unwrap());
-    let mut f: Vec<P> = v.iter().map(|c| (c.0 - m.0, c.1 - m.1, c.2 - m.2)).collect();
+    let m = (
+        v.iter().map(|c| c.0).min().unwrap(),
+        v.iter().map(|c| c.1).min().unwrap(),
+        v.iter().map(|c| c.2).min().unwrap(),
+    );
+    let mut f: Vec<P> = v
+        .iter()
+        .map(|c| (c.0 - m.0, c.1 - m.1, c.2 - m.2))
+        .collect();
     f.sort_unstable();
     (f, m)
 }
@@ -78,7 +104,11 @@ fn insule(v: &[P]) -> Vec<Vec<P>> {
         let (mut comp, mut coada) = (vec![v[s]], vec![s]);
         while let Some(i) = coada.pop() {
             for j in 0..v.len() {
-                if !vazut[j] && (v[j].0 - v[i].0).abs() <= 3 && (v[j].1 - v[i].1).abs() <= 3 && (v[j].2 - v[i].2).abs() <= 3 {
+                if !vazut[j]
+                    && (v[j].0 - v[i].0).abs() <= 3
+                    && (v[j].1 - v[i].1).abs() <= 3
+                    && (v[j].2 - v[i].2).abs() <= 3
+                {
                     vazut[j] = true;
                     comp.push(v[j]);
                     coada.push(j);
@@ -114,7 +144,11 @@ fn transforma(v: &[P], perm: [usize; 3], semne: u8) -> Vec<P> {
         .map(|c| {
             let a = [c.0, c.1, c.2];
             let q = [a[perm[0]], a[perm[1]], a[perm[2]]];
-            (if semne & 1 == 1 { -q[0] } else { q[0] }, if semne & 2 == 2 { -q[1] } else { q[1] }, if semne & 4 == 4 { -q[2] } else { q[2] })
+            (
+                if semne & 1 == 1 { -q[0] } else { q[0] },
+                if semne & 2 == 2 { -q[1] } else { q[1] },
+                if semne & 4 == 4 { -q[2] } else { q[2] },
+            )
         })
         .collect()
 }
@@ -134,15 +168,28 @@ impl Rezultat {
             Rezultat::Ratare => "trec fără să se atingă".into(),
             Rezultat::Anihilare => "anihilare completă".into(),
             Rezultat::Resturi(n) => format!("doar resturi stabile ({n} celule)"),
-            Rezultat::Planoare(g, 0) => format!("{g} planor{} și nimic altceva", if *g == 1 { "" } else { "e" }),
-            Rezultat::Planoare(g, n) => format!("{g} planor{} și resturi stabile ({n} celule)", if *g == 1 { "" } else { "e" }),
+            Rezultat::Planoare(g, 0) => format!(
+                "{g} planor{} și nimic altceva",
+                if *g == 1 { "" } else { "e" }
+            ),
+            Rezultat::Planoare(g, n) => format!(
+                "{g} planor{} și resturi stabile ({n} celule)",
+                if *g == 1 { "" } else { "e" }
+            ),
             Rezultat::Nelamurit => "încă activ la sfârșitul rulării".into(),
         }
     }
 }
 
 /// Întoarce rezultatul și, dacă a rămas exact un planor fără resturi, viteza lui pe perioadă.
-fn ruleaza(a: &[P], b: &[P], va: P, vb: P, generatii: u32, tampon: &mut Vec<u64>) -> (Rezultat, Option<P>, Option<P>) {
+fn ruleaza(
+    a: &[P],
+    b: &[P],
+    va: P,
+    vb: P,
+    generatii: u32,
+    tampon: &mut Vec<u64>,
+) -> (Rezultat, Option<P>, Option<P>) {
     let mut c: Vec<P> = a.iter().chain(b.iter()).copied().collect();
     c.sort_unstable();
     c.dedup();
@@ -159,7 +206,14 @@ fn ruleaza(a: &[P], b: &[P], va: P, vb: P, generatii: u32, tampon: &mut Vec<u64>
         }
         // zbor liber: unde ar fi cele două planoare dacă nu s-ar fi întâlnit
         let k = (t / 4) as i32;
-        let mut liber: Vec<P> = a.iter().map(|p| (p.0 + k * va.0, p.1 + k * va.1, p.2 + k * va.2)).chain(b.iter().map(|p| (p.0 + k * vb.0, p.1 + k * vb.1, p.2 + k * vb.2))).collect();
+        let mut liber: Vec<P> = a
+            .iter()
+            .map(|p| (p.0 + k * va.0, p.1 + k * va.1, p.2 + k * va.2))
+            .chain(
+                b.iter()
+                    .map(|p| (p.0 + k * vb.0, p.1 + k * vb.1, p.2 + k * vb.2)),
+            )
+            .collect();
         liber.sort_unstable();
         if liber == c {
             return (Rezultat::Ratare, None, None);
@@ -181,13 +235,36 @@ fn ruleaza(a: &[P], b: &[P], va: P, vb: P, generatii: u32, tampon: &mut Vec<u64>
         if gata {
             if planoare == 1 && resturi == 0 {
                 // deplasarea supraviețuitorului față de zborul liber al planorului cu aceeași viteză, dacă are aceeași formă în aceeași fază
-                let zbor = |g: &[P], v: P| -> Vec<P> { g.iter().map(|p| (p.0 + k * v.0, p.1 + k * v.1, p.2 + k * v.2)).collect() };
+                let zbor = |g: &[P], v: P| -> Vec<P> {
+                    g.iter()
+                        .map(|p| (p.0 + k * v.0, p.1 + k * v.1, p.2 + k * v.2))
+                        .collect()
+                };
                 let (fc, mc) = normalizeaza(&c);
-                let de = |g: &[P], v: P| { let (ff, mf) = normalizeaza(&zbor(g, v)); if ff == fc { Some((mc.0 - mf.0, mc.1 - mf.1, mc.2 - mf.2)) } else { None } };
-                let dep = if viteza == Some(va) { de(a, va) } else { de(b, vb) };
-                return (Rezultat::Planoare(1, 0), viteza, dep.or(Some((i32::MAX, 0, 0))));
+                let de = |g: &[P], v: P| {
+                    let (ff, mf) = normalizeaza(&zbor(g, v));
+                    if ff == fc {
+                        Some((mc.0 - mf.0, mc.1 - mf.1, mc.2 - mf.2))
+                    } else {
+                        None
+                    }
+                };
+                let dep = if viteza == Some(va) {
+                    de(a, va)
+                } else {
+                    de(b, vb)
+                };
+                return (
+                    Rezultat::Planoare(1, 0),
+                    viteza,
+                    dep.or(Some((i32::MAX, 0, 0))),
+                );
             }
-            return if planoare == 0 { (Rezultat::Resturi(resturi), None, None) } else { (Rezultat::Planoare(planoare, resturi), None, None) };
+            return if planoare == 0 {
+                (Rezultat::Resturi(resturi), None, None)
+            } else {
+                (Rezultat::Planoare(planoare, resturi), None, None)
+            };
         }
     }
     (Rezultat::Nelamurit, None, None)
@@ -205,7 +282,12 @@ fn main() {
         match a.as_str() {
             "--fereastra" => fereastra = val().parse().unwrap_or_else(|_| fail("număr invalid")),
             "--generatii" => generatii = val().parse().unwrap_or_else(|_| fail("număr invalid")),
-            "--fire" => fire = val().parse::<usize>().unwrap_or_else(|_| fail("număr invalid")).max(1),
+            "--fire" => {
+                fire = val()
+                    .parse::<usize>()
+                    .unwrap_or_else(|_| fail("număr invalid"))
+                    .max(1)
+            }
             "--json" => json = Some(val()),
             _ => fail(&format!("argument necunoscut: {a}")),
         }
@@ -226,7 +308,14 @@ fn main() {
     let v0 = (m4.0 - m0.0, m4.1 - m0.1, m4.2 - m0.2);
     println!("Planorul de bază: 10 celule, perioadă 4, viteză {v0:?} pe perioadă.");
 
-    const PERM: [[usize; 3]; 6] = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    const PERM: [[usize; 3]; 6] = [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0],
+    ];
     // (orientare, fază) distincte ale celui de-al doilea planor, cu viteza fiecăreia
     let mut variante: Vec<(Vec<P>, P)> = Vec::new();
     for perm in PERM {
@@ -278,26 +367,41 @@ fn main() {
                         .skip(t)
                         .step_by(fire)
                         .map(|&(k, d)| {
-                            let b: Vec<P> = variante[k].0.iter().map(|p| (p.0 + d.0, p.1 + d.1, p.2 + d.2)).collect();
-                            { let (r, v, dp) = ruleaza(a, &b, v0, variante[k].1, generatii, &mut tampon); (k, d, r, v, dp) }
+                            let b: Vec<P> = variante[k]
+                                .0
+                                .iter()
+                                .map(|p| (p.0 + d.0, p.1 + d.1, p.2 + d.2))
+                                .collect();
+                            {
+                                let (r, v, dp) =
+                                    ruleaza(a, &b, v0, variante[k].1, generatii, &mut tampon);
+                                (k, d, r, v, dp)
+                            }
                         })
                         .collect::<Vec<_>>()
                 })
             })
             .collect();
-        h.into_iter().flat_map(|x| x.join().expect("fir căzut")).collect()
+        h.into_iter()
+            .flat_map(|x| x.join().expect("fir căzut"))
+            .collect()
     });
 
     // tabelul reacțiilor, pe unghiul dintre direcțiile de mers
     let unghi = |vb: P| -> i32 {
         let dot = (vb.0 * v0.0 + vb.1 * v0.1 + vb.2 * v0.2) as f64;
-        let n = ((v0.0 * v0.0 + v0.1 * v0.1 + v0.2 * v0.2) as f64).sqrt() * ((vb.0 * vb.0 + vb.1 * vb.1 + vb.2 * vb.2) as f64).sqrt();
+        let n = ((v0.0 * v0.0 + v0.1 * v0.1 + v0.2 * v0.2) as f64).sqrt()
+            * ((vb.0 * vb.0 + vb.1 * vb.1 + vb.2 * vb.2) as f64).sqrt();
         (dot / n).clamp(-1.0, 1.0).acos().to_degrees().round() as i32
     };
     let mut tabel: BTreeMap<i32, BTreeMap<Rezultat, usize>> = BTreeMap::new();
     let mut exemple: BTreeMap<Rezultat, (usize, P)> = BTreeMap::new();
     for (k, d, r, _, _) in &rezultate {
-        *tabel.entry(unghi(variante[*k].1)).or_default().entry(r.clone()).or_default() += 1;
+        *tabel
+            .entry(unghi(variante[*k].1))
+            .or_default()
+            .entry(r.clone())
+            .or_default() += 1;
         // exemplul păstrat este cel mai apropiat de o ciocnire frontală (decalaj lateral minim)
         let marime = |d: &P| d.0.abs() + d.1.abs() + d.2.abs();
         if exemple.get(r).map_or(true, |e| marime(d) < marime(&e.1)) {
@@ -320,13 +424,28 @@ fn main() {
         *pe_fel.entry(fel).or_default() += 1;
     }
     for (fel, n) in &pe_fel {
-        println!("  {:<32} {:>6}  ({:.1}%)", fel, n, *n as f64 / atinse.max(1) as f64 * 100.0);
+        println!(
+            "  {:<32} {:>6}  ({:.1}%)",
+            fel,
+            n,
+            *n as f64 / atinse.max(1) as f64 * 100.0
+        );
     }
-    println!("\nPe unghiul dintre direcții (grade): ciocniri / anihilări / cu cel puțin un planor rămas");
+    println!(
+        "\nPe unghiul dintre direcții (grade): ciocniri / anihilări / cu cel puțin un planor rămas"
+    );
     for (u, m) in &tabel {
-        let c: usize = m.iter().filter(|x| *x.0 != Rezultat::Ratare).map(|x| *x.1).sum();
+        let c: usize = m
+            .iter()
+            .filter(|x| *x.0 != Rezultat::Ratare)
+            .map(|x| *x.1)
+            .sum();
         let an = m.get(&Rezultat::Anihilare).copied().unwrap_or(0);
-        let pl: usize = m.iter().filter(|x| matches!(x.0, Rezultat::Planoare(..))).map(|x| *x.1).sum();
+        let pl: usize = m
+            .iter()
+            .filter(|x| matches!(x.0, Rezultat::Planoare(..)))
+            .map(|x| *x.1)
+            .sum();
         println!("  {u:>4}°  {c:>6} / {an:>6} / {pl:>6}");
     }
     println!("\nReacții distincte: {}", exemple.len());
@@ -337,11 +456,21 @@ fn main() {
     let neg = |v: P| (-v.0, -v.1, -v.2);
     let fel = |k: usize, v: P, dp: Option<P>| -> &'static str {
         let vb = variante[k].1;
-        let fara = if v == v0 { "planorul de bază" } else if v == vb { "al doilea planor" } else if v == neg(v0) || v == neg(vb) { return "se întoarce înapoi" } else { return "pleacă pe altă direcție" };
+        let fara = if v == v0 {
+            "planorul de bază"
+        } else if v == vb {
+            "al doilea planor"
+        } else if v == neg(v0) || v == neg(vb) {
+            return "se întoarce înapoi";
+        } else {
+            return "pleacă pe altă direcție";
+        };
         match (fara, dp) {
             ("planorul de bază", Some((0, 0, 0))) => "continuă planorul de bază neatins",
             ("al doilea planor", Some((0, 0, 0))) => "continuă al doilea planor neatins",
-            (_, Some((x, _, _))) if x == i32::MAX => "continuă un planor cu altă fază (întârziat sau avansat)",
+            (_, Some((x, _, _))) if x == i32::MAX => {
+                "continuă un planor cu altă fază (întârziat sau avansat)"
+            }
             ("planorul de bază", _) => "planorul de bază continuă deplasat",
             _ => "al doilea planor continuă deplasat",
         }
@@ -359,28 +488,61 @@ fn main() {
     if let Some(cale) = json {
         // pentru pagina HTML: câte un exemplu din fiecare reacție, cu celulele celor două planoare
         let mut s = format!("{{\"total\":{total},\"ciocniri\":{atinse},\"reactii\":[");
-        for (i, (r, (k, d))) in exemple.iter().filter(|e| *e.0 != Rezultat::Ratare).enumerate() {
-            let b: Vec<String> = variante[*k].0.iter().map(|p| format!("[{},{},{}]", p.0 + d.0, p.1 + d.1, p.2 + d.2)).collect();
+        for (i, (r, (k, d))) in exemple
+            .iter()
+            .filter(|e| *e.0 != Rezultat::Ratare)
+            .enumerate()
+        {
+            let b: Vec<String> = variante[*k]
+                .0
+                .iter()
+                .map(|p| format!("[{},{},{}]", p.0 + d.0, p.1 + d.1, p.2 + d.2))
+                .collect();
             let n = rezultate.iter().filter(|x| x.2 == *r).count();
-            s += &format!("{}{{\"n\":\"{}\",\"c\":{},\"b\":[{}]}}", if i > 0 { "," } else { "" }, r.nume(), n, b.join(","));
+            s += &format!(
+                "{}{{\"n\":\"{}\",\"c\":{},\"b\":[{}]}}",
+                if i > 0 { "," } else { "" },
+                r.nume(),
+                n,
+                b.join(",")
+            );
         }
         // pentru fiecare fel de rezultat cu un singur planor, până la 6 exemple cu decalaj mic și viteze rezultate diferite
         s += "],\"reflectoare\":{\"fel\":[";
         let mut primul = true;
         for (f, n) in &pe_fel_unul {
-            if !primul { s += ","; }
+            if !primul {
+                s += ",";
+            }
             primul = false;
-            let mut ex: Vec<&(usize, P, Rezultat, Option<P>, Option<P>)> = rezultate.iter().filter(|x| x.3.map_or(false, |v| fel(x.0, v, x.4) == *f)).collect();
+            let mut ex: Vec<&(usize, P, Rezultat, Option<P>, Option<P>)> = rezultate
+                .iter()
+                .filter(|x| x.3.map_or(false, |v| fel(x.0, v, x.4) == *f))
+                .collect();
             ex.sort_by_key(|x| (x.1 .0.abs() + x.1 .1.abs() + x.1 .2.abs(), x.0));
             let mut vazute: Vec<P> = Vec::new();
             let mut lista: Vec<String> = Vec::new();
             for x in ex {
                 let v = x.3.unwrap();
-                if vazute.contains(&v) { continue; }
+                if vazute.contains(&v) {
+                    continue;
+                }
                 vazute.push(v);
-                let b: Vec<String> = variante[x.0].0.iter().map(|p| format!("[{},{},{}]", p.0 + x.1 .0, p.1 + x.1 .1, p.2 + x.1 .2)).collect();
-                lista.push(format!("{{\"v\":[{},{},{}],\"b\":[{}]}}", v.0, v.1, v.2, b.join(",")));
-                if lista.len() == 6 { break; }
+                let b: Vec<String> = variante[x.0]
+                    .0
+                    .iter()
+                    .map(|p| format!("[{},{},{}]", p.0 + x.1 .0, p.1 + x.1 .1, p.2 + x.1 .2))
+                    .collect();
+                lista.push(format!(
+                    "{{\"v\":[{},{},{}],\"b\":[{}]}}",
+                    v.0,
+                    v.1,
+                    v.2,
+                    b.join(",")
+                ));
+                if lista.len() == 6 {
+                    break;
+                }
             }
             s += &format!("{{\"n\":\"{f}\",\"c\":{n},\"ex\":[{}]}}", lista.join(","));
         }
