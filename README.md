@@ -101,8 +101,8 @@ GENEZA face parte din familia de aplicații de pe [chiuta.ro](https://chiuta.ro)
 
 Verificări rulate local (18 dec. 2026, `CARGO_BUILD_JOBS=1`):
 
-- `cargo fmt --check`: eșuează (173 de diferențe de formatare, nesocotite deocamdată).
-- `cargo clippy --workspace --all-targets`: se încheie fără erori, cu 23 de avertismente.
+- `cargo fmt --check`: ok (după `cargo fmt`, 0 diferențe).
+- `cargo clippy --workspace --all-targets -- -D warnings`: ok, 0 avertismente (corecții automate, `&mut [u8]` în loc de `&mut Vec<u8>`, `#[allow]` țintit pentru `type_complexity`, `manual_clamp` și `should_implement_trait`, fără schimbarea comportamentului).
 - `cargo test --workspace`: toate testele trec (20 de teste).
 - `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
 - Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).

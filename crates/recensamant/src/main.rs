@@ -29,6 +29,7 @@ const RES: [f64; 5] = [2.0, 1.5, 3.0, 2.5, 7.0 / 3.0];
 pub struct Rng(u32);
 impl Rng {
     /// mulberry32, identic bit cu bit cu varianta din JavaScript
+    #[allow(clippy::should_implement_trait)]
     pub fn next(&mut self) -> f64 {
         self.0 = self.0.wrapping_add(0x6D2B_79F5);
         let a = self.0;
@@ -81,6 +82,7 @@ impl Body {
     fn radius(&self, gen: u32) -> f64 {
         if self.scripted {
             let need = 60.0 * self.size * self.size * self.size;
+            #[allow(clippy::manual_clamp)]
             let f = (self.mass as f64 / need)
                 .max((gen as f64 - 200.0) / 260.0)
                 .max(0.02)

@@ -356,6 +356,7 @@ fn main() {
     }
     println!("{} variante ale celui de-al doilea planor ({} merg paralel cu primul și sunt sărite), {} întâlniri de rulat.", variante.len(), paralele, cazuri.len());
 
+    #[allow(clippy::type_complexity)]
     let rezultate: Vec<(usize, P, Rezultat, Option<P>, Option<P>)> = thread::scope(|sc| {
         let h: Vec<_> = (0..fire)
             .map(|t| {
@@ -515,6 +516,7 @@ fn main() {
                 s += ",";
             }
             primul = false;
+            #[allow(clippy::type_complexity)]
             let mut ex: Vec<&(usize, P, Rezultat, Option<P>, Option<P>)> = rezultate
                 .iter()
                 .filter(|x| x.3.is_some_and(|v| fel(x.0, v, x.4) == *f))

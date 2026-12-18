@@ -31,7 +31,7 @@ fn idx(x: usize, y: usize, z: usize) -> usize {
 }
 
 /// O generație pe tor, cu numărarea vecinilor prin trei sume separabile.
-fn pas(c: &[u8], r: Regula, a: &mut Vec<u8>, b: &mut Vec<u8>) -> Vec<u8> {
+fn pas(c: &[u8], r: Regula, a: &mut [u8], b: &mut [u8]) -> Vec<u8> {
     for z in 0..N {
         for y in 0..N {
             for x in 0..N {
@@ -145,8 +145,8 @@ fn insule(v: &[(i32, i32, i32)]) -> Vec<Vec<(i32, i32, i32)>> {
 fn e_planor(
     comp: &[(i32, i32, i32)],
     r: Regula,
-    a: &mut Vec<u8>,
-    b: &mut Vec<u8>,
+    a: &mut [u8],
+    b: &mut [u8],
 ) -> Option<(usize, (i32, i32, i32), Forma)> {
     let (forma, _) = normalizeaza(comp);
     let intindere = forma.iter().map(|c| c.0.max(c.1).max(c.2)).max().unwrap() + 1;
@@ -190,6 +190,7 @@ impl Rng {
     }
 }
 
+#[allow(clippy::type_complexity)]
 fn cauta(seed: u64, incercari: u64, r: Regula) -> Vec<(u64, usize, (i32, i32, i32), Forma)> {
     let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
     let (mut a, mut b) = (vec![0u8; V], vec![0u8; V]);
@@ -272,8 +273,8 @@ fn canonica(
     forma: &Forma,
     per: usize,
     r: Regula,
-    a: &mut Vec<u8>,
-    b: &mut Vec<u8>,
+    a: &mut [u8],
+    b: &mut [u8],
 ) -> Vec<(i32, i32, i32)> {
     let mut c = vec![0u8; V];
     let o = (N as i32 - 7) / 2;
@@ -322,8 +323,13 @@ fn atlas(cale: &str, incercari: u64, samanta: u64, fire: usize) -> std::io::Resu
                     for (k, &r) in reguli.iter().enumerate().skip(t).step_by(fire) {
                         let gasite = cauta(samanta + k as u64, incercari, r);
                         // specii distincte, cu cea mai mică păstrată ca exemplu
-                        let mut specii: Vec<(Vec<(i32, i32, i32)>, usize, (i32, i32, i32), Forma)> =
-                            Vec::new();
+                        #[allow(clippy::type_complexity)]
+                        let mut specii: Vec<(
+                            Vec<(i32, i32, i32)>,
+                            usize,
+                            (i32, i32, i32),
+                            Forma,
+                        )> = Vec::new();
                         for (_, per, d, forma) in &gasite {
                             let c = canonica(forma, *per, r, &mut a, &mut b);
                             if !specii.iter().any(|s| s.0 == c) {
@@ -479,6 +485,7 @@ fn cauta_polar(
                 }
             }
         }
+        #[allow(clippy::type_complexity)]
         let mut istoric: Vec<(Vec<(i32, i32, i32)>, (i32, i32, i32))> = Vec::new();
         let mut viu = false;
         for t in 0..=generatii {
