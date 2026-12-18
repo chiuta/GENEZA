@@ -363,7 +363,7 @@ impl Sim {
                             + (ph > 30.0) as u32
                             + (sr > 0.0 && rad < sr * 2.5 + 3.0) as u32;
                     }
-                    let mut v = if per > 1 && (p.g + j as u32 + r as u32) % per != 0 {
+                    let mut v = if per > 1 && !(p.g + j as u32 + r as u32).is_multiple_of(per) {
                         a == 1
                     } else {
                         let n = self.neighbours(i, r, z, j);
@@ -729,7 +729,7 @@ impl Sim {
     fn upd_debris(&mut self, gen: u32) {
         let mut big: Option<&Body> = None;
         for b in &self.bodies {
-            if b.alive && big.map_or(true, |x| b.radius(gen) > x.radius(gen)) {
+            if b.alive && big.is_none_or(|x| b.radius(gen) > x.radius(gen)) {
                 big = Some(b);
             }
         }
@@ -955,7 +955,7 @@ fn calibreaza(seeds: &[u32], threads: usize) {
             loc * 100.0,
             if var == CLASIC { "   (clasic)" } else { "" }
         );
-        if var != CLASIC && loc >= 0.5 && best.map_or(true, |b| e > b.0) {
+        if var != CLASIC && loc >= 0.5 && best.is_none_or(|b| e > b.0) {
             best = Some((e, var));
         }
     }
@@ -1029,8 +1029,8 @@ fn main() {
         let potrivite: Vec<&Outcome> = results
             .iter()
             .filter(|o| {
-                vrea_planete.map_or(true, |p| o.planets() == p)
-                    && vrea_giganti.map_or(true, |g| o.giants() == g)
+                vrea_planete.is_none_or(|p| o.planets() == p)
+                    && vrea_giganti.is_none_or(|g| o.giants() == g)
             })
             .collect();
         println!(

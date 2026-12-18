@@ -284,7 +284,7 @@ fn canonica(
     for _ in 0..per {
         let (f, _) = normalizeaza(&vii(&c));
         for v in orientari(&f) {
-            if best.as_ref().map_or(true, |x| v < *x) {
+            if best.as_ref().is_none_or(|x| v < *x) {
                 best = Some(v);
             }
         }

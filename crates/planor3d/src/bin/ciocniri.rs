@@ -404,7 +404,7 @@ fn main() {
             .or_default() += 1;
         // exemplul păstrat este cel mai apropiat de o ciocnire frontală (decalaj lateral minim)
         let marime = |d: &P| d.0.abs() + d.1.abs() + d.2.abs();
-        if exemple.get(r).map_or(true, |e| marime(d) < marime(&e.1)) {
+        if exemple.get(r).is_none_or(|e| marime(d) < marime(&e.1)) {
             exemple.insert(r.clone(), (*k, *d));
         }
     }
@@ -517,7 +517,7 @@ fn main() {
             primul = false;
             let mut ex: Vec<&(usize, P, Rezultat, Option<P>, Option<P>)> = rezultate
                 .iter()
-                .filter(|x| x.3.map_or(false, |v| fel(x.0, v, x.4) == *f))
+                .filter(|x| x.3.is_some_and(|v| fel(x.0, v, x.4) == *f))
                 .collect();
             ex.sort_by_key(|x| (x.1 .0.abs() + x.1 .1.abs() + x.1 .2.abs(), x.0));
             let mut vazute: Vec<P> = Vec::new();
