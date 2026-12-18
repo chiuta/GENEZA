@@ -96,3 +96,13 @@ Apache-2.0 — vezi [LICENSE](LICENSE) și [NOTICE](NOTICE). Regulile clean-room
 [CLEANROOM.md](CLEANROOM.md). Contribuții: [CONTRIBUTING.md](CONTRIBUTING.md). Securitate: [SECURITY.md](SECURITY.md).
 
 GENEZA face parte din familia de aplicații de pe [chiuta.ro](https://chiuta.ro).
+
+## Calitate și securitate
+
+Verificări rulate local (18 dec. 2026, `CARGO_BUILD_JOBS=1`):
+
+- `cargo fmt --check`: eșuează (173 de diferențe de formatare, nesocotite deocamdată).
+- `cargo clippy --workspace --all-targets`: se încheie fără erori, cu 23 de avertismente.
+- `cargo test --workspace`: toate testele trec (24 de teste).
+- `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
