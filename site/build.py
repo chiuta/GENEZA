@@ -10,7 +10,7 @@ Familia vizuală: paginile aplicațiilor Rust de pe chiuta.ro (fond de noapte, a
   python3 site/build.py            construiește
   python3 site/build.py --strict   eșuează dacă lipsește o limbă
 """
-import base64, hashlib, html, json, pathlib, shutil, sys
+import base64, hashlib, html, json, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 CODES = ["ro", "en", "fr", "it", "es", "pt", "de", "hu", "uk", "rmy", "tr", "crh", "ru", "sr", "sk", "bg", "hr", "el",
@@ -61,6 +61,24 @@ for nume in ("viata3d.html", "jocul-vietii.html", "sw.js"):
     if src.exists():
         (ROOT / "app").mkdir(exist_ok=True)
         shutil.copyfile(src, ROOT / "app" / nume)
+# politica de conținut a aplicațiilor: scripturile din pagină sunt permise numai prin amprenta lor SHA-256,
+# pachetele de limbă din lang/ prin 'self'; nucleul Rust cere 'wasm-unsafe-eval'
+for nume in ("viata3d.html", "jocul-vietii.html"):
+    pag = ROOT / "app" / nume
+    if not pag.exists():
+        continue
+    text = pag.read_bytes().decode("utf8")
+    text = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', "", text)
+    amprente = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(m.group(2).encode("utf8")).digest()).decode() + "'"
+                        for m in re.finditer(r"<script\b([^>]*)>(.*?)</script>", text, re.S) if "application/" not in m.group(1))
+    csp = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' " + amprente + "; style-src 'unsafe-inline'; "
+           "img-src 'self' data: blob:; media-src blob: data:; font-src data:; connect-src 'self'; worker-src 'self'; "
+           "manifest-src 'self'; base-uri 'none'; form-action 'none'")
+    text, n = re.subn(r"(<meta charset=[^>]*>\n?)", lambda m: m.group(1) + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n',
+                      text, count=1, flags=re.I)
+    if n != 1:
+        sys.exit(f"{nume}: lipsește <meta charset>, politica de conținut nu a putut fi adăugată")
+    pag.write_bytes(text.encode("utf8"))
 # pachetele de limbă ale aplicațiilor stau lângă ele
 if (ROOT.parent / "dist" / "lang").exists():
     shutil.rmtree(ROOT / "app" / "lang", ignore_errors=True)
@@ -273,7 +291,7 @@ def page(code, fixed):
         f'<li><button type="button" data-cap="{h(t[f"stage{i}"])}" aria-current="{"true" if i == 1 else "false"}"><b>{i}</b>{h(t[f"step{i}"])}</button></li>'
         for i in range(1, 5))
     feats = "".join(f'<div class="fc">{svg(f)}<h3>{h(t[f"f_{f}_t"])}</h3><p>{h(t[f"f_{f}_d"])}</p></div>' for f in FEATURES)
-    tabs = "".join(f'<li><button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{h(t[k])}</button></li>' for i, k in enumerate(TABS))
+    tabs = "".join(f'<li role="presentation"><button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{h(t[k])}</button></li>' for i, k in enumerate(TABS))
     shots = "".join(
         f'<img src="{pre}img/{shot_lang}_{s}.webp" width="1280" height="800" alt="{h(t[ALTS[i]])}"{"" if i == 0 else " hidden"}{"" if i == 0 else " loading=\"lazy\""}>'
         for i, s in enumerate(SHOTS))
