@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · Esperanto · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versio: 0.1.0 · Laste ĝisdatigita: la 11-an de decembro 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/eo/)
+Versio: 0.1.1 · Laste ĝisdatigita: la 26-an de decembro 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/eo/)
 
 GENEZA komencas de la regulo de Conway kaj portas ĝin en tri dimensiojn: nubo da ĉeloj kolektiĝas en diskon,
 ekbruligas sunon, naskas siajn planedojn kaj, fine, perdas ilin. Sur ĉiu planedo ruliĝas alia Ludo de Vivo.
@@ -16,7 +16,9 @@ ekbruligas sunon, naskas siajn planedojn kaj, fine, perdas ilin. Sur ĉiu planed
 - **Klasika Ludo de Vivo** — [malfermi](https://geneza.chiuta.ro/app/jocul-vietii.html) · unu sola HTML-dosiero, funkcias sen interreto
 - **Komandliniaj iloj en Rust**: censo de sistemoj, serĉo de 3D-aj glisiloj, atlaso de kolizioj, HashLife
 
-> Stato: `0.1.0`. Aŭtomate kontrolita en senkapa (headless) Chrome. **Ne kontrolite:** la sono, la voĉo de la rakontanto kaj
+Nenio serĉas novan version per si mem. Nur laŭ via peto: la butono „Serĉi novan version“ en la paĝoj (kontaktas geneza.chiuta.ro) aŭ la komando `check-update` de la iloj (kontaktas api.github.com); la kontaktita servilo vidas vian IP-adreson.
+
+> Stato: `0.1.1`. Aŭtomate kontrolita en senkapa (headless) Chrome. **Ne kontrolite:** la sono, la voĉo de la rakontanto kaj
 > la konduto sur reala telefono.
 
 ## Kion ĝi faras

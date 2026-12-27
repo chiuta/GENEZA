@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · Հայերեն · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Տարբերակ՝ 0.1.0 · Վերջին թարմացումը՝ 11 դեկտեմբերի 2026 թ. · [geneza.chiuta.ro](https://geneza.chiuta.ro/hy/)
+Տարբերակ՝ 0.1.1 · Վերջին թարմացումը՝ 26 դեկտեմբերի 2026 թ. · [geneza.chiuta.ro](https://geneza.chiuta.ro/hy/)
 
 GENEZA-ն սկսում է Քոնուեյի կանոնից և այն տեղափոխում երեք չափում․ բջիջների ամպը հավաքվում է սկավառակի մեջ,
 վառում է արև, ծնում է իր մոլորակները և վերջում կորցնում դրանք։ Յուրաքանչյուր մոլորակի վրա աշխատում է մեկ այլ «Կյանք» խաղ։
@@ -16,7 +16,9 @@ GENEZA-ն սկսում է Քոնուեյի կանոնից և այն տեղափո
 - **Դասական «Կյանք» խաղը** — [բացել](https://geneza.chiuta.ro/app/jocul-vietii.html) · մեկ HTML ֆայլ, աշխատում է անցանց
 - **Rust հրամանային տողի գործիքներ**՝ համակարգերի հաշվառում, եռաչափ գլայդերների որոնում, բախումների ատլաս, HashLife
 
-> Վիճակը՝ `0.1.0`։ Ստուգվում է ավտոմատ կերպով headless Chrome-ում։ **Ստուգված չէ՝** հնչյունները, պատմողի ձայնը և
+Ոչինչ ինքնուրույն նոր տարբերակ չի փնտրում։ Միայն ձեր խնդրանքով՝ էջերի «Ստուգել նոր տարբերակը» կոճակը (կապվում է geneza.chiuta.ro-ի հետ) կամ գործիքների `check-update` հրամանը (կապվում է api.github.com-ի հետ). սերվերը տեսնում է ձեր IP հասցեն։
+
+> Վիճակը՝ `0.1.1`։ Ստուգվում է ավտոմատ կերպով headless Chrome-ում։ **Ստուգված չէ՝** հնչյունները, պատմողի ձայնը և
 > վարքն իրական հեռախոսի վրա։
 
 ## Ինչ է անում

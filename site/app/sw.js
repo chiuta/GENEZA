@@ -1,6 +1,6 @@
 /* Service worker GENEZA — SPDX-License-Identifier: Apache-2.0
    Cache „mai întâi din cache, reîmprospătat în fundal” pentru cele două pagini și pachetele de limbă. */
-const V = "geneza-709ad9c5ccfd";
+const V = "geneza-b6beba134efd";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(["viata3d.html", "jocul-vietii.html"])).then(() => self.skipWaiting()));
 });

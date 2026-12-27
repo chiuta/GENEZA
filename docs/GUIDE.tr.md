@@ -2,7 +2,7 @@
 
 [Română](GHID.md) · [English](GUIDE.en.md)
 
-Sürüm: 0.1.0 · Son güncelleme: 11 Aralık 2026
+Sürüm: 0.1.1 · Son güncelleme: 26 Aralık 2026
 
 ## Kısaca
 

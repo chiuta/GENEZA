@@ -1,6 +1,6 @@
 [package]
 name = "nucleu"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
 authors = ["Alexandru-Ionuț Chiuță (Alexio) <alexio@trom.tf>"]
@@ -11,3 +11,7 @@ description = "Nucleul Rust al scenei emergente din Viața 3D, compilat în WebA
 
 [lib]
 crate-type = ["cdylib"]
+
+[dependencies]
+# recensamant/src/main.rs e inclus aici ca modul; main() al lui (care folosește actualizare) nu ajunge în wasm
+actualizare = { path = "../actualizare" }

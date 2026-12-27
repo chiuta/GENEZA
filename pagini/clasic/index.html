@@ -70,6 +70,7 @@ h1 span{color:var(--live)}
 canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:6px}
 .note{color:var(--mute);font-size:13px;margin-top:12px}
 .note kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px}
+#updbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-inline-end:8px;cursor:pointer;min-height:32px}#updbtn:hover{border-color:var(--acc)}
 </style>
 <style>
 .io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
@@ -94,7 +95,9 @@ canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius
 <div id="wrap"><canvas id="cv" aria-label="Grila Jocului Vieții"></canvas></div>
 <p class="note">Trage pe grilă ca să desenezi sau să ștergi celule. Marginile se leagă între ele (tor). Regula implicită B3/S23: o celulă moartă cu exact 3 vecini vii se naște; una vie cu 2 sau 3 vecini supraviețuiește; restul mor. Poți scrie orice altă regulă în notația B/S și poți importa sau exporta tipare în formatul RLE folosit de LifeWiki și Golly. Taste: <kbd>Spațiu</kbd> pornește/oprește, <kbd>N</kbd> un pas, <kbd>B</kbd> un pas înapoi, <kbd>R</kbd> aleatoriu, <kbd>C</kbd> golește.</p>
 
-<p class="note">GENEZA 0.1.0 · <a href="https://geneza.chiuta.ro" rel="noopener">geneza.chiuta.ro</a> · <a href="https://github.com/chiuta/GENEZA" rel="noopener">github.com/chiuta/GENEZA</a> · Apache-2.0</p>
+<p class="note">GENEZA @@VERSIUNE@@ · <a href="https://geneza.chiuta.ro" rel="noopener">geneza.chiuta.ro</a> · <a href="https://github.com/chiuta/GENEZA" rel="noopener">github.com/chiuta/GENEZA</a> · Apache-2.0</p>
+<p class="note"><button type="button" id="updbtn">Caută versiune nouă</button> <span>Numai la apăsare: contactează geneza.chiuta.ro, care îți vede adresa IP.</span></p>
+<p class="note" id="updst" role="status" aria-live="polite"></p>
 </main>
 <script>const NUCLEU_WASM="@@NUCLEU_WASM@@";</script>
 <script>
@@ -299,6 +302,8 @@ requestAnimationFrame(loop);
 <script>
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js");}catch(e){}
 </script>
+<script>
+@@ACTUALIZARE@@</script>
 <script id="i18n">
 @@I18N@@
 </script>

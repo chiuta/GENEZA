@@ -1,0 +1,12 @@
+[package]
+name = "actualizare"
+version = "0.1.1"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Alexandru-Ionuț Chiuță (Alexio) <alexio@trom.tf>"]
+repository = "https://github.com/chiuta/GENEZA"
+homepage = "https://geneza.chiuta.ro"
+publish = false
+description = "Verificarea manuală a unei versiuni noi (check-update), fără dependențe"
+
+[dependencies]

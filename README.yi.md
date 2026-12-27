@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · ייִדיש · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-ווערסיע: 0.1.0 · לעצטנס דערהײַנטיקט: 11טן דעצעמבער 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/yi/)
+ווערסיע: 0.1.1 · לעצטנס דערהײַנטיקט: 26טן דעצעמבער 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/yi/)
 
 GENEZA הייבט זיך אָן פֿון קאָנווייס כּלל און טראָגט אים אַריבער אין דרײַ דימענסיעס: אַ וואָלקן פֿון קעמערלעך זאַמלט זיך אין אַ דיסק,
 צינדט אָן אַ זון, געבוירט זײַנע פּלאַנעטן און, צום סוף, פֿאַרלירט זיי. אויף יעדן פּלאַנעט לויפֿט אַן אַנדער שפּיל פֿון לעבן.
@@ -16,7 +16,9 @@ GENEZA הייבט זיך אָן פֿון קאָנווייס כּלל און טר
 - **קלאַסיש שפּיל פֿון לעבן** — [עפֿענען](https://geneza.chiuta.ro/app/jocul-vietii.html) · איין איינציקע HTML־טעקע, אַרבעט אָן אינטערנעץ
 - **Rust־מכשירים פֿאַר דער באַפֿעל־שורה**: אַ צענזוס פֿון סיסטעמען, אַ זוכעניש נאָך 3D־גליידערס, אַן אַטלאַס פֿון צוזאַמענשטויסן, HashLife
 
-> מצבֿ: `0.1.0`. אויטאָמאַטיש קאָנטראָלירט אין אַ Chrome אָן אַ פֿענצטער (headless). **נישט איבערגעפּרוּווט:** דער קלאַנג, דעם דערציילערס קול און
+גאָרנישט זוכט נישט אַליין קיין נײַע ווערסיע. בלויז ווען איר בעט: דאָס קנעפּל „קאָנטראָלירן צי ס'איז דאָ אַ נײַע ווערסיע” אויף די זײַטלעך (פֿאַרבינדט זיך מיט geneza.chiuta.ro) אָדער דער באַפֿעל `check-update` פֿון די געצײַג (פֿאַרבינדט זיך מיט api.github.com); דער סערווער זעט אײַער IP־אַדרעס.
+
+> מצבֿ: `0.1.1`. אויטאָמאַטיש קאָנטראָלירט אין אַ Chrome אָן אַ פֿענצטער (headless). **נישט איבערגעפּרוּווט:** דער קלאַנג, דעם דערציילערס קול און
 > ווי עס פֿירט זיך אויף אַן אמתן טעלעפֿאָן.
 
 ## וואָס עס טוט

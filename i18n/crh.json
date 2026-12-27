@@ -401,7 +401,13 @@
    "6 planets": "6 planeta",
    "7 planets": "7 planeta",
    "8 planets": "8 planeta",
-   "9 planets": "9 planeta"
+   "9 planets": "9 planeta",
+   "Check for new version": "Yañı versiyanı teşker",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Tek basılğanda: geneza.chiuta.ro ile bağlanır, o da IP adresiñizni köre.",
+   "Checking…": "Teşkerile…",
+   "A new version is available:": "Yañı versiya bar:",
+   "You have the latest version.": "Sizde eñ soñki versiya.",
+   "Could not check (no internet or server unavailable).": "Teşkerip olmadı (internet yoq ya da server irişilmez)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "tanılmadı (format: kod|müdahaleler|nesil)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Metinni elnen sayla.",
    "Enter a number of generations greater than zero.": "Sıfırdan büyük nesiller sayısını kirset.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Yoqtan doğuv bergen qaidelerni (B0) sıñırsız tegizlikte esaplap olmay.",
-   "The grid is empty.": "Ağ boş."
+   "The grid is empty.": "Ağ boş.",
+   "Check for new version": "Yañı versiyanı teşker",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Tek basılğanda: geneza.chiuta.ro ile bağlanır, o da IP adresiñizni köre.",
+   "Checking…": "Teşkerile…",
+   "A new version is available:": "Yañı versiya bar:",
+   "You have the latest version.": "Sizde eñ soñki versiya.",
+   "Could not check (no internet or server unavailable).": "Teşkerip olmadı (internet yoq ya da server irişilmez)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "$1×$2 üceyreli saylav. “RLE eksport” tek saylavnı yaza; “RLE import” onıñ köşesine yapıştıra.",

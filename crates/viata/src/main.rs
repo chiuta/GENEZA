@@ -344,12 +344,15 @@ fn eroare(mesaj: &str) -> ! {
     eprintln!(
         "utilizare: viata [--latime N] [--inaltime N] [--generatii N] [--pauza MS] \
          [--tipar planor|nava|pulsar|rpentomino|ghinda|tun|aleatoriu] [--samanta N] \
-         [--regula B3/S23] [--rle FIȘIER] [--exporta] [--hashlife N]"
+         [--regula B3/S23] [--rle FIȘIER] [--exporta] [--hashlife N]\n           viata check-update   (verifică manual, prin api.github.com, dacă există o versiune nouă)"
     );
     process::exit(2);
 }
 
 fn main() {
+    if let Some(cod) = actualizare::din_argumente(env!("CARGO_PKG_VERSION")) {
+        process::exit(cod);
+    }
     let (mut latime, mut inaltime) = (80usize, 44usize);
     let (mut generatii, mut pauza, mut samanta) = (0u64, 80u64, 20261209u64);
     let mut tipar = String::from("tun");

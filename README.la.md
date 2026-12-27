@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · Latina
 <!-- /langbar -->
 
-Versio: 0.1.0 · Novissime renovata: die 11 Decembris 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/la/)
+Versio: 0.1.1 · Novissime renovata: die 26 Decembris 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/la/)
 
 GENEZA a regula Conwayi proficiscitur eamque in tres dimensiones profert: nubes cellularum in discum cogitur,
 solem accendit, planetas suos gignit et ad extremum amittit. In unoquoque planeta alius Ludus Vitae currit.
@@ -16,7 +16,9 @@ Opus est *clean-room*, ab initio scriptum, et **exemplar symbolicum, non simulat
 - **Ludus Vitae classicus** — [aperi](https://geneza.chiuta.ro/app/jocul-vietii.html) · unus fasciculus HTML, sine interreti operatur
 - **Instrumenta lineae iussorum lingua Rust scripta**: census systematum, quaestio figurarum labentium 3D, atlas collisionum, HashLife
 
-> Status: `0.1.0`. Automate inspectum in Chrome sine facie visibili (headless). **Non probata:** sonus, vox narratoris et
+Nihil sua sponte novam editionem quaerit. Tantum te rogante: bulla „Novam editionem quaere” in paginis (geneza.chiuta.ro adit) aut mandatum `check-update` instrumentorum (api.github.com adit); servitrum inscriptionem tuam IP videt.
+
+> Status: `0.1.1`. Automate inspectum in Chrome sine facie visibili (headless). **Non probata:** sonus, vox narratoris et
 > quomodo res in vero telephono se habeat.
 
 ## Quid faciat

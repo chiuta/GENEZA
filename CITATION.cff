@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Dacă folosești GENEZA sau atlasurile ei de date, citează-le astfel."
 title: "GENEZA: Jocul Vieții clasic și Viața 3D (Sistemul Solar)"
-version: 0.1.0
-date-released: "2026-12-11"
+version: 0.1.1
+date-released: "2026-12-26"
 license: Apache-2.0
 repository-code: "https://github.com/chiuta/GENEZA"
 url: "https://geneza.chiuta.ro"

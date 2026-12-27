@@ -196,6 +196,12 @@
    "There is no planet yet for the probe to leave from.",
    "The surface was written as RLE; you can paste it into the classic Game of Life.",
    "The swarm around the Sun is complete: a type II civilisation",
+   "Check for new version",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.",
+   "Checking…",
+   "A new version is available:",
+   "You have the latest version.",
+   "Could not check (no internet or server unavailable).",
    "— no planets yet —",
    "— this scene has no planets —",
    "Jump to when the planets appear",
@@ -609,7 +615,13 @@
    "Select the text by hand.",
    "Enter a number of generations greater than zero.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.",
-   "The grid is empty."
+   "The grid is empty.",
+   "Check for new version",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.",
+   "Checking…",
+   "A new version is available:",
+   "You have the latest version.",
+   "Could not check (no internet or server unavailable)."
   ],
   "r": [
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.",

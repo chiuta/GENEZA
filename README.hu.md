@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · Magyar · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Verzió: 0.1.0 · Utolsó frissítés: 2026. december 11. · [geneza.chiuta.ro](https://geneza.chiuta.ro/hu/)
+Verzió: 0.1.1 · Utolsó frissítés: 2026. december 26. · [geneza.chiuta.ro](https://geneza.chiuta.ro/hu/)
 
 A GENEZA Conway szabályából indul ki, és három dimenzióba viszi: egy sejtfelhő koronggá tömörül,
 napot gyújt, megszüli a bolygóit, és a végén elveszíti őket. Minden bolygón egy másik Életjáték fut.
@@ -16,7 +16,9 @@ napot gyújt, megszüli a bolygóit, és a végén elveszíti őket. Minden boly
 - **Klasszikus Életjáték** — [megnyitás](https://geneza.chiuta.ro/app/jocul-vietii.html) · egyetlen HTML-fájl, internet nélkül is működik
 - **Rust parancssori eszközök**: rendszerek összeírása, 3D siklókeresés, ütközési atlasz, HashLife
 
-> Állapot: `0.1.0`. Automatikusan ellenőrizve headless Chrome-ban. **Nincs ellenőrizve:** a hang, a narrátor hangja és
+Semmi sem keres magától új verziót. Csak a te kérésedre: az oldalak „Új verzió keresése” gombja (a geneza.chiuta.ro-hoz kapcsolódik) vagy az eszközök `check-update` parancsa (az api.github.com-hoz kapcsolódik); a megkeresett szerver látja az IP-címedet.
+
+> Állapot: `0.1.1`. Automatikusan ellenőrizve headless Chrome-ban. **Nincs ellenőrizve:** a hang, a narrátor hangja és
 > a működés valódi telefonon.
 
 ## Mit tud

@@ -2,7 +2,7 @@
 
 [Română](GHID.md) · [English](GUIDE.en.md)
 
-Versio: 0.1.0 · Novissime renovata: die 11 Decembris 2026
+Versio: 0.1.1 · Novissime renovata: die 26 Decembris 2026
 
 ## Breviter
 

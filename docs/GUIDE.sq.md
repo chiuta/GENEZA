@@ -2,7 +2,7 @@
 
 [Română](GHID.md) · [English](GUIDE.en.md)
 
-Versioni: 0.1.0 · Përditësimi i fundit: 11 dhjetor 2026
+Versioni: 0.1.1 · Përditësimi i fundit: 26 dhjetor 2026
 
 ## Shkurt
 

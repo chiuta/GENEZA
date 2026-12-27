@@ -401,7 +401,13 @@
    "6 planets": "6 planetë",
    "7 planets": "7 planetë",
    "8 planets": "8 planetë",
-   "9 planets": "9 planetë"
+   "9 planets": "9 planetë",
+   "Check for new version": "Kontrollo për version të ri",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Vetëm kur shtypet: kontakton geneza.chiuta.ro, i cili sheh adresën tënde IP.",
+   "Checking…": "Po kontrollohet…",
+   "A new version is available:": "Ka një version të ri:",
+   "You have the latest version.": "Ke versionin më të fundit.",
+   "Could not check (no internet or server unavailable).": "Kontrolli dështoi (pa internet ose serveri nuk është i disponueshëm)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "i panjohur (formati: kodi|ndërhyrjet|brezi)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Zgjidhe tekstin me dorë.",
    "Enter a number of generations greater than zero.": "Shkruaj një numër gjeneratash më të madh se zero.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Rregullat që lindin nga hiçi (B0) nuk mund të llogariten në një rrafsh të pakufizuar.",
-   "The grid is empty.": "Rrjeta është bosh."
+   "The grid is empty.": "Rrjeta është bosh.",
+   "Check for new version": "Kontrollo për version të ri",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Vetëm kur shtypet: kontakton geneza.chiuta.ro, i cili sheh adresën tënde IP.",
+   "Checking…": "Po kontrollohet…",
+   "A new version is available:": "Ka një version të ri:",
+   "You have the latest version.": "Ke versionin më të fundit.",
+   "Could not check (no internet or server unavailable).": "Kontrolli dështoi (pa internet ose serveri nuk është i disponueshëm)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Përzgjedhje me $1×$2 qeliza. “Eksporto RLE” shkruan vetëm përzgjedhjen; “Importo RLE” ngjit në qoshen e saj.",

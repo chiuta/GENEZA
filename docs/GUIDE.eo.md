@@ -2,7 +2,7 @@
 
 [Română](GHID.md) · [English](GUIDE.en.md)
 
-Versio: 0.1.0 · Laste ĝisdatigita: la 11-an de decembro 2026
+Versio: 0.1.1 · Laste ĝisdatigita: la 26-an de decembro 2026
 
 ## Mallonge
 

@@ -2,7 +2,7 @@
 
 [English](GUIDE.en.md)
 
-Versiune: 0.1.0 · Ultima actualizare: 11 decembrie 2026
+Versiune: 0.1.1 · Ultima actualizare: 26 decembrie 2026
 
 ## Pe scurt
 

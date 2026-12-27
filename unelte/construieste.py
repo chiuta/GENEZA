@@ -18,6 +18,9 @@ def citeste(cale):
 if "--fara-cargo" not in sys.argv:
     subprocess.run(["cargo", "build", "-p", "nucleu", "--profile", "wasm", "--target", "wasm32-unknown-unknown"], check=True)
 wasm = base64.b64encode(open(WASM, "rb").read()).decode()
+# versiunea afișată în pagini și folosită de butonul „Caută versiune nouă”
+versiune = re.search(r'^version = "([^"]+)"$', citeste("crates/viata/Cargo.toml"), re.M).group(1)
+actualizare = citeste("pagini/comun/actualizare.js").replace("@@VERSIUNE@@", versiune)
 
 # ---- datele calculate de uneltele Rust (vezi README: „Date”) ----
 randuri = list(csv.reader(open("date/census.csv", encoding="utf-8")))[1:]
@@ -35,9 +38,10 @@ date = (f'const NUCLEU_WASM="{wasm}";\n'
 # ---- pagina 3D ----
 p = "pagini/3d/"
 cap, sim, ui, lab, lab2, start = (citeste(p + n) for n in ("head.html", "sim.js", "ui.js", "lab.js", "lab2.js", "start.js"))
+cap = cap.replace("@@VERSIUNE@@", versiune)
 i18n = citeste(p + "i18n_data.js") + citeste(p + "i18n_lab.js") + 'const I18N_KIND="3d";\n' + citeste("pagini/comun/i18n.js")
 pagina = (cap + '\n<script id="sim">\n' + sim + "</script>\n<script>\n" + date + ui + lab + lab2 + start
-          + "</script>\n<script>\n" + i18n + "</script>\n</body>\n</html>\n")
+          + "</script>\n<script>\n" + actualizare + "</script>\n<script>\n" + i18n + "</script>\n</body>\n</html>\n")
 os.makedirs("dist", exist_ok=True)
 with open("dist/viata3d.html", "w", encoding="utf-8") as f:
     f.write(pagina)
@@ -48,6 +52,7 @@ if folosite - existente:
 
 # ---- pagina clasică ----
 clasic = (citeste("pagini/clasic/index.html").replace("@@NUCLEU_WASM@@", wasm)
+          .replace("@@VERSIUNE@@", versiune).replace("@@ACTUALIZARE@@", actualizare)
           .replace("@@I18N@@", citeste("pagini/clasic/i18n_data.js") + 'const I18N_KIND="clasic";\n' + citeste("pagini/comun/i18n.js")))
 with open("dist/jocul-vietii.html", "w", encoding="utf-8") as f:
     f.write(clasic)

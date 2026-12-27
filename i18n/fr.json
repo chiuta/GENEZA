@@ -401,7 +401,13 @@
    "6 planets": "6 planètes",
    "7 planets": "7 planètes",
    "8 planets": "8 planètes",
-   "9 planets": "9 planètes"
+   "9 planets": "9 planètes",
+   "Check for new version": "Rechercher une nouvelle version",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Seulement sur pression : contacte geneza.chiuta.ro, qui voit votre adresse IP.",
+   "Checking…": "Vérification…",
+   "A new version is available:": "Une nouvelle version est disponible :",
+   "You have the latest version.": "Vous avez la dernière version.",
+   "Could not check (no internet or server unavailable).": "Impossible de vérifier (pas d'internet ou serveur indisponible)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "non reconnu (format : code|interventions|génération)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Sélectionnez le texte à la main.",
    "Enter a number of generations greater than zero.": "Saisissez un nombre de générations supérieur à zéro.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Les règles qui font naître des cellules à partir de rien (B0) ne peuvent pas être calculées sur un plan sans bornes.",
-   "The grid is empty.": "La grille est vide."
+   "The grid is empty.": "La grille est vide.",
+   "Check for new version": "Rechercher une nouvelle version",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Seulement sur pression : contacte geneza.chiuta.ro, qui voit votre adresse IP.",
+   "Checking…": "Vérification…",
+   "A new version is available:": "Une nouvelle version est disponible :",
+   "You have the latest version.": "Vous avez la dernière version.",
+   "Could not check (no internet or server unavailable).": "Impossible de vérifier (pas d'internet ou serveur indisponible)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Sélection de $1×$2 cellules. “Exporter RLE” n'écrit que la sélection ; “Importer RLE” colle à son coin.",

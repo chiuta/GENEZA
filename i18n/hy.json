@@ -401,7 +401,13 @@
    "6 planets": "6 մոլորակով",
    "7 planets": "7 մոլորակով",
    "8 planets": "8 մոլորակով",
-   "9 planets": "9 մոլորակով"
+   "9 planets": "9 մոլորակով",
+   "Check for new version": "Ստուգել նոր տարբերակը",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Միայն սեղմելիս՝ կապվում է geneza.chiuta.ro-ի հետ, որը տեսնում է ձեր IP հասցեն։",
+   "Checking…": "Ստուգվում է…",
+   "A new version is available:": "Առկա է նոր տարբերակ՝",
+   "You have the latest version.": "Դուք ունեք վերջին տարբերակը։",
+   "Could not check (no internet or server unavailable).": "Չհաջողվեց ստուգել (ինտերնետ չկա կամ սերվերը անհասանելի է)։"
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "չճանաչվեց (ձևաչափ՝ կոդ|միջամտություններ|սերունդ)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Ընտրիր տեքստը ձեռքով։",
    "Enter a number of generations greater than zero.": "Մուտքագրիր զրոյից մեծ սերունդների թիվ։",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Ոչնչից ծնունդ տվող կանոնները (B0) հնարավոր չէ հաշվարկել անսահման հարթության վրա։",
-   "The grid is empty.": "Ցանցը դատարկ է։"
+   "The grid is empty.": "Ցանցը դատարկ է։",
+   "Check for new version": "Ստուգել նոր տարբերակը",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Միայն սեղմելիս՝ կապվում է geneza.chiuta.ro-ի հետ, որը տեսնում է ձեր IP հասցեն։",
+   "Checking…": "Ստուգվում է…",
+   "A new version is available:": "Առկա է նոր տարբերակ՝",
+   "You have the latest version.": "Դուք ունեք վերջին տարբերակը։",
+   "Could not check (no internet or server unavailable).": "Չհաջողվեց ստուգել (ինտերնետ չկա կամ սերվերը անհասանելի է)։"
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "$1×$2 բջջի ընտրություն։ “Արտահանել RLE”-ն գրում է միայն ընտրությունը․ “Ներմուծել RLE”-ն տեղադրում է նրա անկյունում։",

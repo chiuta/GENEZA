@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/viata", "crates/recensamant", "crates/nucleu", "crates/planor3d"]
+members = ["crates/viata", "crates/recensamant", "crates/nucleu", "crates/planor3d", "crates/actualizare"]
 
 [profile.release]
 opt-level = 3

@@ -401,7 +401,13 @@
    "6 planets": "6 planetis",
    "7 planets": "7 planetis",
    "8 planets": "8 planetis",
-   "9 planets": "9 planetis"
+   "9 planets": "9 planetis",
+   "Check for new version": "Novam editionem quaere",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Solum cum pressum est: geneza.chiuta.ro adit, quod inscriptionem tuam IP videt.",
+   "Checking…": "Inquiritur…",
+   "A new version is available:": "Nova editio praesto est:",
+   "You have the latest version.": "Editionem novissimam habes.",
+   "Could not check (no internet or server unavailable).": "Inquiri non potuit (interrete deest aut servitrum non respondet)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "non agnitum (forma: codex|interventus|generatio)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Textum manu selige.",
    "Enter a number of generations greater than zero.": "Numerum generationum zero maiorem inscribe.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Regulae quae ex nihilo gignunt (B0) in plano infinito computari non possunt.",
-   "The grid is empty.": "Craticula vacua est."
+   "The grid is empty.": "Craticula vacua est.",
+   "Check for new version": "Novam editionem quaere",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Solum cum pressum est: geneza.chiuta.ro adit, quod inscriptionem tuam IP videt.",
+   "Checking…": "Inquiritur…",
+   "A new version is available:": "Nova editio praesto est:",
+   "You have the latest version.": "Editionem novissimam habes.",
+   "Could not check (no internet or server unavailable).": "Inquiri non potuit (interrete deest aut servitrum non respondet)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Selectio $1×$2 cellularum. “Exporta RLE” selectionem tantum scribit; “Importa RLE” ad angulum eius inserit.",

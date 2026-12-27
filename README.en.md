@@ -6,7 +6,7 @@
 [Română](README.md) · English · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Version: 0.1.0 · Last updated: 11 December 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/en/)
+Version: 0.1.1 · Last updated: 26 December 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/en/)
 
 GENEZA starts from Conway's rule and takes it into three dimensions: a cloud of cells gathers into a disc,
 lights a sun, gives birth to its planets and, in the end, loses them. On every planet another Game of Life is running.
@@ -16,7 +16,9 @@ It is a *clean-room* implementation, written from scratch, and a **symbolic mode
 - **Classic Game of Life** — [open](https://geneza.chiuta.ro/app/jocul-vietii.html) · a single HTML file, works offline
 - **Rust command-line tools**: a census of systems, a 3D glider search, a collision atlas, HashLife
 
-> Status: `0.1.0`. Checked automatically in a headless Chrome. **Not verified:** the sound, the narrator's voice and
+Nothing looks for a new version on its own. Only when you ask: the “Check for new version” button in the pages (contacts geneza.chiuta.ro) or the tools’ `check-update` command (contacts api.github.com); the server contacted sees your IP address.
+
+> Status: `0.1.1`. Checked automatically in a headless Chrome. **Not verified:** the sound, the narrator's voice and
 > behaviour on a real phone.
 
 ## What it does

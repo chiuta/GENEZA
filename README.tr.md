@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · Türkçe · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Sürüm: 0.1.0 · Son güncelleme: 11 Aralık 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/tr/)
+Sürüm: 0.1.1 · Son güncelleme: 26 Aralık 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/tr/)
 
 GENEZA, Conway'in kuralından yola çıkar ve onu üç boyuta taşır: bir hücre bulutu toplanıp diske dönüşür,
 bir güneş yakar, gezegenlerini doğurur ve sonunda onları yitirir. Her gezegende başka bir Hayat Oyunu çalışır.
@@ -16,7 +16,9 @@ Sıfırdan yazılmış bir *clean-room* (temiz oda) uygulamasıdır ve **fizik s
 - **Klasik Hayat Oyunu** — [aç](https://geneza.chiuta.ro/app/jocul-vietii.html) · tek bir HTML dosyası, çevrimdışı çalışır
 - **Rust komut satırı araçları**: sistem sayımı, 3B planör araması, çarpışma atlası, HashLife
 
-> Durum: `0.1.0`. Başsız (headless) bir Chrome'da otomatik olarak denetlendi. **Doğrulanmadı:** ses, anlatıcının sesi ve
+Hiçbir şey kendiliğinden yeni sürüm aramaz. Yalnızca siz isteyince: sayfalardaki «Yeni sürüm ara» düğmesi (geneza.chiuta.ro ile bağlantı kurar) ya da araçların `check-update` komutu (api.github.com ile bağlantı kurar); bağlanılan sunucu IP adresinizi görür.
+
+> Durum: `0.1.1`. Başsız (headless) bir Chrome'da otomatik olarak denetlendi. **Doğrulanmadı:** ses, anlatıcının sesi ve
 > gerçek bir telefondaki davranış.
 
 ## Ne yapar

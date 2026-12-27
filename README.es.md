@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · Español · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versión: 0.1.0 · Última actualización: 11 de diciembre de 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/es/)
+Versión: 0.1.1 · Última actualización: 26 de diciembre de 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/es/)
 
 GENEZA parte de la regla de Conway y la lleva a tres dimensiones: una nube de células se reúne en un disco,
 enciende un sol, da a luz a sus planetas y, al final, los pierde. En cada planeta corre otro Juego de la vida.
@@ -16,7 +16,9 @@ Es una implementación *clean-room*, escrita desde cero, y un **modelo simbólic
 - **Juego de la vida clásico** — [abrir](https://geneza.chiuta.ro/app/jocul-vietii.html) · un solo archivo HTML, funciona sin conexión
 - **Herramientas Rust de línea de comandos**: un censo de sistemas, una búsqueda de planeadores 3D, un atlas de colisiones, HashLife
 
-> Estado: `0.1.0`. Comprobado automáticamente en un Chrome sin interfaz gráfica (headless). **No verificado:** el sonido, la voz del narrador y
+Nada busca por sí solo una versión nueva. Solo cuando tú lo pides: el botón «Buscar nueva versión» de las páginas (contacta con geneza.chiuta.ro) o el comando `check-update` de las herramientas (contacta con api.github.com); el servidor contactado ve tu dirección IP.
+
+> Estado: `0.1.1`. Comprobado automáticamente en un Chrome sin interfaz gráfica (headless). **No verificado:** el sonido, la voz del narrador y
 > el comportamiento en un teléfono real.
 
 ## Qué hace

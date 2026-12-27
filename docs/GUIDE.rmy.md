@@ -2,7 +2,7 @@
 
 [Română](GHID.md) · [English](GUIDE.en.md)
 
-Versia: 0.1.0 · Paluno nevjarimos: 11 decembro 2026
+Versia: 0.1.1 · Paluno nevjarimos: 26 decembro 2026
 
 ## Skurtes
 

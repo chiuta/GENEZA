@@ -401,7 +401,13 @@
    "6 planets": "6 πλανήτες",
    "7 planets": "7 πλανήτες",
    "8 planets": "8 πλανήτες",
-   "9 planets": "9 πλανήτες"
+   "9 planets": "9 πλανήτες",
+   "Check for new version": "Έλεγχος για νέα έκδοση",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Μόνο με το πάτημα: επικοινωνεί με το geneza.chiuta.ro, το οποίο βλέπει τη διεύθυνση IP σας.",
+   "Checking…": "Γίνεται έλεγχος…",
+   "A new version is available:": "Υπάρχει νέα έκδοση:",
+   "You have the latest version.": "Έχετε την πιο πρόσφατη έκδοση.",
+   "Could not check (no internet or server unavailable).": "Ο έλεγχος απέτυχε (χωρίς διαδίκτυο ή μη διαθέσιμος διακομιστής)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "δεν αναγνωρίστηκε (μορφή: κωδικός|παρεμβάσεις|γενιά)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Επίλεξε το κείμενο με το χέρι.",
    "Enter a number of generations greater than zero.": "Δώσε αριθμό γενεών μεγαλύτερο από το μηδέν.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Κανόνες που γεννούν από το τίποτα (B0) δεν μπορούν να υπολογιστούν σε απεριόριστο επίπεδο.",
-   "The grid is empty.": "Το πλέγμα είναι άδειο."
+   "The grid is empty.": "Το πλέγμα είναι άδειο.",
+   "Check for new version": "Έλεγχος για νέα έκδοση",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Μόνο με το πάτημα: επικοινωνεί με το geneza.chiuta.ro, το οποίο βλέπει τη διεύθυνση IP σας.",
+   "Checking…": "Γίνεται έλεγχος…",
+   "A new version is available:": "Υπάρχει νέα έκδοση:",
+   "You have the latest version.": "Έχετε την πιο πρόσφατη έκδοση.",
+   "Could not check (no internet or server unavailable).": "Ο έλεγχος απέτυχε (χωρίς διαδίκτυο ή μη διαθέσιμος διακομιστής)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Επιλογή $1×$2 κυττάρων. Η “Εξαγωγή RLE” γράφει μόνο την επιλογή· η “Εισαγωγή RLE” επικολλά στη γωνία της.",

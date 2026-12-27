@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · Slovenčina · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Verzia: 0.1.0 · Posledná aktualizácia: 11. decembra 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/sk/)
+Verzia: 0.1.1 · Posledná aktualizácia: 26. decembra 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/sk/)
 
 GENEZA vychádza z Conwayovho pravidla a prenáša ho do troch rozmerov: oblak buniek sa zhlukne do disku,
 zapáli slnko, zrodí svoje planéty a nakoniec ich stratí. Na každej planéte beží ďalšia Hra života.
@@ -16,7 +16,9 @@ Je to *clean-room* implementácia, napísaná od nuly, a **symbolický model, ni
 - **Klasická Hra života** — [otvoriť](https://geneza.chiuta.ro/app/jocul-vietii.html) · jediný súbor HTML, funguje bez internetu
 - **Nástroje príkazového riadka v jazyku Rust**: sčítanie sústav, hľadanie 3D klzákov, atlas zrážok, HashLife
 
-> Stav: `0.1.0`. Automaticky skontrolované v headless Chrome. **Neoverené:** zvuk, hlas rozprávača a
+Nič samo od seba nehľadá novú verziu. Len na vašu žiadosť: tlačidlo „Skontrolovať novú verziu“ na stránkach (kontaktuje geneza.chiuta.ro) alebo príkaz `check-update` nástrojov (kontaktuje api.github.com); kontaktovaný server vidí vašu IP adresu.
+
+> Stav: `0.1.1`. Automaticky skontrolované v headless Chrome. **Neoverené:** zvuk, hlas rozprávača a
 > správanie na skutočnom telefóne.
 
 ## Čo to robí

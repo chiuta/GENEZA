@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · Українська · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Версія: 0.1.0 · Останнє оновлення: 11 грудня 2026 р. · [geneza.chiuta.ro](https://geneza.chiuta.ro/uk/)
+Версія: 0.1.1 · Останнє оновлення: 26 грудня 2026 р. · [geneza.chiuta.ro](https://geneza.chiuta.ro/uk/)
 
 GENEZA починає з правила Конвея і переносить його у три виміри: хмара клітин збирається в диск,
 запалює сонце, народжує свої планети і зрештою їх втрачає. На кожній планеті працює ще одна гра «Життя».
@@ -16,7 +16,9 @@ GENEZA починає з правила Конвея і переносить й�
 - **Класична гра «Життя»** — [відкрити](https://geneza.chiuta.ro/app/jocul-vietii.html) · один HTML-файл, працює без інтернету
 - **Інструменти командного рядка на Rust**: перепис систем, пошук 3D-глайдерів, атлас зіткнень, HashLife
 
-> Стан: `0.1.0`. Перевіряється автоматично в headless Chrome. **Не перевірено:** звук, голос оповідача і
+Ніщо саме не шукає нову версію. Лише на ваш запит: кнопка «Перевірити нову версію» на сторінках (звертається до geneza.chiuta.ro) або команда `check-update` інструментів (звертається до api.github.com); сервер бачить вашу IP-адресу.
+
+> Стан: `0.1.1`. Перевіряється автоматично в headless Chrome. **Не перевірено:** звук, голос оповідача і
 > поведінка на справжньому телефоні.
 
 ## Що вона робить

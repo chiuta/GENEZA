@@ -401,7 +401,13 @@
    "6 planets": "6 planétami",
    "7 planets": "7 planétami",
    "8 planets": "8 planétami",
-   "9 planets": "9 planétami"
+   "9 planets": "9 planétami",
+   "Check for new version": "Skontrolovať novú verziu",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Len po stlačení: kontaktuje geneza.chiuta.ro, ktorý vidí vašu IP adresu.",
+   "Checking…": "Kontroluje sa…",
+   "A new version is available:": "Je dostupná nová verzia:",
+   "You have the latest version.": "Máte najnovšiu verziu.",
+   "Could not check (no internet or server unavailable).": "Nepodarilo sa overiť (bez internetu alebo server nie je dostupný)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "nerozpoznané (formát: kód|zásahy|generácia)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Označte text ručne.",
    "Enter a number of generations greater than zero.": "Zadajte počet generácií väčší ako nula.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Pravidlá, ktoré rodia bunky z ničoho (B0), nemožno na neohraničenej rovine vypočítať.",
-   "The grid is empty.": "Mriežka je prázdna."
+   "The grid is empty.": "Mriežka je prázdna.",
+   "Check for new version": "Skontrolovať novú verziu",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Len po stlačení: kontaktuje geneza.chiuta.ro, ktorý vidí vašu IP adresu.",
+   "Checking…": "Kontroluje sa…",
+   "A new version is available:": "Je dostupná nová verzia:",
+   "You have the latest version.": "Máte najnovšiu verziu.",
+   "Could not check (no internet or server unavailable).": "Nepodarilo sa overiť (bez internetu alebo server nie je dostupný)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Výber $1×$2 buniek. “Exportovať RLE” zapíše len výber; “Importovať RLE” vkladá do jeho rohu.",

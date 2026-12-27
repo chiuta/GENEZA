@@ -3,17 +3,33 @@
 version = 4
 
 [[package]]
+name = "actualizare"
+version = "0.1.1"
+
+[[package]]
 name = "nucleu"
-version = "0.1.0"
+version = "0.1.1"
+dependencies = [
+ "actualizare",
+]
 
 [[package]]
 name = "planor3d"
-version = "0.1.0"
+version = "0.1.1"
+dependencies = [
+ "actualizare",
+]
 
 [[package]]
 name = "recensamant"
-version = "0.1.0"
+version = "0.1.1"
+dependencies = [
+ "actualizare",
+]
 
 [[package]]
 name = "viata"
-version = "0.1.0"
+version = "0.1.1"
+dependencies = [
+ "actualizare",
+]

@@ -556,6 +556,9 @@ fn cauta_polar(
 }
 
 fn main() {
+    if let Some(cod) = actualizare::din_argumente(env!("CARGO_PKG_VERSION")) {
+        process::exit(cod);
+    }
     let (mut incercari, mut samanta, mut fire, mut toate) = (4000u64, 1u64, 4usize, false);
     let mut polar = None::<usize>;
     let mut generatii = 40u32;
@@ -568,7 +571,7 @@ fn main() {
     };
     let mut args = env::args().skip(1);
     let fail = |m: &str| -> ! {
-        eprintln!("eroare: {m}\nutilizare: planor3d [--incercari N] [--samanta S] [--regula 5766] [--fire T] [--toate]");
+        eprintln!("eroare: {m}\nutilizare: planor3d [--incercari N] [--samanta S] [--regula 5766] [--fire T] [--toate]\n           planor3d check-update");
         process::exit(2)
     };
     while let Some(arg) = args.next() {

@@ -72,13 +72,18 @@ for nume in ("viata3d.html", "jocul-vietii.html"):
     amprente = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(m.group(2).encode("utf8")).digest()).decode() + "'"
                         for m in re.finditer(r"<script\b([^>]*)>(.*?)</script>", text, re.S) if "application/" not in m.group(1))
     csp = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' " + amprente + "; style-src 'unsafe-inline'; "
-           "img-src 'self' data: blob:; media-src blob: data:; font-src data:; connect-src 'self'; worker-src 'self'; "
+           "img-src 'self' data: blob:; media-src blob: data:; font-src data:; connect-src 'self' https://geneza.chiuta.ro; worker-src 'self'; "
            "manifest-src 'self'; base-uri 'none'; form-action 'none'")
     text, n = re.subn(r"(<meta charset=[^>]*>\n?)", lambda m: m.group(1) + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n',
                       text, count=1, flags=re.I)
     if n != 1:
         sys.exit(f"{nume}: lipsește <meta charset>, politica de conținut nu a putut fi adăugată")
     pag.write_bytes(text.encode("utf8"))
+# app.json: singurul fișier citit de butonul „Caută versiune nouă”, numai la apăsare; în site/ și în rădăcină,
+# ca https://geneza.chiuta.ro/app.json să existe în ambele feluri de publicare (ramură sau artefactul site/)
+versiune = re.search(r'^version = "([^"]+)"$', (ROOT.parent / "crates" / "viata" / "Cargo.toml").read_text(encoding="utf8"), re.M).group(1)
+for dosar in (ROOT, ROOT.parent):
+    (dosar / "app.json").write_bytes((json.dumps({"name": "GENEZA", "version": versiune}) + "\n").encode("utf8"))
 # pachetele de limbă ale aplicațiilor stau lângă ele
 if (ROOT.parent / "dist" / "lang").exists():
     shutil.rmtree(ROOT / "app" / "lang", ignore_errors=True)

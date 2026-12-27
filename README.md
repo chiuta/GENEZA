@@ -6,7 +6,7 @@
 Română · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versiune: 0.1.0 · Ultima actualizare: 11 decembrie 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro)
+Versiune: 0.1.1 · Ultima actualizare: 26 decembrie 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro)
 
 GENEZA pornește de la regula lui Conway și o duce în trei dimensiuni: un nor de celule se strânge într-un disc,
 aprinde un soare, își naște planetele și, la sfârșit, le pierde. Pe fiecare planetă rulează un alt Joc al Vieții.
@@ -16,7 +16,9 @@ Este o implementare *clean-room*, scrisă de la zero, și un **model simbolic, n
 - **Jocul Vieții clasic** — [deschide](https://geneza.chiuta.ro/app/jocul-vietii.html) · un singur fișier HTML, fără internet
 - **Unelte Rust** în linia de comandă: recensământ de sisteme, căutare de planoare 3D, atlas de ciocniri, HashLife
 
-> Stare: `0.1.0`. Verificat automat într-un Chrome fără interfață. **Neverificat:** sunetul, vocea povestitorului și
+Nimic nu caută singur o versiune nouă. Numai la cererea ta: butonul „Caută versiune nouă” din pagini (contactează geneza.chiuta.ro) sau comanda `check-update` a uneltelor (contactează api.github.com); serverul contactat vede adresa ta IP.
+
+> Stare: `0.1.1`. Verificat automat într-un Chrome fără interfață. **Neverificat:** sunetul, vocea povestitorului și
 > comportarea pe un telefon real — vezi [Limite cunoscute](#limite-cunoscute).
 
 ## Ce face

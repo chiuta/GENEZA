@@ -2,7 +2,7 @@
 
 [Română](GHID.md) · English
 
-Version: 0.1.0 · Last updated: 11 December 2026
+Version: 0.1.1 · Last updated: 26 December 2026
 
 ## In short
 

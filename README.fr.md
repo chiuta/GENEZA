@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · Français · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Version : 0.1.0 · Dernière mise à jour : 11 décembre 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/fr/)
+Version : 0.1.1 · Dernière mise à jour : 26 décembre 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/fr/)
 
 GENEZA part de la règle de Conway et la porte en trois dimensions : un nuage de cellules se rassemble en disque,
 allume un soleil, donne naissance à ses planètes et, à la fin, les perd. Sur chaque planète tourne un autre Jeu de la vie.
@@ -16,7 +16,9 @@ C'est une implémentation *clean-room*, écrite à partir de zéro, et un **mod�
 - **Jeu de la vie classique** — [ouvrir](https://geneza.chiuta.ro/app/jocul-vietii.html) · un seul fichier HTML, fonctionne hors ligne
 - **Outils Rust en ligne de commande** : un recensement de systèmes, une recherche de planeurs 3D, un atlas de collisions, HashLife
 
-> État : `0.1.0`. Vérifié automatiquement dans un Chrome sans interface graphique (headless). **Non vérifié :** le son, la voix du narrateur et
+Rien ne cherche de nouvelle version tout seul. Seulement à votre demande : le bouton « Rechercher une nouvelle version » des pages (contacte geneza.chiuta.ro) ou la commande `check-update` des outils (contacte api.github.com) ; le serveur contacté voit votre adresse IP.
+
+> État : `0.1.1`. Vérifié automatiquement dans un Chrome sans interface graphique (headless). **Non vérifié :** le son, la voix du narrateur et
 > le comportement sur un vrai téléphone.
 
 ## Ce que fait le projet

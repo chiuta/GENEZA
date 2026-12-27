@@ -401,7 +401,13 @@
    "6 planets": "6 pianeti",
    "7 planets": "7 pianeti",
    "8 planets": "8 pianeti",
-   "9 planets": "9 pianeti"
+   "9 planets": "9 pianeti",
+   "Check for new version": "Cerca una nuova versione",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Solo alla pressione: contatta geneza.chiuta.ro, che vede il tuo indirizzo IP.",
+   "Checking…": "Controllo…",
+   "A new version is available:": "È disponibile una nuova versione:",
+   "You have the latest version.": "Hai la versione più recente.",
+   "Could not check (no internet or server unavailable).": "Impossibile controllare (niente internet o server non raggiungibile)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "non riconosciuto (formato: codice|interventi|generazione)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Seleziona il testo a mano.",
    "Enter a number of generations greater than zero.": "Inserisci un numero di generazioni maggiore di zero.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Le regole che fanno nascere cellule dal nulla (B0) non possono essere calcolate su un piano illimitato.",
-   "The grid is empty.": "La griglia è vuota."
+   "The grid is empty.": "La griglia è vuota.",
+   "Check for new version": "Cerca una nuova versione",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Solo alla pressione: contatta geneza.chiuta.ro, che vede il tuo indirizzo IP.",
+   "Checking…": "Controllo…",
+   "A new version is available:": "È disponibile una nuova versione:",
+   "You have the latest version.": "Hai la versione più recente.",
+   "Could not check (no internet or server unavailable).": "Impossibile controllare (niente internet o server non raggiungibile)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Selezione di $1×$2 cellule. “Esporta RLE” scrive solo la selezione; “Importa RLE” incolla nel suo angolo.",

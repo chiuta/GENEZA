@@ -1,5 +1,12 @@
 # Jurnalul schimbărilor
 
+## 0.1.1 — 26 decembrie 2026
+
+- **Verificare manuală de versiune**, numai la cererea ta: comanda `check-update` în `viata`, `recensamant`,
+  `planor3d` și `ciocniri` (lista versiunilor de pe api.github.com, prin `curl`) și butonul „Caută versiune nouă” în
+  cele două pagini (citește `app.json` de pe geneza.chiuta.ro). Nu se verifică nimic la pornire sau în fundal, nu se
+  descarcă și nu se instalează nimic; serverul contactat vede adresa ta IP.
+
 ## 0.1.0 — 11 decembrie 2026
 
 Prima versiune publică.

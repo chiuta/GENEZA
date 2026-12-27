@@ -401,7 +401,13 @@
    "6 planets": "6 gezegen",
    "7 planets": "7 gezegen",
    "8 planets": "8 gezegen",
-   "9 planets": "9 gezegen"
+   "9 planets": "9 gezegen",
+   "Check for new version": "Yeni sürüm ara",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Yalnızca basıldığında: geneza.chiuta.ro ile bağlantı kurar; sunucu IP adresinizi görür.",
+   "Checking…": "Denetleniyor…",
+   "A new version is available:": "Yeni bir sürüm var:",
+   "You have the latest version.": "En güncel sürümdesiniz.",
+   "Could not check (no internet or server unavailable).": "Denetlenemedi (internet yok veya sunucuya ulaşılamıyor)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "tanınmadı (biçim: kod|müdahaleler|nesil)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Metni elle seç.",
    "Enter a number of generations greater than zero.": "Sıfırdan büyük bir nesil sayısı gir.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Yoktan doğum veren kurallar (B0) sınırsız bir düzlemde hesaplanamaz.",
-   "The grid is empty.": "Izgara boş."
+   "The grid is empty.": "Izgara boş.",
+   "Check for new version": "Yeni sürüm ara",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Yalnızca basıldığında: geneza.chiuta.ro ile bağlantı kurar; sunucu IP adresinizi görür.",
+   "Checking…": "Denetleniyor…",
+   "A new version is available:": "Yeni bir sürüm var:",
+   "You have the latest version.": "En güncel sürümdesiniz.",
+   "Could not check (no internet or server unavailable).": "Denetlenemedi (internet yok veya sunucuya ulaşılamıyor)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "$1×$2 hücrelik seçim. “RLE dışa aktar” yalnızca seçimi yazar; “RLE içe aktar” seçimin köşesine yapıştırır.",

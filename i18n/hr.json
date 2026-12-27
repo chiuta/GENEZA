@@ -401,7 +401,13 @@
    "6 planets": "6 planeta",
    "7 planets": "7 planeta",
    "8 planets": "8 planeta",
-   "9 planets": "9 planeta"
+   "9 planets": "9 planeta",
+   "Check for new version": "Provjeri novu verziju",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Samo na pritisak: kontaktira geneza.chiuta.ro, koji vidi vašu IP adresu.",
+   "Checking…": "Provjera…",
+   "A new version is available:": "Dostupna je nova verzija:",
+   "You have the latest version.": "Imate najnoviju verziju.",
+   "Could not check (no internet or server unavailable).": "Provjera nije uspjela (nema interneta ili poslužitelj nije dostupan)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "nije prepoznato (format: kod|intervencije|generacija)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Označite tekst ručno.",
    "Enter a number of generations greater than zero.": "Unesite broj generacija veći od nule.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Pravila koja rađaju ni iz čega (B0) ne mogu se izračunati na neograničenoj ravnini.",
-   "The grid is empty.": "Rešetka je prazna."
+   "The grid is empty.": "Rešetka je prazna.",
+   "Check for new version": "Provjeri novu verziju",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Samo na pritisak: kontaktira geneza.chiuta.ro, koji vidi vašu IP adresu.",
+   "Checking…": "Provjera…",
+   "A new version is available:": "Dostupna je nova verzija:",
+   "You have the latest version.": "Imate najnoviju verziju.",
+   "Could not check (no internet or server unavailable).": "Provjera nije uspjela (nema interneta ili poslužitelj nije dostupan)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Odabir veličine $1×$2 stanica. “Izvezi RLE” zapisuje samo odabir; “Uvezi RLE” lijepi u njegov kut.",

@@ -968,6 +968,9 @@ fn calibreaza(seeds: &[u32], threads: usize) {
 }
 
 fn main() {
+    if let Some(cod) = actualizare::din_argumente(env!("CARGO_PKG_VERSION")) {
+        process::exit(cod);
+    }
     let (mut count, mut start, mut csv) = (200u32, 1u32, false);
     let (mut vrea_planete, mut vrea_giganti) = (None::<usize>, None::<usize>);
     let (mut var, mut zid, mut calib) = (CLASIC, None::<String>, false);
@@ -976,7 +979,7 @@ fn main() {
         .unwrap_or(4);
     let mut args = env::args().skip(1);
     let fail = |m: &str| -> ! {
-        eprintln!("eroare: {m}\nutilizare: recensamant [--seminte N] [--start S] [--fire T] [--csv] [--planete N] [--giganti N]\n                   [--prag X] [--spatiu-int N] [--spatiu-ext N] [--portrete FIȘIER.ppm] [--calibreaza]");
+        eprintln!("eroare: {m}\nutilizare: recensamant [--seminte N] [--start S] [--fire T] [--csv] [--planete N] [--giganti N]\n                   [--prag X] [--spatiu-int N] [--spatiu-ext N] [--portrete FIȘIER.ppm] [--calibreaza]\n           recensamant check-update");
         process::exit(2)
     };
     while let Some(a) = args.next() {

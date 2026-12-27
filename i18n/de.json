@@ -401,7 +401,13 @@
    "6 planets": "6 Planeten",
    "7 planets": "7 Planeten",
    "8 planets": "8 Planeten",
-   "9 planets": "9 Planeten"
+   "9 planets": "9 Planeten",
+   "Check for new version": "Nach neuer Version suchen",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Nur auf Knopfdruck: kontaktiert geneza.chiuta.ro; der Server sieht deine IP-Adresse.",
+   "Checking…": "Wird geprüft…",
+   "A new version is available:": "Neue Version verfügbar:",
+   "You have the latest version.": "Du hast die neueste Version.",
+   "Could not check (no internet or server unavailable).": "Prüfung fehlgeschlagen (kein Internet oder Server nicht erreichbar)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "nicht erkannt (Format: Code|Eingriffe|Generation)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Markiere den Text von Hand.",
    "Enter a number of generations greater than zero.": "Gib eine Zahl von Generationen größer als null ein.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Regeln, die Zellen aus dem Nichts entstehen lassen (B0), lassen sich auf einer unbegrenzten Ebene nicht berechnen.",
-   "The grid is empty.": "Das Gitter ist leer."
+   "The grid is empty.": "Das Gitter ist leer.",
+   "Check for new version": "Nach neuer Version suchen",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Nur auf Knopfdruck: kontaktiert geneza.chiuta.ro; der Server sieht deine IP-Adresse.",
+   "Checking…": "Wird geprüft…",
+   "A new version is available:": "Neue Version verfügbar:",
+   "You have the latest version.": "Du hast die neueste Version.",
+   "Could not check (no internet or server unavailable).": "Prüfung fehlgeschlagen (kein Internet oder Server nicht erreichbar)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Auswahl von $1×$2 Zellen. “RLE exportieren” schreibt nur die Auswahl; “RLE importieren” fügt an ihrer Ecke ein.",

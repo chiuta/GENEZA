@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · Português · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versão: 0.1.0 · Última atualização: 11 de dezembro de 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/pt/)
+Versão: 0.1.1 · Última atualização: 26 de dezembro de 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/pt/)
 
 GENEZA parte da regra de Conway e leva-a para três dimensões: uma nuvem de células junta-se num disco,
 acende um sol, dá à luz os seus planetas e, no fim, perde-os. Em cada planeta corre outro Jogo da Vida.
@@ -16,7 +16,9 @@ acende um sol, dá à luz os seus planetas e, no fim, perde-os. Em cada planeta 
 - **Jogo da Vida clássico** — [abrir](https://geneza.chiuta.ro/app/jocul-vietii.html) · um único ficheiro HTML, funciona offline
 - **Ferramentas Rust de linha de comandos**: um censo de sistemas, uma procura de planadores 3D, um atlas de colisões, HashLife
 
-> Estado: `0.1.0`. Verificado automaticamente num Chrome sem interface gráfica (headless). **Não verificado:** o som, a voz do narrador e
+Nada procura sozinho uma versão nova. Só a seu pedido: o botão «Procurar nova versão» nas páginas (contacta geneza.chiuta.ro) ou o comando `check-update` das ferramentas (contacta api.github.com); o servidor contactado vê o seu endereço IP.
+
+> Estado: `0.1.1`. Verificado automaticamente num Chrome sem interface gráfica (headless). **Não verificado:** o som, a voz do narrador e
 > o comportamento num telemóvel real.
 
 ## O que faz

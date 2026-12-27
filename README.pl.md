@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · Polski · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Wersja: 0.1.0 · Ostatnia aktualizacja: 11 grudnia 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/pl/)
+Wersja: 0.1.1 · Ostatnia aktualizacja: 26 grudnia 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/pl/)
 
 GENEZA wychodzi od reguły Conwaya i przenosi ją w trzy wymiary: obłok komórek skupia się w dysk,
 zapala słońce, rodzi swoje planety, a na końcu je traci. Na każdej planecie działa kolejna Gra w życie.
@@ -16,7 +16,9 @@ To implementacja *clean-room*, napisana od zera, oraz **model symboliczny, a nie
 - **Klasyczna Gra w życie** — [otwórz](https://geneza.chiuta.ro/app/jocul-vietii.html) · jeden plik HTML, działa bez internetu
 - **Narzędzia wiersza poleceń w języku Rust**: spis układów, wyszukiwanie szybowców 3D, atlas zderzeń, HashLife
 
-> Stan: `0.1.0`. Sprawdzane automatycznie w Chrome w trybie headless. **Niesprawdzone:** dźwięk, głos narratora oraz
+Nic samo nie szuka nowej wersji. Tylko na twoje życzenie: przycisk „Sprawdź nową wersję” na stronach (łączy się z geneza.chiuta.ro) lub polecenie `check-update` narzędzi (łączy się z api.github.com); serwer widzi twój adres IP.
+
+> Stan: `0.1.1`. Sprawdzane automatycznie w Chrome w trybie headless. **Niesprawdzone:** dźwięk, głos narratora oraz
 > zachowanie na prawdziwym telefonie.
 
 ## Co potrafi

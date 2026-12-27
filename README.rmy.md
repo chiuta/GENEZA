@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · Romani čhib · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versia: 0.1.0 · Paluno nevjarimos: 11 decembro 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/rmy/)
+Versia: 0.1.1 · Paluno nevjarimos: 26 decembro 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/rmy/)
 
 GENEZA teljarel katar e regula le Conwayeski thaj ingerel la ande trin dimensii: jekh noro celulengo kidel pe ande jekh disko,
 phabarel jekh kham, bijanel peske planete thaj, ka o agor, xasarel le. Pe sako planeta phirel aver Khelimos le Trajosko.
@@ -16,7 +16,9 @@ Si jekh implementacia *clean-room*, ramome katar zero, thaj **jekh simboliko mod
 - **Klasiko Khelimos le Trajosko** — [putar](https://geneza.chiuta.ro/app/jocul-vietii.html) · jekh korkorro fajlo HTML, phirel bi internetosko
 - **Instrumenturja Rust ande linia le komandengi**: jekh ginavimos le sistemengo, jekh rodimos planorurjengo 3D, jekh atlaso le koliziengo, HashLife
 
-> Stato: `0.1.0`. Kontrolime automatikanes ande jekh Chrome headless (bi ferestrako). **Bi kontrolosko:** o suneto, o glaso le paramičaresko thaj
+Khanči či rodel korkoro nevi verzia. Numaj kana tu manges: o butono «Rod nevi verzia» ande patrina (kontaktisarel geneza.chiuta.ro) vaj e komanda `check-update` le instrumentongi (kontaktisarel api.github.com); o serveri dikhel ti IP adresa.
+
+> Stato: `0.1.1`. Kontrolime automatikanes ande jekh Chrome headless (bi ferestrako). **Bi kontrolosko:** o suneto, o glaso le paramičaresko thaj
 > sar phirel pe jekh čačo telefono.
 
 ## So kerel

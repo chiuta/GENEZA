@@ -401,7 +401,13 @@
    "6 planets": "6 планети",
    "7 planets": "7 планети",
    "8 planets": "8 планети",
-   "9 planets": "9 планети"
+   "9 planets": "9 планети",
+   "Check for new version": "Провери за нова версия",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Само при натискане: свързва се с geneza.chiuta.ro, който вижда IP адреса ви.",
+   "Checking…": "Проверка…",
+   "A new version is available:": "Има нова версия:",
+   "You have the latest version.": "Имате най-новата версия.",
+   "Could not check (no internet or server unavailable).": "Проверката не успя (няма интернет или сървърът не е достъпен)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "неразпознато (формат: код|намеси|поколение)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Маркирайте текста ръчно.",
    "Enter a number of generations greater than zero.": "Въведете брой поколения, по-голям от нула.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Правила, които раждат от нищото (B0), не могат да се изчислят върху неограничена равнина.",
-   "The grid is empty.": "Решетката е празна."
+   "The grid is empty.": "Решетката е празна.",
+   "Check for new version": "Провери за нова версия",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Само при натискане: свързва се с geneza.chiuta.ro, който вижда IP адреса ви.",
+   "Checking…": "Проверка…",
+   "A new version is available:": "Има нова версия:",
+   "You have the latest version.": "Имате най-новата версия.",
+   "Could not check (no internet or server unavailable).": "Проверката не успя (няма интернет или сървърът не е достъпен)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Селекция от $1×$2 клетки. “Експорт на RLE” записва само селекцията; “Импорт на RLE” поставя в нейния ъгъл.",

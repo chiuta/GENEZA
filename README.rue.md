@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · Русинська · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Верзія: 0.1.0 · Послїдня актуалізація: 11. децембра 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/rue/)
+Верзія: 0.1.1 · Послїдня актуалізація: 26. децембра 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/rue/)
 
 GENEZA выходить з Конвейового правила і переносить го до трёх розмірів: хмара кліток збере ся до діска,
 запалить сонце, народить свої планеты і на кінцю їх стратить. На каждій планетї біжыть іщі єдна Гра жывота.
@@ -16,7 +16,9 @@ GENEZA выходить з Конвейового правила і перено
 - **Класічна Гра жывота** — [отворити](https://geneza.chiuta.ro/app/jocul-vietii.html) · єден HTML файл, робить без інтернету
 - **Інштрументы приказового рядку в Rust**: списованя сістем, гляданя 3D планерів, атлас зражок, HashLife
 
-> Став: `0.1.0`. Контролює ся автоматічно в headless Chrome. **Неперевірене:** звук, голос розповідача і
+Ніч само не глядать нову верзію. Лем на вашу жадость: кнопка „Перевірити нову верзію“ на сторінках (контактує geneza.chiuta.ro) або команда `check-update` інштрументів (контактує api.github.com); сервер видить вашу IP адресу.
+
+> Став: `0.1.1`. Контролює ся автоматічно в headless Chrome. **Неперевірене:** звук, голос розповідача і
 > справованя на правдивім телефонї.
 
 ## Што робить

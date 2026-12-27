@@ -401,7 +401,13 @@
    "6 planets": "6 planedoj",
    "7 planets": "7 planedoj",
    "8 planets": "8 planedoj",
-   "9 planets": "9 planedoj"
+   "9 planets": "9 planedoj",
+   "Check for new version": "Serĉi novan version",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Nur post premo: kontaktas geneza.chiuta.ro, kiu vidas vian IP-adreson.",
+   "Checking…": "Kontrolante…",
+   "A new version is available:": "Nova versio disponeblas:",
+   "You have the latest version.": "Vi havas la plej novan version.",
+   "Could not check (no internet or server unavailable).": "Ne eblis kontroli (mankas interreto aŭ servilo ne atingeblas)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "nerekonita (formato: kodo|intervenoj|generacio)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Elektu la tekston permane.",
    "Enter a number of generations greater than zero.": "Enigu nombron de generacioj pli grandan ol nulo.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Reguloj, kiuj naskas ĉelojn el nenio (B0), ne estas kalkuleblaj sur senlima ebeno.",
-   "The grid is empty.": "La krado estas malplena."
+   "The grid is empty.": "La krado estas malplena.",
+   "Check for new version": "Serĉi novan version",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Nur post premo: kontaktas geneza.chiuta.ro, kiu vidas vian IP-adreson.",
+   "Checking…": "Kontrolante…",
+   "A new version is available:": "Nova versio disponeblas:",
+   "You have the latest version.": "Vi havas la plej novan version.",
+   "Could not check (no internet or server unavailable).": "Ne eblis kontroli (mankas interreto aŭ servilo ne atingeblas)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Elekto de $1×$2 ĉeloj. “Eksporti RLE” skribas nur la elekton; “Importi RLE” algluas ĉe ĝia angulo.",

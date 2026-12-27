@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · Ελληνικά · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Έκδοση: 0.1.0 · Τελευταία ενημέρωση: 11 Δεκεμβρίου 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/el/)
+Έκδοση: 0.1.1 · Τελευταία ενημέρωση: 26 Δεκεμβρίου 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/el/)
 
 Το GENEZA ξεκινά από τον κανόνα του Κόνγουεϊ και τον μεταφέρει στις τρεις διαστάσεις: ένα νέφος κυττάρων μαζεύεται σε δίσκο,
 ανάβει έναν ήλιο, γεννά τους πλανήτες του και, στο τέλος, τους χάνει. Σε κάθε πλανήτη τρέχει ένα άλλο Παιχνίδι της Ζωής.
@@ -16,7 +16,9 @@
 - **Κλασικό Παιχνίδι της Ζωής** — [άνοιγμα](https://geneza.chiuta.ro/app/jocul-vietii.html) · ένα μόνο αρχείο HTML, λειτουργεί χωρίς σύνδεση
 - **Εργαλεία γραμμής εντολών σε Rust**: απογραφή συστημάτων, αναζήτηση τρισδιάστατων ανεμόπτερων, άτλας συγκρούσεων, HashLife
 
-> Κατάσταση: `0.1.0`. Ελέγχεται αυτόματα σε headless Chrome. **Μη επαληθευμένα:** ο ήχος, η φωνή του αφηγητή και
+Τίποτα δεν ψάχνει από μόνο του για νέα έκδοση. Μόνο όταν το ζητήσετε: το κουμπί «Έλεγχος για νέα έκδοση» στις σελίδες (επικοινωνεί με το geneza.chiuta.ro) ή η εντολή `check-update` των εργαλείων (επικοινωνεί με το api.github.com)· ο διακομιστής βλέπει τη διεύθυνση IP σας.
+
+> Κατάσταση: `0.1.1`. Ελέγχεται αυτόματα σε headless Chrome. **Μη επαληθευμένα:** ο ήχος, η φωνή του αφηγητή και
 > η συμπεριφορά σε πραγματικό τηλέφωνο.
 
 ## Τι κάνει

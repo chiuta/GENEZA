@@ -401,7 +401,13 @@
    "6 planets": "6 planete",
    "7 planets": "7 planete",
    "8 planets": "8 planete",
-   "9 planets": "9 planete"
+   "9 planets": "9 planete",
+   "Check for new version": "Rod nevi verzia",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Numaj kana čhides o butono: kontaktisarel geneza.chiuta.ro, savo dikhel ti IP adresa.",
+   "Checking…": "Kontrolisarel pes…",
+   "A new version is available:": "Si nevi verzia:",
+   "You have the latest version.": "Si tut e maj nevi verzia.",
+   "Could not check (no internet or server unavailable).": "Našti kontrolisardem (naj internet vaj o serveri či del duma)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "na prindžardo (format: kodo|intervencije|generacija)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Alosar o teksto le vastesa.",
    "Enter a number of generations greater than zero.": "Ram jekh gin generaciengo maj baro sar zero.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Le reguli kaj bijanen anda khanči (B0) našti ginaven pe pe jekh plano bi agoresko.",
-   "The grid is empty.": "E grila si šuši."
+   "The grid is empty.": "E grila si šuši.",
+   "Check for new version": "Rod nevi verzia",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Numaj kana čhides o butono: kontaktisarel geneza.chiuta.ro, savo dikhel ti IP adresa.",
+   "Checking…": "Kontrolisarel pes…",
+   "A new version is available:": "Si nevi verzia:",
+   "You have the latest version.": "Si tut e maj nevi verzia.",
+   "Could not check (no internet or server unavailable).": "Našti kontrolisardem (naj internet vaj o serveri či del duma)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Selekcia $1×$2 celulengi. „Eksporto RLE“ ramol feri e selekcia; „Importo RLE“ lipil ka lako kolco.",

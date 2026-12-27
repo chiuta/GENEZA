@@ -401,7 +401,13 @@
    "6 planets": "6 bolygóval",
    "7 planets": "7 bolygóval",
    "8 planets": "8 bolygóval",
-   "9 planets": "9 bolygóval"
+   "9 planets": "9 bolygóval",
+   "Check for new version": "Új verzió keresése",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Csak gombnyomásra: a geneza.chiuta.ro oldalhoz kapcsolódik, amely látja az IP-címedet.",
+   "Checking…": "Ellenőrzés…",
+   "A new version is available:": "Új verzió érhető el:",
+   "You have the latest version.": "A legújabb verziót használod.",
+   "Could not check (no internet or server unavailable).": "Az ellenőrzés nem sikerült (nincs internet vagy a szerver nem elérhető)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "nem felismerhető (formátum: kód|beavatkozások|generáció)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Jelöld ki a szöveget kézzel.",
    "Enter a number of generations greater than zero.": "Nullánál nagyobb generációszámot adj meg.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "A semmiből is sejtet szülő szabályok (B0) nem számíthatók ki határtalan síkon.",
-   "The grid is empty.": "A rács üres."
+   "The grid is empty.": "A rács üres.",
+   "Check for new version": "Új verzió keresése",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Csak gombnyomásra: a geneza.chiuta.ro oldalhoz kapcsolódik, amely látja az IP-címedet.",
+   "Checking…": "Ellenőrzés…",
+   "A new version is available:": "Új verzió érhető el:",
+   "You have the latest version.": "A legújabb verziót használod.",
+   "Could not check (no internet or server unavailable).": "Az ellenőrzés nem sikerült (nincs internet vagy a szerver nem elérhető)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Kijelölés: $1×$2 sejt. Az “RLE exportálása” csak a kijelölést írja ki; az “RLE importálása” a sarkához illeszt be.",

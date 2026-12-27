@@ -271,10 +271,13 @@ fn ruleaza(
 }
 
 fn main() {
+    if let Some(cod) = actualizare::din_argumente(env!("CARGO_PKG_VERSION")) {
+        process::exit(cod);
+    }
     let (mut fereastra, mut generatii, mut fire, mut json) = (5i32, 200u32, 2usize, None::<String>);
     let mut args = env::args().skip(1);
     let fail = |m: &str| -> ! {
-        eprintln!("eroare: {m}\nutilizare: ciocniri [--fereastra L] [--generatii G] [--json FIȘIER] [--fire T]");
+        eprintln!("eroare: {m}\nutilizare: ciocniri [--fereastra L] [--generatii G] [--json FIȘIER] [--fire T]\n           ciocniri check-update");
         process::exit(2)
     };
     while let Some(a) = args.next() {

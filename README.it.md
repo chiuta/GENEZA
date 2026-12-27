@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · Italiano · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versione: 0.1.0 · Ultimo aggiornamento: 11 dicembre 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/it/)
+Versione: 0.1.1 · Ultimo aggiornamento: 26 dicembre 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/it/)
 
 GENEZA parte dalla regola di Conway e la porta in tre dimensioni: una nube di cellule si raccoglie in un disco,
 accende un sole, dà alla luce i suoi pianeti e, alla fine, li perde. Su ogni pianeta gira un altro Gioco della vita.
@@ -16,7 +16,9 @@ accende un sole, dà alla luce i suoi pianeti e, alla fine, li perde. Su ogni pi
 - **Gioco della vita classico** — [apri](https://geneza.chiuta.ro/app/jocul-vietii.html) · un solo file HTML, funziona offline
 - **Strumenti Rust da riga di comando**: un censimento di sistemi, una ricerca di alianti 3D, un atlante delle collisioni, HashLife
 
-> Stato: `0.1.0`. Controllato automaticamente in un Chrome headless. **Non verificato:** il suono, la voce del narratore e
+Niente cerca da solo una nuova versione. Solo su tua richiesta: il pulsante «Cerca una nuova versione» nelle pagine (contatta geneza.chiuta.ro) o il comando `check-update` degli strumenti (contatta api.github.com); il server contattato vede il tuo indirizzo IP.
+
+> Stato: `0.1.1`. Controllato automaticamente in un Chrome headless. **Non verificato:** il suono, la voce del narratore e
 > il comportamento su un telefono reale.
 
 ## Che cosa fa

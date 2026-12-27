@@ -135,6 +135,7 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .opts button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
 .note{color:var(--mute);font-size:13px;margin-top:14px}
+#updbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-inline-end:8px;cursor:pointer;min-height:32px}#updbtn:hover{border-color:var(--acc)}
 </style>
 <div class="cards">
   <section class="card">
@@ -320,7 +321,9 @@ tbody tr{cursor:pointer}tbody tr.on td{color:var(--acc);font-weight:700}
 </div>
 <p class="note" id="kbinfo" aria-live="polite"></p>
 <p class="note" id="coreinfo"></p>
-<p class="note">GENEZA 0.1.0 · <a href="https://geneza.chiuta.ro" rel="noopener">geneza.chiuta.ro</a> · <a href="https://github.com/chiuta/GENEZA" rel="noopener">github.com/chiuta/GENEZA</a> · Apache-2.0</p>
+<p class="note">GENEZA @@VERSIUNE@@ · <a href="https://geneza.chiuta.ro" rel="noopener">geneza.chiuta.ro</a> · <a href="https://github.com/chiuta/GENEZA" rel="noopener">github.com/chiuta/GENEZA</a> · Apache-2.0</p>
+<p class="note"><button type="button" id="updbtn">Caută versiune nouă</button> <span>Numai la apăsare: contactează geneza.chiuta.ro, care îți vede adresa IP.</span></p>
+<p class="note" id="updst" role="status" aria-live="polite"></p>
 <p class="note">Model simbolic, nu simulare fizică. Praful este un automat de tip „Viață” cu 26 de vecini pe o grilă polară în care inelele interioare se rotesc mai repede. Pragurile regulii depind de zona termică, un potențial local ține loc de gravitație, iar inelele comensurabile cu planeta cea mai mare se golesc. Sonda din sistemul solar urmează reguli locale simple; un planor autentic al unui automat 3D se vede în scena „Planor 3D”. Epocile nu vin la generații fixe: Soarele se aprinde când a adunat destulă masă, sistemul devine stabil când vântul solar a curățat discul, iar durata vieții Soarelui depinde de masa lui. Pe planetele temperate viața urcă în stadii, de la celulă la civilizație spațială, cu atât mai repede cu cât suprafața are tipare care persistă și se mișcă (nici încremenită, nici haotică); civilizația spațială își lansează singură sonda și migrează când lumea ei moare. Numele și resursele lumilor din scena emergentă sunt generate din sămânță. Trage pe scenă ca să o rotești; atinge o planetă ca să îi vezi suprafața și desenează pe harta ei ca să îi schimbi viața.</p>
 
 </main>

@@ -401,7 +401,13 @@
    "6 planets": "6 פּלאַנעטן",
    "7 planets": "7 פּלאַנעטן",
    "8 planets": "8 פּלאַנעטן",
-   "9 planets": "9 פּלאַנעטן"
+   "9 planets": "9 פּלאַנעטן",
+   "Check for new version": "קאָנטראָלירן צי ס'איז דאָ אַ נײַע ווערסיע",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "נאָר ווען מען דריקט: פֿאַרבינדט זיך מיט geneza.chiuta.ro, וואָס זעט אײַער IP־אַדרעס.",
+   "Checking…": "מען קאָנטראָלירט…",
+   "A new version is available:": "ס'איז דאָ אַ נײַע ווערסיע:",
+   "You have the latest version.": "איר האָט די נײַסטע ווערסיע.",
+   "Could not check (no internet or server unavailable).": "מען האָט נישט געקענט קאָנטראָלירן (קיין אינטערנעט אָדער דער סערווער איז נישט צוטריטלעך)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "נישט דערקענט (פֿאָרמאַט: קאָד|אײַנמישונגען|דור)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "באַצייכנט דעם טעקסט מיט דער האַנט.",
    "Enter a number of generations greater than zero.": "שרײַבט אַרײַן אַ צאָל דורות גרעסער פֿון נול.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "כּללים וואָס געבוירן פֿון גאָרנישט (B0) קען מען נישט אויסרעכענען אויף אַ פֿלאַך אָן גרענעצן.",
-   "The grid is empty.": "די נעץ איז ליידיק."
+   "The grid is empty.": "די נעץ איז ליידיק.",
+   "Check for new version": "קאָנטראָלירן צי ס'איז דאָ אַ נײַע ווערסיע",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "נאָר ווען מען דריקט: פֿאַרבינדט זיך מיט geneza.chiuta.ro, וואָס זעט אײַער IP־אַדרעס.",
+   "Checking…": "מען קאָנטראָלירט…",
+   "A new version is available:": "ס'איז דאָ אַ נײַע ווערסיע:",
+   "You have the latest version.": "איר האָט די נײַסטע ווערסיע.",
+   "Could not check (no internet or server unavailable).": "מען האָט נישט געקענט קאָנטראָלירן (קיין אינטערנעט אָדער דער סערווער איז נישט צוטריטלעך)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "אויסקלײַב פֿון $1×$2 קעמערלעך. „עקספּאָרטירן RLE“ שרײַבט נאָר דעם אויסקלײַב; „אימפּאָרטירן RLE“ קלעפּט אַרײַן בײַ זײַן ווינקל.",

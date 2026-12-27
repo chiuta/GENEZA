@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · Shqip · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versioni: 0.1.0 · Përditësimi i fundit: 11 dhjetor 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/sq/)
+Versioni: 0.1.1 · Përditësimi i fundit: 26 dhjetor 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/sq/)
 
 GENEZA niset nga rregulli i Conway-t dhe e çon në tri dimensione: një re qelizash mblidhet në një disk,
 ndez një diell, lind planetët e vet dhe, në fund, i humbet. Në çdo planet ekzekutohet një tjetër Lojë e Jetës.
@@ -16,7 +16,9 @@ ndez një diell, lind planetët e vet dhe, në fund, i humbet. Në çdo planet e
 - **Loja e Jetës klasike** — [hap](https://geneza.chiuta.ro/app/jocul-vietii.html) · një skedar i vetëm HTML, punon pa internet
 - **Vegla Rust për rreshtin e komandave**: një regjistrim i sistemeve, një kërkim planerësh 3D, një atlas përplasjesh, HashLife
 
-> Gjendja: `0.1.0`. Kontrollohet automatikisht në një Chrome pa ndërfaqe (headless). **E paverifikuar:** tingulli, zëri i rrëfyesit dhe
+Asgjë nuk kërkon vetë për një version të ri. Vetëm kur e kërkon ti: butoni „Kontrollo për version të ri” në faqe (kontakton geneza.chiuta.ro) ose komanda `check-update` e mjeteve (kontakton api.github.com); serveri i kontaktuar sheh adresën tënde IP.
+
+> Gjendja: `0.1.1`. Kontrollohet automatikisht në një Chrome pa ndërfaqe (headless). **E paverifikuar:** tingulli, zëri i rrëfyesit dhe
 > sjellja në një telefon të vërtetë.
 
 ## Çfarë bën

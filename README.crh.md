@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · Qırımtatarca · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Versiya: 0.1.0 · Soñki yañartuv: 2026 s. dekabr 11 · [geneza.chiuta.ro](https://geneza.chiuta.ro/crh/)
+Versiya: 0.1.1 · Soñki yañartuv: 2026 s. dekabr 26 · [geneza.chiuta.ro](https://geneza.chiuta.ro/crh/)
 
 GENEZA Conway qaidesinden başlay ve onı üç ölçüge keçire: üceyreler bulutı diskke toplana,
 küneşni yandıra, öz planetalarını doğura ve soñunda olarnı ğayıp ete. Er bir planetada başqa bir Ayat Oyunı çalışa.
@@ -16,7 +16,9 @@ Bu — sıfırdan yazılğan *clean-room* amelge keçirüvidir ve **fizikiy simu
 - **Klassik Ayat Oyunı** — [aç](https://geneza.chiuta.ro/app/jocul-vietii.html) · tek bir HTML faylı, internetsiz çalışa
 - **Rust emir satırı aletleri**: sistemalar cedveli, 3D planer qıdıruvı, çarpışuvlar atlası, HashLife
 
-> Vaziyet: `0.1.0`. Headless Chrome-da avtomatik teşkerile. **Teşkerilmegen:** ses, ikâyeciniñ sesi ve
+Hiç bir şey kendiliginden yañı versiya qıdırmaz. Tek siz istegende: saifelerdeki «Yañı versiyanı teşker» dögmesi (geneza.chiuta.ro ile bağlanır) ya da aletlerniñ `check-update` komandası (api.github.com ile bağlanır); server sizin IP adresiñizni köre.
+
+> Vaziyet: `0.1.1`. Headless Chrome-da avtomatik teşkerile. **Teşkerilmegen:** ses, ikâyeciniñ sesi ve
 > kerçek telefondaki davranış.
 
 ## Ne yapa

@@ -401,7 +401,13 @@
    "6 planets": "6 planetas",
    "7 planets": "7 planetas",
    "8 planets": "8 planetas",
-   "9 planets": "9 planetas"
+   "9 planets": "9 planetas",
+   "Check for new version": "Buscar nueva versión",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Solo al pulsar: contacta con geneza.chiuta.ro, que ve tu dirección IP.",
+   "Checking…": "Comprobando…",
+   "A new version is available:": "Hay una nueva versión:",
+   "You have the latest version.": "Tienes la versión más reciente.",
+   "Could not check (no internet or server unavailable).": "No se pudo comprobar (sin internet o servidor no disponible)."
   },
   "r": {
    "unrecognised (format: code|interventions|generation)": "no reconocido (formato: código|intervenciones|generación)",
@@ -609,7 +615,13 @@
    "Select the text by hand.": "Selecciona el texto a mano.",
    "Enter a number of generations greater than zero.": "Introduce un número de generaciones mayor que cero.",
    "Rules that give birth from nothing (B0) cannot be computed on an unbounded plane.": "Las reglas que hacen nacer células de la nada (B0) no se pueden calcular en un plano ilimitado.",
-   "The grid is empty.": "La rejilla está vacía."
+   "The grid is empty.": "La rejilla está vacía.",
+   "Check for new version": "Buscar nueva versión",
+   "Only when pressed: contacts geneza.chiuta.ro, which sees your IP address.": "Solo al pulsar: contacta con geneza.chiuta.ro, que ve tu dirección IP.",
+   "Checking…": "Comprobando…",
+   "A new version is available:": "Hay una nueva versión:",
+   "You have the latest version.": "Tienes la versión más reciente.",
+   "Could not check (no internet or server unavailable).": "No se pudo comprobar (sin internet o servidor no disponible)."
   },
   "r": {
    "Selection of $1×$2 cells. “Export RLE” writes only the selection; “Import RLE” pastes at its corner.": "Selección de $1×$2 células. “Exportar RLE” escribe solo la selección; “Importar RLE” pega en su esquina.",

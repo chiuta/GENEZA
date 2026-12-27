@@ -2,7 +2,7 @@
 
 [Română](GHID.md) · [English](GUIDE.en.md)
 
-Versiya: 0.1.0 · Soñki yañartuv: 2026 s. dekabr 11
+Versiya: 0.1.1 · Soñki yañartuv: 2026 s. dekabr 26
 
 ## Qısqaca
 

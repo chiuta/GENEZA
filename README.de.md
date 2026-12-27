@@ -6,7 +6,7 @@
 [Română](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · Deutsch · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 <!-- /langbar -->
 
-Version: 0.1.0 · Zuletzt aktualisiert: 11. Dezember 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/de/)
+Version: 0.1.1 · Zuletzt aktualisiert: 26. Dezember 2026 · [geneza.chiuta.ro](https://geneza.chiuta.ro/de/)
 
 GENEZA geht von Conways Regel aus und überträgt sie in drei Dimensionen: Eine Wolke aus Zellen sammelt sich zu einer Scheibe,
 entzündet eine Sonne, bringt ihre Planeten hervor und verliert sie am Ende wieder. Auf jedem Planeten läuft ein weiteres Spiel des Lebens.
@@ -16,7 +16,9 @@ Es ist eine *Clean-Room*-Implementierung, von Grund auf neu geschrieben, und ein
 - **Klassisches Spiel des Lebens** — [öffnen](https://geneza.chiuta.ro/app/jocul-vietii.html) · eine einzige HTML-Datei, funktioniert offline
 - **Rust-Werkzeuge für die Kommandozeile**: eine Bestandsaufnahme von Systemen, eine Suche nach 3D-Gleitern, ein Kollisionsatlas, HashLife
 
-> Stand: `0.1.0`. Automatisch in einem Headless-Chrome geprüft. **Nicht überprüft:** der Ton, die Stimme des Erzählers und
+Nichts sucht von sich aus nach einer neuen Version. Nur wenn du es verlangst: die Schaltfläche „Nach neuer Version suchen“ in den Seiten (kontaktiert geneza.chiuta.ro) oder der Befehl `check-update` der Werkzeuge (kontaktiert api.github.com); der kontaktierte Server sieht deine IP-Adresse.
+
+> Stand: `0.1.1`. Automatisch in einem Headless-Chrome geprüft. **Nicht überprüft:** der Ton, die Stimme des Erzählers und
 > das Verhalten auf einem echten Telefon.
 
 ## Was es tut
